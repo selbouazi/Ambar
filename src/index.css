@@ -182,16 +182,19 @@ body {
 }
 
 /* El anillo de foco hereda el color de la superficie más cercana: dorado
-   sobre negro, tinta sobre papel. */
-.bg-night-950,
-.bg-night-900,
-.bg-night-800 {
-  --focus-ring: var(--color-focus-on-dark);
-}
+   sobre negro, tinta sobre papel. En @layer base para que una utilidad
+   ([--focus-ring:…]) pueda corregirlo donde el anillo cae sobre otro fondo. */
+@layer base {
+  .bg-night-950,
+  .bg-night-900,
+  .bg-night-800 {
+    --focus-ring: var(--color-focus-on-dark);
+  }
 
-.bg-cream-50,
-.bg-cream-100 {
-  --focus-ring: var(--color-focus-on-light);
+  .bg-cream-50,
+  .bg-cream-100 {
+    --focus-ring: var(--color-focus-on-light);
+  }
 }
 
 .tnum {

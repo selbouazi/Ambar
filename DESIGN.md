@@ -120,6 +120,20 @@ Sin sombras en todo el sitio.
 - Precio a la derecha, `tnum`, con puntos guía (`.menu-leader`) alineados con
   la última línea del plato. Precio pendiente: «Consultar».
 
+### Carta en 3D (portada)
+
+- `CartaGiratoria`: pestañas de categoría → platos en un anillo 3D alrededor de
+  la foto de la categoría → ficha del plato elegido (precio, raciones, «Pedir»).
+  Inspirada en un carrusel 3D de referencia; sin cristal ni desenfoque.
+- Se arrastra con ratón o dedo (`touch-action: pan-y`, la página sigue
+  desplazándose en vertical), con flechas o con ← →. En reposo ningún plato
+  queda detrás de la foto.
+- Framer Motion solo se usa aquí y se carga aparte (`lazy`): la portada no lo
+  descarga hasta que entran las secciones. Con movimiento reducido, sin muelle
+  ni inercia.
+- Categorías sin foto real (tacos, hamburguesas, bocadillos, pizzas): panel de
+  marca con el nombre, nunca una foto que no corresponde.
+
 ### Reseñas
 
 - Texto en Inter, comillas `« »`, tarjetas de esquina recta con línea fina.
@@ -138,6 +152,8 @@ Sin sombras en todo el sitio.
   superficie fija (`bg-night-*` → dorado, `bg-cream-*` → tinta). Toda
   superficie nueva debe usar una de esas clases de fondo para heredar el foco
   correcto.
+  Si el anillo cae sobre un fondo distinto al del propio elemento (una
+  pestaña clara sobre negro), se fija con `[--focus-ring:var(--color-focus-on-dark)]`.
 - Todo lo pulsable lleva `cursor: pointer` y `touch-action: manipulation`.
 - `prefers-reduced-motion: reduce` desactiva reveal, transiciones y Lenis.
 

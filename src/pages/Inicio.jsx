@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { lazy, Suspense } from 'react'
 import Seo from '../components/Seo'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
@@ -15,7 +15,7 @@ import { CouscousNotice } from '../components/Hours'
 import { site, mapsHref, telHref, instagramHref, tiktokHref } from '../data/site'
 import { copy } from '../data/copy'
 import { instagramHandle } from '../data/instagram'
-import { findDishByTag, priceOf, starDishes } from '../data/menu'
+import { findDishByTag, priceOf } from '../data/menu'
 import useListoTrasPintar from '../useListoTrasPintar'
 
 const n = site
@@ -154,67 +154,20 @@ function Historia() {
   )
 }
 
+/* La carta en 3D (Framer Motion). Se carga aparte: la portada no descarga
+   la librería de animación hasta que entran las secciones. */
+const CartaGiratoria = lazy(() => import('../components/CartaGiratoria'))
+
 function CartaDestacada() {
   return (
-    <section className="relative overflow-hidden bg-night-950 py-section text-cream-50">
-      <div className="relative mx-auto grid max-w-page gap-12 px-gutter lg:grid-cols-12 lg:gap-20">
-        <div className="lg:col-span-7">
-          <SectionHeading
-            title={copy.cartaDestacada.title}
-            description={copy.cartaDestacada.description}
-          />
-
-          <ul className="mt-10">
-            {starDishes.map((dish, i) => (
-              <Reveal as="li" key={dish.name} delay={i * 40}>
-                <Link
-                  to={`/carta#${dish.categoryId}`}
-                  className="group flex items-baseline gap-3 border-b border-cream-100/15 py-5 hover:border-gold-500/60"
-                >
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-baseline gap-2.5">
-                      <h3 className="text-lg font-medium leading-snug text-cream-50">
-                        {dish.name}
-                      </h3>
-                      {dish.tags?.includes('solo-viernes') && (
-                        <span className="border border-gold-500/50 px-2 py-0.5 text-label font-medium text-gold-300">
-                          Solo viernes
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-1 max-w-md text-body-sm leading-relaxed text-cream-200">
-                      {dish.detail}
-                    </p>
-                  </div>
-                  <span aria-hidden="true" className="menu-leader mb-1 min-w-6 flex-1 self-end" />
-                  <span className="tnum shrink-0 text-lead font-semibold text-gold-400">
-                    {dish.priceLabel || priceOf(dish)}
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
-          </ul>
-
-          <Reveal delay={120}>
-            <div className="mt-9">
-              <CTAButton to="/carta" variant="onDark" icon="arrow">
-                Ver toda la carta
-              </CTAButton>
-            </div>
-          </Reveal>
-        </div>
-
-        <Reveal delay={80} className="lg:col-span-5">
-          <PhotoFrame
-            photoKey="marisco"
-            ratio="4/5"
-            caption="Marisco y pescado, recién hechos."
-            sizes="(min-width: 1024px) 38vw, 100vw"
-            className="mx-auto max-w-md lg:max-w-none"
-          />
-        </Reveal>
-      </div>
-    </section>
+    <Suspense
+      fallback={<div className="min-h-[60rem] bg-night-950 sm:min-h-[66rem]" aria-hidden="true" />}
+    >
+      <CartaGiratoria
+        title={copy.cartaDestacada.title}
+        description={copy.cartaDestacada.description}
+      />
+    </Suspense>
   )
 }
 
