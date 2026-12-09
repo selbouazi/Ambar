@@ -272,9 +272,128 @@ body {
 
 /* ── Accesibilidad: movimiento reducido ───────────────────────────────── */
 
+/* ── Hero: foto que respira y nombre que sube letra a letra ─────────────── */
+
+@keyframes hero-breathe {
+  from { transform: scale(1.14); }
+  to { transform: scale(1); }
+}
+
+/* Solo transform: la foto (LCP) se pinta desde el primer fotograma. */
+.hero-breathe {
+  animation: hero-breathe 14s var(--ease-premium) both;
+  transform-origin: 60% 40%;
+}
+
+@keyframes rise-in {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+
+/* Cada letra sube desde detrás de una máscara; sin opacidad, para que el
+   texto cuente como pintado desde el principio. */
+.hero-letters {
+  display: inline-flex;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.hero-letters > span {
+  display: inline-block;
+  animation: rise-in 900ms var(--ease-premium) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero-fade {
+  animation: fade-up 700ms var(--ease-premium) both;
+  animation-delay: var(--d, 400ms);
+}
+
+/* ── Cinta de texto infinita ──────────────────────────────────────────── */
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Palabra hueca: solo el contorno (en la cinta, alterna con la maciza). */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-cream-50);
+}
+
+/* ── Sello giratorio ──────────────────────────────────────────────────── */
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spin-slow {
+  animation: spin 22s linear infinite;
+}
+
+/* ── Fotos que se abren al entrar y se desplazan dentro de su marco ─────
+   Animaciones ligadas al scroll (CSS puro). Donde no hay soporte, la foto
+   se ve sin más. */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes photo-open {
+      from { clip-path: inset(14% 10% 14% 10%); }
+      /* Margen negativo: al terminar no recorta el anillo de foco. */
+      to { clip-path: inset(-12px); }
+    }
+
+    @keyframes photo-drift {
+      from { transform: translateY(-5%) scale(1.12); }
+      to { transform: translateY(5%) scale(1.12); }
+    }
+
+    .reveal-photo {
+      animation: photo-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    /* Solo la apertura (la galería conserva su zoom al pasar el ratón). */
+    .reveal-clip {
+      animation: photo-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .reveal-photo img {
+      animation: photo-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-breathe,
+  .hero-letters > span,
+  .hero-fade,
+  .marquee-track,
+  .spin-slow {
+    animation: none !important;
   }
 
   .js [data-reveal] {

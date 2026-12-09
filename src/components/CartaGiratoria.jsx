@@ -9,6 +9,7 @@ import {
 } from 'framer-motion'
 import Photo from './Photo'
 import Icon from './Icons'
+import { Eyebrow } from './SectionHeading'
 import { menu, formatPrice, priceOf } from '../data/menu'
 import { telHref } from '../data/site'
 
@@ -186,6 +187,7 @@ export default function CartaGiratoria({ title, description }) {
     <section className="relative overflow-hidden bg-night-950 py-section text-cream-50">
       <div className="mx-auto max-w-page px-gutter">
         <div className="max-w-2xl">
+          <Eyebrow className="mb-5">02 — La carta</Eyebrow>
           <h2 className="font-display text-h3 text-cream-50">{title}</h2>
           {description && (
             <p className="mt-5 text-body leading-relaxed text-cream-200 sm:text-lg">{description}</p>

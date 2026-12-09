@@ -95,7 +95,7 @@
         class="relative flex min-h-svh flex-col overflow-hidden bg-night-950 text-cream-50"
       >
         <div class="absolute inset-0" aria-hidden="true">
-          <div class="relative h-full w-full overflow-hidden bg-night-800" id="hero-foto">
+          <div class="hero-breathe relative h-full w-full overflow-hidden bg-night-800" id="hero-foto">
             <!-- Sin JavaScript la foto no se puede insertar desde la plantilla
                  de debajo: queda esta, de un solo formato. -->
             <noscript>
@@ -117,12 +117,10 @@
         >
           <div class="flex flex-1 flex-col justify-end pb-12 lg:justify-center lg:pb-20">
             <div class="max-w-4xl">
-              <h1
-                class="font-display text-hero text-cream-50"
-              >
-                Ambar
+              <h1 class="font-display text-hero text-cream-50" aria-label="Ambar">
+                <span class="hero-letters" aria-hidden="true"><span style="--i: 0">A</span><span style="--i: 1">m</span><span style="--i: 2">b</span><span style="--i: 3">a</span><span style="--i: 4">r</span></span>
               </h1>
-              <div class="mt-7 grid gap-7 lg:grid-cols-12 lg:items-end">
+              <div class="hero-fade mt-7 grid gap-7 lg:grid-cols-12 lg:items-end">
                 <p
                   class="max-w-xl text-body leading-relaxed text-cream-200 sm:text-lead lg:col-span-7"
                 >
@@ -147,7 +145,8 @@
           </div>
 
           <div
-            class="grid gap-5 border-t border-cream-100/25 pt-6 text-meta sm:grid-cols-3 sm:gap-8"
+            class="hero-fade grid gap-5 border-t border-cream-100/25 pt-6 text-meta sm:grid-cols-3 sm:gap-8"
+            style="--d: 650ms"
           >
             <div class="flex items-center gap-3">
               <svg

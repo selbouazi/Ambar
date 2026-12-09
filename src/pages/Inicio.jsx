@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react'
 import Seo from '../components/Seo'
 import Reveal from '../components/Reveal'
-import SectionHeading from '../components/SectionHeading'
+import SectionHeading, { Eyebrow } from '../components/SectionHeading'
 import CTAButton from '../components/CTAButton'
 import Photo from '../components/Photo'
 import PhotoFrame from '../components/PhotoFrame'
@@ -11,7 +11,6 @@ import InstagramReels from '../components/InstagramReels'
 import MapEmbed from '../components/MapEmbed'
 import Icon from '../components/Icons'
 import { StarMotif, HalalSeal } from '../components/Ornament'
-import { CouscousNotice } from '../components/Hours'
 import { site, mapsHref, telHref, instagramHref, tiktokHref } from '../data/site'
 import { copy } from '../data/copy'
 import { instagramHandle } from '../data/instagram'
@@ -23,12 +22,12 @@ const n = site
 function Hero() {
   return (
     <section className="relative flex min-h-svh flex-col overflow-hidden bg-night-950 text-cream-50">
-      <div className="absolute inset-0" aria-hidden="true">
+      <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <Photo
           photoKey="heroInterior"
           mobilePhotoKey="galeria03"
           ratio="h-full"
-          className="h-full"
+          className="hero-breathe h-full"
           alt=""
           eager
           position="center 72%"
@@ -40,10 +39,16 @@ function Hero() {
       <div className="relative mx-auto flex w-full max-w-page flex-1 flex-col px-gutter pb-24 pt-28 md:pb-8 lg:pt-36">
         <div className="flex flex-1 flex-col justify-end pb-12 lg:justify-center lg:pb-20">
           <div className="max-w-4xl">
-            <h1 className="font-display text-hero text-cream-50">
-              Ambar
+            <h1 className="font-display text-hero text-cream-50" aria-label="Ambar">
+              <span className="hero-letters" aria-hidden="true">
+                {'Ambar'.split('').map((letter, i) => (
+                  <span key={i} style={{ '--i': i }}>
+                    {letter}
+                  </span>
+                ))}
+              </span>
             </h1>
-            <div className="mt-7 grid gap-7 lg:grid-cols-12 lg:items-end">
+            <div className="hero-fade mt-7 grid gap-7 lg:grid-cols-12 lg:items-end">
               <p className="max-w-xl text-body leading-relaxed text-cream-200 sm:text-lead lg:col-span-7">
                 {copy.hero.lead}
               </p>
@@ -59,7 +64,10 @@ function Hero() {
           </div>
         </div>
 
-        <div className="grid gap-5 border-t border-cream-100/25 pt-6 text-meta sm:grid-cols-3 sm:gap-8">
+        <div
+          className="hero-fade grid gap-5 border-t border-cream-100/25 pt-6 text-meta sm:grid-cols-3 sm:gap-8"
+          style={{ '--d': '650ms' }}
+        >
           <div className="flex items-center gap-3">
             <HalalSeal className="h-9 w-9 shrink-0 text-gold-400" />
             <p className="text-cream-200">
@@ -106,6 +114,7 @@ function Historia() {
 
         <div className="lg:col-span-7">
           <SectionHeading
+            eyebrow="01 — La casa"
             title={copy.historia.title}
             description={copy.historia.description}
             tone="light"
@@ -171,33 +180,88 @@ function CartaDestacada() {
   )
 }
 
+/** Cinta infinita bajo el hero: lo que se come en Ambar, en grande. */
+const MARQUEE = ['Tajín', 'Cuscús los viernes', 'Parrilla', 'Pescado fresco', 'Cocina halal', 'El Vendrell']
+
+function Marquee() {
+  const row = (copyIndex) =>
+    MARQUEE.map((word, i) => (
+      <span key={`${copyIndex}-${i}`} className="flex items-center gap-8 pr-8 sm:gap-12 sm:pr-12">
+        <span className={i % 2 ? 'text-outline' : 'text-cream-50'}>{word}</span>
+        <StarMotif className="h-6 w-6 shrink-0 text-gold-500 sm:h-9 sm:w-9" filled />
+      </span>
+    ))
+
+  return (
+    <div
+      aria-hidden="true"
+      className="marquee overflow-hidden border-y border-cream-100/15 bg-night-950 py-5 sm:py-7"
+    >
+      <div className="marquee-track font-display text-h2 whitespace-nowrap">
+        {row(0)}
+        {row(1)}
+      </div>
+    </div>
+  )
+}
+
+/** Sello circular que gira: texto sobre un círculo, estrella en el centro. */
+function SelloViernes({ className = '', children }) {
+  return (
+    <div className={`grid place-items-center rounded-full bg-night-950 text-cream-50 ${className}`}>
+      <svg viewBox="0 0 200 200" aria-hidden="true" className="spin-slow col-start-1 row-start-1 h-full w-full">
+        <defs>
+          <path id="sello-circulo" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
+        </defs>
+        <text className="fill-current text-[19px] font-bold uppercase tracking-[0.32em]">
+          <textPath href="#sello-circulo">Solo los viernes · Cuscús ·</textPath>
+        </text>
+      </svg>
+      <div className="col-start-1 row-start-1">{children}</div>
+    </div>
+  )
+}
+
 function CouscousBanner() {
   const featured = findDishByTag('solo-viernes')
   const featuredPrice = featured ? priceOf(featured) : '7,00 €'
 
   return (
-    <section className="bg-cream-50 py-section text-ink">
-      <div className="mx-auto grid max-w-page gap-10 px-gutter lg:grid-cols-12 lg:items-end lg:gap-20">
+    <section className="relative overflow-hidden bg-gold-500 py-section text-ink [--focus-ring:var(--color-focus-on-light)]">
+      <div className="mx-auto grid max-w-page gap-12 px-gutter lg:grid-cols-12 lg:items-center lg:gap-16">
         <div className="lg:col-span-7">
           <Reveal>
-            <h2 className="max-w-2xl font-display text-h2 text-ink">
-              {copy.couscous.title}
-            </h2>
-            <CouscousNotice tone="light" className="mt-5 max-w-xl text-base leading-relaxed" />
+            <Eyebrow tone="gold">03 — Una vez por semana</Eyebrow>
+            <h2 className="mt-6 max-w-3xl font-display text-h1 text-ink">{copy.couscous.title}</h2>
+            <p className="mt-6 max-w-lg text-lead leading-relaxed text-ink">
+              <strong className="font-semibold">Solo los viernes.</strong> Se prepara ese día y se
+              sirve mientras dure la olla.
+            </p>
+          </Reveal>
+
+          <Reveal delay={100}>
+            <div className="mt-10 border-t border-ink/25 pt-8">
+              <div className="flex flex-wrap gap-3">
+                <CTAButton href={telHref} variant="onGold" icon="phone">
+                  Reservar ración
+                </CTAButton>
+                <CTAButton to="/carta#platos" variant="onGoldOutline" icon="arrow">
+                  Ver en la carta
+                </CTAButton>
+              </div>
+            </div>
           </Reveal>
         </div>
 
-        <Reveal delay={100} className="lg:col-span-5">
-          <div className="border-t border-ink/20 pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-            <p className="tnum font-display text-h2 leading-none text-gold-700">
-              {featuredPrice}
+        {/* Sin foto real de cuscús todavía (ver docs/FOTOS.md): el sello con
+            el precio hace de imagen, en vez de una foto que no corresponde. */}
+        <Reveal delay={80} className="flex justify-center lg:col-span-5 lg:justify-end">
+          <SelloViernes className="aspect-square w-64 sm:w-80 lg:w-[26rem]">
+            <p className="text-center">
+              <span className="tnum block font-display text-h1 text-gold-500">{featuredPrice}</span>
+              <span className="mt-1 block text-meta text-cream-200">la ración</span>
             </p>
-            <div className="mt-6">
-              <CTAButton to="/carta#platos" variant="onCream" icon="arrow">
-                Ver en la carta
-              </CTAButton>
-            </div>
-          </div>
+          </SelloViernes>
         </Reveal>
       </div>
     </section>
@@ -210,9 +274,7 @@ function Instagram() {
       <div className="mx-auto max-w-page px-gutter">
         <div className="grid gap-8 border-t border-cream-100/15 pt-14 lg:grid-cols-12 lg:items-end lg:gap-16">
           <div className="lg:col-span-8">
-            <p className="text-label font-semibold uppercase tracking-label text-gold-400">
-              Instagram
-            </p>
+            <Eyebrow>04 — Instagram</Eyebrow>
             <h2 className="mt-3 max-w-2xl font-display text-h3 text-cream-50">
               Lo último, en vídeo
             </h2>
@@ -243,6 +305,7 @@ function Resenas() {
         <div className="grid gap-10 border-t border-ink/15 pt-16 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-4">
             <SectionHeading
+            eyebrow="05 — Reseñas"
               title={copy.resenas.title}
               description={copy.resenas.description}
               tone="light"
@@ -291,7 +354,8 @@ function Familias() {
     <section className="relative overflow-hidden bg-night-900 py-section text-cream-50">
       <div className="relative mx-auto grid max-w-page gap-12 px-gutter lg:grid-cols-12 lg:gap-20">
         <div className="lg:col-span-5">
-          <SectionHeading title={copy.familias.title} description={copy.familias.description} />
+          <SectionHeading
+            eyebrow="06 — En familia" title={copy.familias.title} description={copy.familias.description} />
           <Reveal delay={80}>
             <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3">
               {copy.familias.services.map((service) => (
@@ -326,7 +390,8 @@ function Llegar() {
     <section id="llegar" className="scroll-mt-24 bg-cream-50 py-section text-ink">
       <div className="mx-auto grid max-w-page gap-12 px-gutter lg:grid-cols-12 lg:gap-20">
         <div className="lg:col-span-5">
-          <SectionHeading title={copy.llegar.title} description={copy.llegar.description} tone="light" />
+          <SectionHeading
+            eyebrow="07 — Cómo llegar" title={copy.llegar.title} description={copy.llegar.description} tone="light" />
 
           <Reveal delay={80}>
             <address className="mt-8 not-italic">
@@ -423,6 +488,7 @@ export default function Inicio() {
       {!heroEstatico && <Hero />}
       {seccionesListas ? (
         <>
+          <Marquee />
           <Historia />
           <CartaDestacada />
           <CouscousBanner />

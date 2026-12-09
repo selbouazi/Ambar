@@ -25,9 +25,12 @@ Claridad, retícula y tipografía. Lo esencial, sin adornos.
    neutros.
 3. **Un solo acento.** El dorado del logotipo (`gold-*`). Nada más compite con
    él: ni amarillo puro, ni segundos acentos, ni degradados de marca.
-4. **Sin decoración.** Sin tramas, sin hojas, sin sombras, sin desenfoques,
-   sin esquinas redondeadas (`--radius-ui: 0`). Las líneas finas
-   (`border-*/15`) son la única estructura visible.
+4. **Pocas piezas, pero con fuerza.** Sin tramas, sin hojas, sin sombras, sin
+   desenfoques, sin esquinas redondeadas (`--radius-ui: 0`). La energía viene
+   de la escala tipográfica y del movimiento, no de adornos. Piezas permitidas,
+   una vez por página como máximo: la cinta de texto (`Marquee`), el sello
+   giratorio (`SelloViernes`) y una banda dorada a sangre (`bg-gold-500`).
+   Las etiquetas numeradas (`Eyebrow`: «01 — La casa») ordenan la lectura.
 5. **Retícula de 12 columnas**, alineación a la izquierda, mucho aire entre
    bloques (`--spacing-section`).
 
@@ -104,7 +107,15 @@ Sin sombras en todo el sitio.
 - Hero a `100svh`, foto real a sangre con `.photo-scrim` (un solo velo
   vertical negro). Orden: nombre → entradilla → CTA → barra de datos.
 - Una sola CTA primaria por pantalla; el resto, secundaria (`onDark`/`onCream`).
-- La copia estática del hero vive en `index.html` y usa los mismos tokens.
+- La copia estática del hero vive en `index.html` y usa los mismos tokens y
+  las mismas clases de animación (`hero-breathe`, `hero-letters`,
+  `hero-fade`); si cambia uno, cambia el otro.
+- Orden: hero → cinta → 01 La casa → 02 La carta (3D) → 03 banda dorada del
+  cuscús → galería → 04 Instagram → 05 Reseñas → 06 En familia → 07 Cómo
+  llegar → cierre.
+- Banda del cuscús: fondo `gold-500`, texto `ink`, CTAs `onGold` (negra) y
+  `onGoldOutline`. A la derecha, el sello giratorio con el precio. Cuando
+  exista la foto real del cuscús (`docs/FOTOS.md`) puede ir junto al sello.
 
 ### Secciones
 
@@ -146,16 +157,35 @@ Sin sombras en todo el sitio.
 
 ## 6. Movimiento e interacción
 
-- Solo `transform` y `opacity`, 150–250 ms, `--ease-premium`.
-- Hover: cambio de color o desplazamiento de 1–2 px; foto a escala 1.01.
+- Solo `transform`, `opacity` y `clip-path`; interacciones 150–250 ms con
+  `--ease-premium`.
+- Hover: cambio de color o desplazamiento de 1–2 px.
+- Catálogo (todo en `src/index.css`):
+  | Clase | Qué hace |
+  |---|---|
+  | `hero-breathe` | La foto del hero pasa de escala 1.14 a 1 en 14 s |
+  | `hero-letters` | Cada letra de «Ambar» sube desde abajo, 70 ms de desfase (`--i`) |
+  | `hero-fade` | Entradilla, CTA y datos aparecen después (`--d`) |
+  | `marquee-track` | Cinta infinita de 38 s; se para al pasar el ratón |
+  | `spin-slow` | Texto circular del sello, una vuelta cada 22 s |
+  | `reveal-photo` | Al hacer scroll la foto se abre (`clip-path`) y se desplaza un poco |
+  | `reveal-clip` | Las fotos de la galería se abren al entrar |
+- Los revelados usan `animation-timeline: view()` dentro de `@supports`: en
+  navegadores sin soporte las fotos se ven quietas, nunca ocultas. Terminan en
+  `inset(-12px)` para no recortar el anillo de foco.
 - Foco: `outline: 2px` con `offset 3px` en `var(--focus-ring)`, que cada
   superficie fija (`bg-night-*` → dorado, `bg-cream-*` → tinta). Toda
   superficie nueva debe usar una de esas clases de fondo para heredar el foco
   correcto.
   Si el anillo cae sobre un fondo distinto al del propio elemento (una
   pestaña clara sobre negro), se fija con `[--focus-ring:var(--color-focus-on-dark)]`.
+- Sobre la banda dorada el foco es tinta: la sección lleva
+  `[--focus-ring:var(--color-focus-on-light)]` (8.18:1). `bg-gold-500` no se
+  añade a las reglas de superficie, porque los botones dorados sobre negro
+  necesitan el anillo dorado.
 - Todo lo pulsable lleva `cursor: pointer` y `touch-action: manipulation`.
-- `prefers-reduced-motion: reduce` desactiva reveal, transiciones y Lenis.
+- `prefers-reduced-motion: reduce` desactiva reveal, transiciones, Lenis y
+  todo el catálogo de arriba (el h1 conserva `aria-label="Ambar"`).
 
 ## 7. Accesibilidad y rendimiento
 
@@ -167,7 +197,9 @@ Sin sombras en todo el sitio.
 ## 8. Prohibido
 
 - Segundo acento, amarillo puro, degradados, sombras, desenfoques, esquinas
-  redondeadas, tramas u ornamentos decorativos.
+  redondeadas, tramas u ornamentos fuera de las piezas de la sección 1.
+- Más de una banda dorada, una cinta o un sello por página.
+- Fotos inventadas o que no correspondan al plato.
 - Valores sueltos en componentes cuando existe un token.
 - Más de una CTA primaria por pantalla.
 - Datos nuevos: precios, horarios, servicios o reseñas que no estén en

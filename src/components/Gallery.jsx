@@ -71,13 +71,13 @@ export default function Gallery({ className = '' }) {
         {photos.map((key, i) => (
           <li
             key={key}
-            className={
+            className={`reveal-clip ${
               i === 0
                 ? 'col-span-2 md:col-span-2 md:row-span-2'
                 : i === photos.length - 1
                   ? 'col-span-2 md:col-span-1'
                   : ''
-            }
+            }`}
           >
             <button
               type="button"
