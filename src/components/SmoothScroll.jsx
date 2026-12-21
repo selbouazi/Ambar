@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import Lenis from 'lenis'
 
@@ -11,6 +11,7 @@ const holder = { current: null }
 export default function SmoothScroll({ children }) {
   const location = useLocation()
   const [enabled, setEnabled] = useState(false)
+  const primeraCarga = useRef(true)
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -48,6 +49,13 @@ export default function SmoothScroll({ children }) {
   // Al cambiar de página: arriba del todo, o al ancla indicada.
   useEffect(() => {
     const hash = location.hash?.replace('#', '')
+
+    // Al abrir la página con un ancla, el HTML ya viene generado y el
+    // navegador ya ha saltado a ella: no se vuelve a desplazar.
+    if (primeraCarga.current) {
+      primeraCarga.current = false
+      if (hash) return
+    }
 
     if (!hash) {
       if (holder.current) holder.current.scrollTo(0, { immediate: true })

@@ -4,7 +4,7 @@ import { menuItemCount } from './menu'
 
 export const copy = {
   nav: {
-    subtitle: 'Restaurante halal · El Vendrell',
+    subtitle: 'Restaurante halal en El Vendrell',
   },
 
   hero: {
@@ -25,7 +25,7 @@ export const copy = {
 
   cartaDestacada: {
     title: 'Lo que no puedes irte sin probar',
-    description: 'Cuatro platos que resumen la casa. La carta completa tiene mucho más.',
+    description: 'Tres maneras de empezar, con los precios de la carta. La carta completa tiene mucho más.',
   },
 
   couscous: {
@@ -34,7 +34,7 @@ export const copy = {
 
   resenas: {
     title: 'Quien viene, repite',
-    description: `Opiniones reales de la ficha de Google · ${site.rating.score.toString().replace('.', ',')} sobre 5 con ${site.rating.count} reseñas.`,
+    description: `Opiniones reales de la ficha de Google. ${site.rating.score.toString().replace('.', ',')} sobre 5 con ${site.rating.count} reseñas.`,
   },
 
   familias: {
@@ -60,7 +60,7 @@ export const copy = {
   cierre: {
     titleA: '¿Te guardamos',
     titleB: 'una mesa?',
-    body: 'Llámanos para reservar, sobre todo si venís en grupo. También puedes pedir para llevar o a domicilio.',
+    body: 'Escríbenos por WhatsApp o llámanos para reservar, sobre todo si venís en grupo. También puedes pedir para llevar o a domicilio.',
   },
 
   gallery: {
@@ -132,7 +132,12 @@ export const copy = {
     faq: [
       {
         question: '¿Es toda la cocina halal?',
-        answer: 'Somos un restaurante halal.',
+        answer:
+          'Somos un restaurante halal. Si quieres saber de dónde viene la carne o cómo está certificada, llámanos al 666 05 55 26.',
+      },
+      {
+        question: '¿Y si tengo alergias o intolerancias?',
+        answer: 'Díselo al personal antes de pedir, o llama al 666 05 55 26, y te indican qué platos puedes tomar.',
       },
       {
         question: '¿Hace falta reservar?',
@@ -143,16 +148,28 @@ export const copy = {
         answer: 'Sí, es un local familiar y hay menú infantil.',
       },
       {
+        question: '¿Podemos ir en grupo?',
+        answer: 'Sí. Llama antes al 666 05 55 26 y dinos cuántos sois, para guardaros la mesa.',
+      },
+      {
         question: '¿Hay opción para llevar?',
         answer: 'Sí: para llevar, a domicilio y entrega sin contacto.',
       },
       {
         question: '¿Qué día hay cuscús?',
-        answer: 'Los viernes (7 €).',
+        answer: 'Los viernes: de pollo, 7 €; de ternera, 8 €.',
       },
       {
         question: '¿Dónde se puede aparcar?',
         answer: 'En la calle, gratis; en horas punta puede costar encontrar plaza.',
+      },
+      {
+        question: '¿Se puede pagar con tarjeta?',
+        answer: 'Sí, con tarjeta de crédito, de débito o con el móvil (NFC).',
+      },
+      {
+        question: '¿Es accesible en silla de ruedas?',
+        answer: 'Sí: el acceso, el aseo y el aparcamiento están adaptados.',
       },
       {
         question: '¿Cuál es el horario?',

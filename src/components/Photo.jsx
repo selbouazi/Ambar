@@ -1,5 +1,6 @@
 import { photoSpecs, getPhoto } from '../data/photos'
 import { StarPattern, StarMotif } from './Ornament'
+import { altFor, useLang } from '../i18n'
 
 const RATIOS = {
   '16/9': 'aspect-[16/9]',
@@ -33,7 +34,8 @@ function BrandPanel({ title, note = 'Fotografía del restaurante' }) {
  * Fotografía responsive con variantes avif/webp/jpg generadas por sharp.
  * Mantiene width/height para CLS 0. No usa fondo de baja resolución: esa
  * segunda descarga competía con el JavaScript y con la foto grande, y solo se
- * veía un instante. Mientras carga queda el fondo `night-800` de la caja.
+ * veía un instante. Mientras carga se ve el color de `fondo`. `segundoPlano`:
+ * foto decorativa que no debe quitarle sitio en la descarga a la principal.
  * Si la foto no existe, muestra un panel de marca.
  */
 export default function Photo({
@@ -46,11 +48,15 @@ export default function Photo({
   className = '',
   imgClassName = '',
   eager = false,
+  segundoPlano = false,
+  fondo = 'bg-cream-100',
   position,
   sizes,
   children,
 }) {
   const spec = photoSpecs[photoKey]
+  const lang = useLang()
+  const altSpec = altFor(spec, lang)
   const asset = getPhoto(photoKey)
   const mobileAsset = mobilePhotoKey ? getPhoto(mobilePhotoKey) : undefined
   const aspect = ratio === 'h-full' ? '' : RATIOS[ratio] || RATIOS[spec?.ratio || '4/3']
@@ -58,7 +64,7 @@ export default function Photo({
 
   if (!asset) {
     return (
-      <div className={`relative overflow-hidden bg-night-800 ${aspect} ${className}`}>
+      <div className={`relative overflow-hidden ${fondo} ${aspect} ${className}`}>
         <BrandPanel title={title || 'Ambar'} note={note} />
         {children}
       </div>
@@ -72,7 +78,7 @@ export default function Photo({
   const fallback = jpg.at(-1) || webp.at(-1)
 
   return (
-    <div className={`relative overflow-hidden bg-night-800 ${aspect} ${className}`}>
+    <div className={`relative overflow-hidden ${fondo} ${aspect} ${className}`}>
       <picture>
         {mobileAsset?.formats.avif?.length ? (
           <source
@@ -102,9 +108,9 @@ export default function Photo({
           sizes={sizes || spec?.sizes || '100vw'}
           width={asset.width}
           height={asset.height}
-          alt={alt || spec?.alt || ''}
+          alt={alt ?? altSpec ?? ''}
           loading={eager || spec?.priority ? 'eager' : 'lazy'}
-          fetchpriority={eager || spec?.priority ? 'high' : 'auto'}
+          fetchpriority={segundoPlano ? 'low' : eager || spec?.priority ? 'high' : 'auto'}
           decoding="async"
           className={`absolute inset-0 h-full w-full object-cover ${imgClassName}`}
           style={{ objectPosition }}

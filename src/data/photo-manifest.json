@@ -1,5 +1,714 @@
 {
   "_comment": "Generado por npm run photos. No editar a mano.",
+  "agua-grande": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/agua-grande-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/agua-grande-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/agua-grande-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/agua-grande-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/agua-grande-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/agua-grande-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/agua-grande-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/agua-grande-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/agua-grande-1200.jpg"
+        }
+      ]
+    }
+  },
+  "agua-pequena": {
+    "width": 960,
+    "height": 720,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/agua-pequena-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/agua-pequena-960.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/agua-pequena-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/agua-pequena-960.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/agua-pequena-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/agua-pequena-960.jpg"
+        }
+      ]
+    }
+  },
+  "alitas": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/alitas-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/alitas-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/alitas-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/alitas-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/alitas-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/alitas-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/alitas-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/alitas-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/alitas-1200.jpg"
+        }
+      ]
+    }
+  },
+  "batido-platano": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/batido-platano-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/batido-platano-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/batido-platano-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/batido-platano-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/batido-platano-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/batido-platano-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/batido-platano-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/batido-platano-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/batido-platano-1200.jpg"
+        }
+      ]
+    }
+  },
+  "bistec": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bistec-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bistec-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/bistec-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bistec-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bistec-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/bistec-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bistec-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bistec-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/bistec-1200.jpg"
+        }
+      ]
+    }
+  },
+  "bocadillo-mixto": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bocadillo-mixto-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bocadillo-mixto-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/bocadillo-mixto-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bocadillo-mixto-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bocadillo-mixto-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/bocadillo-mixto-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bocadillo-mixto-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bocadillo-mixto-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/bocadillo-mixto-1200.jpg"
+        }
+      ]
+    }
+  },
+  "bocadillo-picada": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bocadillo-picada-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bocadillo-picada-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/bocadillo-picada-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bocadillo-picada-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bocadillo-picada-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/bocadillo-picada-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bocadillo-picada-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bocadillo-picada-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/bocadillo-picada-1200.jpg"
+        }
+      ]
+    }
+  },
+  "bocadillo-pollo": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bocadillo-pollo-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bocadillo-pollo-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/bocadillo-pollo-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bocadillo-pollo-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bocadillo-pollo-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/bocadillo-pollo-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bocadillo-pollo-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bocadillo-pollo-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/bocadillo-pollo-1200.jpg"
+        }
+      ]
+    }
+  },
+  "bocadillo-vegetal": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bocadillo-vegetal-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bocadillo-vegetal-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/bocadillo-vegetal-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bocadillo-vegetal-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bocadillo-vegetal-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/bocadillo-vegetal-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bocadillo-vegetal-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bocadillo-vegetal-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/bocadillo-vegetal-1200.jpg"
+        }
+      ]
+    }
+  },
+  "bravas": {
+    "width": 990,
+    "height": 742,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bravas-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bravas-960.avif"
+        },
+        {
+          "width": 990,
+          "height": 742,
+          "src": "/photos/gen/bravas-990.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bravas-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bravas-960.webp"
+        },
+        {
+          "width": 990,
+          "height": 742,
+          "src": "/photos/gen/bravas-990.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/bravas-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/bravas-960.jpg"
+        },
+        {
+          "width": 990,
+          "height": 742,
+          "src": "/photos/gen/bravas-990.jpg"
+        }
+      ]
+    }
+  },
+  "cafe-solo": {
+    "width": 1000,
+    "height": 750,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/cafe-solo-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/cafe-solo-960.avif"
+        },
+        {
+          "width": 1000,
+          "height": 750,
+          "src": "/photos/gen/cafe-solo-1000.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/cafe-solo-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/cafe-solo-960.webp"
+        },
+        {
+          "width": 1000,
+          "height": 750,
+          "src": "/photos/gen/cafe-solo-1000.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/cafe-solo-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/cafe-solo-960.jpg"
+        },
+        {
+          "width": 1000,
+          "height": 750,
+          "src": "/photos/gen/cafe-solo-1000.jpg"
+        }
+      ]
+    }
+  },
+  "cafe": {
+    "width": 410,
+    "height": 410,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 410,
+          "height": 410,
+          "src": "/photos/gen/cafe-410.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 410,
+          "height": 410,
+          "src": "/photos/gen/cafe-410.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 410,
+          "height": 410,
+          "src": "/photos/gen/cafe-410.jpg"
+        }
+      ]
+    }
+  },
+  "callos": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/callos-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/callos-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/callos-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/callos-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/callos-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/callos-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/callos-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/callos-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/callos-1200.jpg"
+        }
+      ]
+    }
+  },
   "comedor": {
     "width": 1179,
     "height": 1551,
@@ -54,6 +763,382 @@
           "width": 1179,
           "height": 1551,
           "src": "/photos/gen/comedor-1179.jpg"
+        }
+      ]
+    }
+  },
+  "cortado": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/cortado-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/cortado-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/cortado-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/cortado-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/cortado-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/cortado-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/cortado-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/cortado-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/cortado-1200.jpg"
+        }
+      ]
+    }
+  },
+  "croquetas": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/croquetas-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/croquetas-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/croquetas-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/croquetas-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/croquetas-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/croquetas-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/croquetas-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/croquetas-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/croquetas-1200.jpg"
+        }
+      ]
+    }
+  },
+  "cuscus": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/cuscus-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/cuscus-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/cuscus-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/cuscus-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/cuscus-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/cuscus-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/cuscus-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/cuscus-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/cuscus-1200.jpg"
+        }
+      ]
+    }
+  },
+  "dorada": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/dorada-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/dorada-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/dorada-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/dorada-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/dorada-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/dorada-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/dorada-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/dorada-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/dorada-1200.jpg"
+        }
+      ]
+    }
+  },
+  "energeticas": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/energeticas-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/energeticas-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/energeticas-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/energeticas-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/energeticas-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/energeticas-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/energeticas-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/energeticas-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/energeticas-1200.jpg"
+        }
+      ]
+    }
+  },
+  "ensalada": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/ensalada-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/ensalada-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/ensalada-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/ensalada-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/ensalada-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/ensalada-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/ensalada-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/ensalada-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/ensalada-1200.jpg"
+        }
+      ]
+    }
+  },
+  "fritura": {
+    "width": 560,
+    "height": 500,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 560,
+          "height": 500,
+          "src": "/photos/gen/fritura-560.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 560,
+          "height": 500,
+          "src": "/photos/gen/fritura-560.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 560,
+          "height": 500,
+          "src": "/photos/gen/fritura-560.jpg"
         }
       ]
     }
@@ -406,60 +1491,365 @@
       ]
     }
   },
-  "hero-interior": {
-    "width": 1179,
-    "height": 874,
-    "position": "center 55%",
+  "gambas": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
     "formats": {
       "avif": [
         {
           "width": 640,
-          "height": 474,
-          "src": "/photos/gen/hero-interior-640.avif"
+          "height": 480,
+          "src": "/photos/gen/gambas-640.avif"
         },
         {
           "width": 960,
-          "height": 712,
-          "src": "/photos/gen/hero-interior-960.avif"
+          "height": 720,
+          "src": "/photos/gen/gambas-960.avif"
         },
         {
-          "width": 1179,
-          "height": 874,
-          "src": "/photos/gen/hero-interior-1179.avif"
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/gambas-1200.avif"
         }
       ],
       "webp": [
         {
           "width": 640,
-          "height": 474,
-          "src": "/photos/gen/hero-interior-640.webp"
+          "height": 480,
+          "src": "/photos/gen/gambas-640.webp"
         },
         {
           "width": 960,
-          "height": 712,
-          "src": "/photos/gen/hero-interior-960.webp"
+          "height": 720,
+          "src": "/photos/gen/gambas-960.webp"
         },
         {
-          "width": 1179,
-          "height": 874,
-          "src": "/photos/gen/hero-interior-1179.webp"
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/gambas-1200.webp"
         }
       ],
       "jpg": [
         {
           "width": 640,
-          "height": 474,
+          "height": 480,
+          "src": "/photos/gen/gambas-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/gambas-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/gambas-1200.jpg"
+        }
+      ]
+    }
+  },
+  "hamburguesa-doble": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/hamburguesa-doble-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/hamburguesa-doble-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/hamburguesa-doble-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/hamburguesa-doble-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/hamburguesa-doble-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/hamburguesa-doble-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/hamburguesa-doble-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/hamburguesa-doble-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/hamburguesa-doble-1200.jpg"
+        }
+      ]
+    }
+  },
+  "hamburguesa": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/hamburguesa-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/hamburguesa-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/hamburguesa-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/hamburguesa-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/hamburguesa-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/hamburguesa-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/hamburguesa-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/hamburguesa-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/hamburguesa-1200.jpg"
+        }
+      ]
+    }
+  },
+  "hero-interior": {
+    "width": 1606,
+    "height": 979,
+    "position": "center 55%",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 390,
+          "src": "/photos/gen/hero-interior-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 585,
+          "src": "/photos/gen/hero-interior-960.avif"
+        },
+        {
+          "width": 1440,
+          "height": 878,
+          "src": "/photos/gen/hero-interior-1440.avif"
+        },
+        {
+          "width": 1606,
+          "height": 979,
+          "src": "/photos/gen/hero-interior-1606.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 390,
+          "src": "/photos/gen/hero-interior-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 585,
+          "src": "/photos/gen/hero-interior-960.webp"
+        },
+        {
+          "width": 1440,
+          "height": 878,
+          "src": "/photos/gen/hero-interior-1440.webp"
+        },
+        {
+          "width": 1606,
+          "height": 979,
+          "src": "/photos/gen/hero-interior-1606.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 390,
           "src": "/photos/gen/hero-interior-640.jpg"
         },
         {
           "width": 960,
-          "height": 712,
+          "height": 585,
           "src": "/photos/gen/hero-interior-960.jpg"
         },
         {
-          "width": 1179,
-          "height": 874,
-          "src": "/photos/gen/hero-interior-1179.jpg"
+          "width": 1440,
+          "height": 878,
+          "src": "/photos/gen/hero-interior-1440.jpg"
+        },
+        {
+          "width": 1606,
+          "height": 979,
+          "src": "/photos/gen/hero-interior-1606.jpg"
+        }
+      ]
+    }
+  },
+  "latas": {
+    "width": 1000,
+    "height": 750,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/latas-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/latas-960.avif"
+        },
+        {
+          "width": 1000,
+          "height": 750,
+          "src": "/photos/gen/latas-1000.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/latas-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/latas-960.webp"
+        },
+        {
+          "width": 1000,
+          "height": 750,
+          "src": "/photos/gen/latas-1000.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/latas-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/latas-960.jpg"
+        },
+        {
+          "width": 1000,
+          "height": 750,
+          "src": "/photos/gen/latas-1000.jpg"
+        }
+      ]
+    }
+  },
+  "lubina-plancha": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/lubina-plancha-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/lubina-plancha-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/lubina-plancha-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/lubina-plancha-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/lubina-plancha-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/lubina-plancha-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/lubina-plancha-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/lubina-plancha-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/lubina-plancha-1200.jpg"
         }
       ]
     }
@@ -580,6 +1970,1295 @@
       ]
     }
   },
+  "nuggets": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/nuggets-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/nuggets-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/nuggets-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/nuggets-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/nuggets-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/nuggets-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/nuggets-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/nuggets-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/nuggets-1200.jpg"
+        }
+      ]
+    }
+  },
+  "paella": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/paella-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/paella-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/paella-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/paella-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/paella-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/paella-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/paella-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/paella-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/paella-1200.jpg"
+        }
+      ]
+    }
+  },
+  "patas-vaca": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/patas-vaca-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/patas-vaca-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/patas-vaca-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/patas-vaca-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/patas-vaca-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/patas-vaca-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/patas-vaca-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/patas-vaca-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/patas-vaca-1200.jpg"
+        }
+      ]
+    }
+  },
+  "picada-brasa": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/picada-brasa-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/picada-brasa-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/picada-brasa-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/picada-brasa-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/picada-brasa-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/picada-brasa-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/picada-brasa-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/picada-brasa-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/picada-brasa-1200.jpg"
+        }
+      ]
+    }
+  },
+  "picada-combinado": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/picada-combinado-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/picada-combinado-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/picada-combinado-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/picada-combinado-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/picada-combinado-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/picada-combinado-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/picada-combinado-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/picada-combinado-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/picada-combinado-1200.jpg"
+        }
+      ]
+    }
+  },
+  "picada-salsa": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/picada-salsa-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/picada-salsa-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/picada-salsa-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/picada-salsa-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/picada-salsa-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/picada-salsa-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/picada-salsa-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/picada-salsa-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/picada-salsa-1200.jpg"
+        }
+      ]
+    }
+  },
+  "pinchitos-combinado": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pinchitos-combinado-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pinchitos-combinado-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pinchitos-combinado-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pinchitos-combinado-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pinchitos-combinado-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pinchitos-combinado-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pinchitos-combinado-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pinchitos-combinado-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pinchitos-combinado-1200.jpg"
+        }
+      ]
+    }
+  },
+  "pinchitos-ternera": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pinchitos-ternera-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pinchitos-ternera-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pinchitos-ternera-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pinchitos-ternera-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pinchitos-ternera-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pinchitos-ternera-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pinchitos-ternera-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pinchitos-ternera-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pinchitos-ternera-1200.jpg"
+        }
+      ]
+    }
+  },
+  "pinchitos": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pinchitos-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pinchitos-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pinchitos-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pinchitos-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pinchitos-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pinchitos-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pinchitos-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pinchitos-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pinchitos-1200.jpg"
+        }
+      ]
+    }
+  },
+  "pizza-mediana": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pizza-mediana-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pizza-mediana-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pizza-mediana-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pizza-mediana-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pizza-mediana-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pizza-mediana-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pizza-mediana-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pizza-mediana-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pizza-mediana-1200.jpg"
+        }
+      ]
+    }
+  },
+  "pizza-pequena": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pizza-pequena-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pizza-pequena-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pizza-pequena-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pizza-pequena-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pizza-pequena-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pizza-pequena-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pizza-pequena-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pizza-pequena-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pizza-pequena-1200.jpg"
+        }
+      ]
+    }
+  },
+  "pollo-asado": {
+    "width": 900,
+    "height": 675,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pollo-asado-640.avif"
+        },
+        {
+          "width": 900,
+          "height": 675,
+          "src": "/photos/gen/pollo-asado-900.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pollo-asado-640.webp"
+        },
+        {
+          "width": 900,
+          "height": 675,
+          "src": "/photos/gen/pollo-asado-900.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pollo-asado-640.jpg"
+        },
+        {
+          "width": 900,
+          "height": 675,
+          "src": "/photos/gen/pollo-asado-900.jpg"
+        }
+      ]
+    }
+  },
+  "pollo-brasa": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pollo-brasa-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pollo-brasa-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pollo-brasa-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pollo-brasa-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pollo-brasa-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pollo-brasa-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pollo-brasa-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pollo-brasa-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pollo-brasa-1200.jpg"
+        }
+      ]
+    }
+  },
+  "pollo-entero": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pollo-entero-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pollo-entero-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pollo-entero-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pollo-entero-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pollo-entero-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pollo-entero-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/pollo-entero-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/pollo-entero-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/pollo-entero-1200.jpg"
+        }
+      ]
+    }
+  },
+  "salchichas-brasa": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/salchichas-brasa-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/salchichas-brasa-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/salchichas-brasa-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/salchichas-brasa-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/salchichas-brasa-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/salchichas-brasa-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/salchichas-brasa-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/salchichas-brasa-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/salchichas-brasa-1200.jpg"
+        }
+      ]
+    }
+  },
+  "salchichas-combinado": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/salchichas-combinado-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/salchichas-combinado-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/salchichas-combinado-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/salchichas-combinado-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/salchichas-combinado-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/salchichas-combinado-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/salchichas-combinado-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/salchichas-combinado-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/salchichas-combinado-1200.jpg"
+        }
+      ]
+    }
+  },
+  "sardinas": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/sardinas-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/sardinas-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/sardinas-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/sardinas-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/sardinas-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/sardinas-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/sardinas-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/sardinas-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/sardinas-1200.jpg"
+        }
+      ]
+    }
+  },
+  "sopa-marisco": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/sopa-marisco-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/sopa-marisco-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/sopa-marisco-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/sopa-marisco-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/sopa-marisco-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/sopa-marisco-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/sopa-marisco-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/sopa-marisco-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/sopa-marisco-1200.jpg"
+        }
+      ]
+    }
+  },
+  "taco-marisco": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/taco-marisco-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/taco-marisco-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/taco-marisco-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/taco-marisco-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/taco-marisco-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/taco-marisco-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/taco-marisco-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/taco-marisco-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/taco-marisco-1200.jpg"
+        }
+      ]
+    }
+  },
+  "taco-mixto": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/taco-mixto-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/taco-mixto-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/taco-mixto-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/taco-mixto-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/taco-mixto-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/taco-mixto-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/taco-mixto-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/taco-mixto-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/taco-mixto-1200.jpg"
+        }
+      ]
+    }
+  },
+  "taco-ternera": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/taco-ternera-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/taco-ternera-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/taco-ternera-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/taco-ternera-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/taco-ternera-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/taco-ternera-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/taco-ternera-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/taco-ternera-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/taco-ternera-1200.jpg"
+        }
+      ]
+    }
+  },
+  "tacos": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/tacos-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/tacos-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/tacos-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/tacos-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/tacos-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/tacos-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/tacos-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/tacos-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/tacos-1200.jpg"
+        }
+      ]
+    }
+  },
+  "tajin-cordero": {
+    "width": 640,
+    "height": 480,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/tajin-cordero-640.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/tajin-cordero-640.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/tajin-cordero-640.jpg"
+        }
+      ]
+    }
+  },
   "tajine": {
     "width": 1179,
     "height": 1557,
@@ -634,6 +3313,92 @@
           "width": 1179,
           "height": 1557,
           "src": "/photos/gen/tajine-1179.jpg"
+        }
+      ]
+    }
+  },
+  "zaazaa": {
+    "width": 1200,
+    "height": 900,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/zaazaa-640.avif"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/zaazaa-960.avif"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/zaazaa-1200.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/zaazaa-640.webp"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/zaazaa-960.webp"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/zaazaa-1200.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 640,
+          "height": 480,
+          "src": "/photos/gen/zaazaa-640.jpg"
+        },
+        {
+          "width": 960,
+          "height": 720,
+          "src": "/photos/gen/zaazaa-960.jpg"
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "src": "/photos/gen/zaazaa-1200.jpg"
+        }
+      ]
+    }
+  },
+  "zumo-naranja": {
+    "width": 576,
+    "height": 432,
+    "position": "center",
+    "formats": {
+      "avif": [
+        {
+          "width": 576,
+          "height": 432,
+          "src": "/photos/gen/zumo-naranja-576.avif"
+        }
+      ],
+      "webp": [
+        {
+          "width": 576,
+          "height": 432,
+          "src": "/photos/gen/zumo-naranja-576.webp"
+        }
+      ],
+      "jpg": [
+        {
+          "width": 576,
+          "height": 432,
+          "src": "/photos/gen/zumo-naranja-576.jpg"
         }
       ]
     }

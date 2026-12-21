@@ -27,6 +27,26 @@ export interface MadridNow {
   dayLabel: string
 }
 
+const DAY_NAMES_CA: Record<DayKey, string> = {
+  monday: 'dilluns',
+  tuesday: 'dimarts',
+  wednesday: 'dimecres',
+  thursday: 'dijous',
+  friday: 'divendres',
+  saturday: 'dissabte',
+  sunday: 'diumenge',
+}
+
+const DAY_NAMES_AR: Record<DayKey, string> = {
+  monday: 'الاثنين',
+  tuesday: 'الثلاثاء',
+  wednesday: 'الأربعاء',
+  thursday: 'الخميس',
+  friday: 'الجمعة',
+  saturday: 'السبت',
+  sunday: 'الأحد',
+}
+
 const DAY_NAMES: Record<DayKey, string> = {
   monday: 'lunes',
   tuesday: 'martes',
@@ -71,7 +91,7 @@ function toMinutes(time?: string): number | null {
 
 export interface OpenState {
   open: boolean
-  /** Texto corto: «Abierto ahora · cierra a las 24:00». */
+  /** Texto corto: «Abierto ahora, cierra a las 24:00». */
   label: string
 }
 
@@ -79,7 +99,9 @@ export interface OpenState {
  * Estado en vivo según el horario confirmado de site.ts. Devuelve null si
  * el horario no está confirmado: entonces la web no anuncia «abierto ahora».
  */
-export function getOpenState(date: Date = new Date()): OpenState | null {
+export function getOpenState(date: Date = new Date(), lang: 'es' | 'ca' | 'ar' = 'es'): OpenState | null {
+  const ca = lang === 'ca'
+  const ar = lang === 'ar'
   if (!site.scheduleConfirmed) return null
   const now = getMadridNow(date)
   const todayIndex = WEEK.indexOf(now.dayKey)
@@ -89,10 +111,18 @@ export function getOpenState(date: Date = new Date()): OpenState | null {
 
   if (today && !today.closed && opens !== null && closes !== null) {
     if (now.minutes >= opens && now.minutes < closes) {
-      return { open: true, label: `Abierto ahora · cierra a las ${prettyTime(today.closes)}` }
+      return { open: true, label: ar
+          ? `مفتوح الآن، نغلق في ${prettyTime(today.closes)}`
+          : ca
+          ? `Obert ara, tanca a les ${prettyTime(today.closes)}`
+          : `Abierto ahora, cierra a las ${prettyTime(today.closes)}` }
     }
     if (now.minutes < opens) {
-      return { open: false, label: `Cerrado · abre hoy a las ${prettyTime(today.opens)}` }
+      return { open: false, label: ar
+          ? `مغلق، نفتح اليوم في ${prettyTime(today.opens)}`
+          : ca
+          ? `Tancat, obre avui a les ${prettyTime(today.opens)}`
+          : `Cerrado, abre hoy a las ${prettyTime(today.opens)}` }
     }
   }
 
@@ -100,8 +130,16 @@ export function getOpenState(date: Date = new Date()): OpenState | null {
     const key = WEEK[(todayIndex + step) % 7]
     const day = site.hours.find((d) => d.key === key)
     if (day && !day.closed && day.opens) {
+      if (ar) {
+        const mata = step === 1 ? 'غدًا' : `يوم ${DAY_NAMES_AR[key]}`
+        return { open: false, label: `مغلق، نفتح ${mata} في ${prettyTime(day.opens)}` }
+      }
+      if (ca) {
+        const quan = step === 1 ? 'demà' : `el ${DAY_NAMES_CA[key]}`
+        return { open: false, label: `Tancat, obre ${quan} a les ${prettyTime(day.opens)}` }
+      }
       const when = step === 1 ? 'mañana' : `el ${DAY_NAMES[key]}`
-      return { open: false, label: `Cerrado · abre ${when} a las ${prettyTime(day.opens)}` }
+      return { open: false, label: `Cerrado, abre ${when} a las ${prettyTime(day.opens)}` }
     }
   }
   return null

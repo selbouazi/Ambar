@@ -1,22 +1,19 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
 import './index.css'
 
-// Las animaciones de entrada solo se activan si el navegador puede observar el
-// scroll. Sin JavaScript (o sin IntersectionObserver) todo el contenido queda
-// visible desde el primer píxel.
-if (typeof IntersectionObserver !== 'undefined') {
-  document.documentElement.classList.add('js')
-}
-
-// Se pinta el arranque estático de la portada (index.html) con el HTML y el
-// CSS; React monta debajo, en #root, sin tocarlo.
-createRoot(document.getElementById('root')).render(
+const app = (
   <StrictMode>
     <BrowserRouter>
       <App />
     </BrowserRouter>
-  </StrictMode>,
+  </StrictMode>
 )
+
+// En producción cada ruta llega con su HTML ya generado (scripts/prerender.mjs):
+// React lo hidrata sin volver a pintarlo. En desarrollo #root llega vacío.
+const root = document.getElementById('root')
+if (root.hasChildNodes()) hydrateRoot(root, app)
+else createRoot(root).render(app)

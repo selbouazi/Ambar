@@ -27,8 +27,8 @@ Queda por confirmar:
 
 ## 3. Carta y precios
 
-- Precio de «Croquetas / Fingers / Nuggets» (en la carta figura «Consultar»).
-- Confirmar que el cuscús sigue siendo solo de los viernes y a 7 €.
+- Precio de «Croquetas / Fingers»: no están en la carta física (diciembre de 2026); sale «Consultar».
+- Precios revisados con la carta física el 17 de diciembre de 2026.
 - Confirmar precios de temporada y disponibilidad de pescado fresco.
 - Texto de alérgenos: la web remite al personal, pero conviene revisar la
   obligación de información al consumidor.
@@ -78,3 +78,31 @@ Queda por confirmar:
 - Las reseñas se muestran como extractos. No se inventan estrellas por reseña.
 - No se incluye `aggregateRating` en el JSON-LD para no duplicar la valoración
   de Google sin control del titular.
+
+## Añadido en la mejora de diciembre de 2026
+
+- **Reparto a domicilio**: enlace y plataforma (`site.orders.deliveryUrl` y
+  `deliveryPlatform`). Mientras estén vacíos, no aparece el botón «Pedir en…».
+- **WhatsApp para reservas**: el formulario ya abre WhatsApp con el mensaje
+  escrito. Falta comprobar que el 666 05 55 26 recibe WhatsApp; si no, poner
+  `site.orders.whatsappConfirmed: false` y la reserva solo ofrecerá llamar.
+- **Dominio propio**: cambiar `SITE_URL` en `src/data/site.ts` (canonical,
+  hreflang, sitemap y Open Graph salen de ahí).
+- **Fotos de platos**: la carta solo tiene foto en tajín de carne, tajín de
+  pollo, cuscús y té verde (fotos reales del local). El resto necesita foto
+  real del plato; la del cuscús enviada por el titular mide 361 px y solo sirve
+  para la miniatura.
+- **Halal, datos que faltan**: de dónde viene la carne, qué certificado tiene y
+  si se sirve alcohol. Con eso se completa la primera pregunta frecuente
+  (`info.faq` en `copy.ts`, `copy.ca.ts` y `copy.ar.ts`); ahora remite al teléfono.
+- **Más reseñas**: solo hay 3 de Google copiadas. Hacen falta 3–5 más, con el
+  texto literal y el autor (`reviews` en `src/data/site.ts`).
+- **Árabe (`/ar`)**: traducción hecha para la web, pendiente de revisión por el
+  titular: `src/data/copy.ar.ts`, `src/data/menu.ar.ts`, `src/data/ui.ar.ts`,
+  `SITE_AR` en `src/i18n.jsx`, los mensajes de `lib/hours.ts` y `Reserva.jsx`, y
+  `altAr` en `photo-specs.json`. Las reseñas y las páginas legales se quedan en
+  castellano. La letra árabe es la de cada sistema; falta elegir una propia.
+- **Catalán (`/ca`)**: traducción hecha para la web, pendiente de revisión por
+  el titular: `src/data/copy.ca.ts`, `src/data/menu.ca.ts`, `altCa` en
+  `photo-specs.json` y los textos `t('…', '…')` de los componentes. Las
+  reseñas y las páginas legales se quedan en castellano.

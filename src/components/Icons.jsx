@@ -118,12 +118,15 @@ const filledPaths = {
   ),
 }
 
+/** Los que señalan una dirección se reflejan en árabe. */
+const DIRECCIONALES = ['arrow', 'quote']
+
 export default function Icon({ name, className = 'h-6 w-6' }) {
   const filled = Boolean(filledPaths[name])
   return (
     <svg
       viewBox="0 0 24 24"
-      className={className}
+      className={DIRECCIONALES.includes(name) ? `rtl:-scale-x-100 ${className}` : className}
       fill={filled ? 'currentColor' : 'none'}
       stroke={filled ? 'none' : 'currentColor'}
       strokeWidth={filled ? undefined : '1.5'}

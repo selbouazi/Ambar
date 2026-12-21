@@ -1,6 +1,6 @@
 import Seo from '../components/Seo'
-import Reveal from '../components/Reveal'
 import { StarPattern } from '../components/Ornament'
+import Reveal from '../components/Reveal'
 import { site, telHref } from '../data/site'
 import { legalName, legalNif } from '../data/business'
 import { copy } from '../data/copy'
@@ -10,18 +10,19 @@ function LegalLayout({ title, description, path, children }) {
     <>
       <Seo title={`${title} · ${site.name}`} description={description} path={path} />
 
-      <header className="relative overflow-hidden bg-night-950 pb-12 pt-28 text-cream-50 sm:pb-14 lg:pt-36">
-        <StarPattern className="pointer-events-none absolute inset-0 h-full w-full star-texture" tile={190} />
+      <header className="relative overflow-hidden bg-terra-800 pb-12 pt-28 text-cream-50 sm:pb-14 lg:pt-36">
+        <StarPattern className="pointer-events-none absolute inset-0 h-full w-full star-texture-terra" tile={150} />
         <div className="relative mx-auto max-w-[86rem] px-5 sm:px-8 lg:px-12">
           <Reveal priority>
-            <h1 className="max-w-3xl font-display text-[clamp(2.8rem,7vw,5.4rem)] leading-[0.9] tracking-[-0.02em] text-cream-50">
+            <h1 className="max-w-3xl font-display text-[clamp(2.4rem,5.5vw,4.2rem)] leading-[1] tracking-[-0.015em] text-cream-50">
               {title}
             </h1>
-            <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-cream-200">
+            <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-cream-100">
               {description}
             </p>
           </Reveal>
         </div>
+        <span aria-hidden="true" className="borde-arcos absolute inset-x-0 bottom-0 text-cream-50" />
       </header>
 
       <section className="bg-cream-50 py-16 text-ink sm:py-20">

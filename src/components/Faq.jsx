@@ -10,7 +10,7 @@ export default function Faq({ items, className = '' }) {
   const baseId = useId().replace(/[^a-zA-Z0-9]/g, '')
 
   return (
-    <div className={`divide-y divide-cream-100/12 border-y border-cream-100/12 ${className}`}>
+    <div className={`divide-y divide-ink/12 border-y border-ink/12 ${className}`}>
       {items.map((item, index) => {
         const isOpen = openIndex === index
         const buttonId = `faq-${baseId}-${index}-boton`
@@ -25,14 +25,14 @@ export default function Faq({ items, className = '' }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="flex w-full items-center justify-between gap-6 py-5 text-left"
+                className="flex w-full items-center justify-between gap-6 py-5 text-start"
               >
-                <span className="text-[17px] font-medium leading-snug text-cream-50 sm:text-[18px]">
+                <span className="text-[17px] font-medium leading-snug text-ink sm:text-[18px]">
                   {item.question}
                 </span>
                 <span
                   className={`grid h-9 w-9 shrink-0 place-items-center border ${
-                    isOpen ? 'border-gold-500 bg-gold-500 text-night-950' : 'border-cream-100/30 text-cream-200'
+                    isOpen ? 'border-gold-700 bg-gold-700 text-cream-50' : 'border-ink/25 text-ink-soft'
                   }`}
                   aria-hidden="true"
                 >
@@ -46,9 +46,9 @@ export default function Faq({ items, className = '' }) {
               role="region"
               aria-labelledby={buttonId}
               hidden={!isOpen}
-              className="pb-6 pr-12"
+              className="pb-6 pe-12"
             >
-              <p className="max-w-2xl text-[16px] leading-relaxed text-cream-200">{item.answer}</p>
+              <p className="max-w-2xl text-[16px] leading-relaxed text-ink-soft">{item.answer}</p>
             </div>
           </div>
         )

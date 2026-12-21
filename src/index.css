@@ -1,16 +1,24 @@
+/* Hallmark · shape: regrouped to 5 sections (hero, la carta, el local, reseñas, visita y reserva) plus the footer · genre: editorial · theme: brand · redesign: full, second pass after the owner found the dark version ugly · job: book
+ * paper: sand #f4e6cc with #fbf2e2 cards, terracotta #74301a bands (carta, page heads, footer) under the brand octagram · accent: amber #e8a93f on terracotta, gold-700 on sand · display: Gloock · body: Inter (found in the project) · hero: split, name and actions left, the tajine large on the right (first on mobile) · nav: kept, light · footer: kept, a mast, light · signature: the house dishes as large real photos with menu prices under them
+ * axes: warm/display-serif/colour · posture: sand and terracotta bands, dishes in Moroccan arches, prices in terracotta pills · contrast: pass · fold: pass · v3.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, three real dish photos only (tajín de pollo, marisco, batidos); the rest of the carta waits for the owner's photos */
+/* Hallmark · tokens: the project's own @theme block below; scaffold tokens.css/base.css not imported, they would replace the brand */
+/* Hallmark · dropped onClick={close} · the gallery closes with a <form method="dialog"> button, Esc and a click outside */
+/* Hallmark · dropped the Instagram reels section and the map from the home · the owner found the page long; Instagram stays as a link, the map on /el-local */
+/* Hallmark · kept links /, /carta, /carta#platos, /el-local#horario, /resenas, the nav and footer links and the dish links · now written as path('/carta') or {item.to} so the /ca version points to /ca/carta; checked in the rendered page */
+/* Hallmark · dropped clock · the live open/closed status replaces it, with the same hours */
+/* Hallmark · dropped headings "Cuscús, los viernes", "Para venir en familia, sin prisa", "Lo último, en Instagram" and "Antes de venir" · merged into la carta and visita; the hero h1 keeps "Ambar" with a hidden suffix */
+/* Hallmark · dropped image hero-interior · the page leads with the food */
+/* Hallmark · waive 80 · the octagram star-texture at 9% behind terracotta bands · it is the brand's own pattern from the printed menu, a texture and not an illustration */
 @import "tailwindcss";
-
-/* El arranque estático de la portada vive en index.html: sus clases tienen
-   que entrar en el CSS aunque estén fuera de src/. */
-@source "../index.html";
 
 /* ── Tipografías propias ──────────────────────────────────────────────────
    Se sirven desde el mismo dominio: sin peticiones a Google, sin cookies de
    terceros. Anton (display) e Inter (texto) son fuentes OFL. */
 
 @font-face {
-  font-family: "Anton";
-  src: url("/fonts/anton-latin.woff2") format("woff2");
+  font-family: "Gloock";
+  src: url("/fonts/gloock-latin.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -30,9 +38,20 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Georgia ajustada a las medidas de Gloock: el cambio de fuente no mueve nada. */
+@font-face {
+  font-family: "Gloock Fallback";
+  src: local("Georgia");
+  size-adjust: 104%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 @theme {
-  /* Dos familias: Anton para titulares, Inter para todo lo demás. */
-  --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
+  /* Dos familias: Gloock (serifa de alto contraste) para titulares, Inter
+     para el texto. Fallback serif con métricas parecidas. */
+  --font-display: "Gloock", "Gloock Fallback", Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   /* Negros cálidos, no neutros. */
@@ -42,17 +61,38 @@
   --color-night-700: #2c281f;
 
   /* Dorado extraído del logotipo (rango #a07028–#e8c870). */
+  --color-gold-800: #6a4b1b;
   --color-gold-700: #7c5a23;
   --color-gold-600: #a57c37;
   --color-gold-500: #c8a35a;
   --color-gold-400: #d6b46c;
   --color-gold-300: #e5cf9c;
 
-  /* Papel cálido. */
-  --color-cream-50: #f5efe3;
-  --color-cream-100: #e9e0d0;
+  /* Arena cálida: la web vive en claro, pero nunca en blanco. paper es la
+     tarjeta sobre arena. */
+  --color-paper: #fbf2e2;
+  --color-cream-50: #f4e6cc;
+  --color-cream-100: #ead4ae;
   --color-cream-200: #c8bca8;
   --color-cream-300: #a99d88;
+
+  /* Terracota: las bandas de color (carta, cabeceras, pie). Ámbar encima,
+     para precios y acciones: 4,9:1 sobre terra-800. */
+  --color-terra-700: #8f3b1e;
+  --color-terra-800: #74301a;
+  --color-terra-900: #5c2614;
+  --shadow-carta: 0 1px 0 rgb(116 48 26 / 0.06), 0 14px 30px -22px rgb(116 48 26 / 0.45);
+  --shadow-plato: 0 18px 40px -12px rgb(0 0 0 / 0.5);
+  /* Colores oficiales de las banderas del selector de idioma. */
+  --color-bandera-rojo: #aa151b;
+  --color-bandera-gualda: #f1bf00;
+  --color-senyera-or: #fcdd09;
+  --color-senyera-gules: #da121a;
+  --color-bandera-ma-rojo: #c1272d;
+  --color-bandera-ma-verde: #006233;
+  --color-amber-300: #f2c77a;
+  --color-amber-400: #e8a93f;
+  --color-amber-500: #d9922a;
 
   /* Texto sobre papel. */
   --color-ink: #17140f;
@@ -66,12 +106,17 @@
   /* Estado en vivo. */
   --color-open: #9ac7a0;
 
+  /* Anillo de foco: claro sobre fondo oscuro, oscuro sobre papel. */
+  --color-focus: var(--color-gold-700);
+  --color-focus-on-light: var(--color-gold-700);
+
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ── Base ─────────────────────────────────────────────────────────────── */
 
 html {
+  overflow-x: clip;
   scroll-behavior: auto;
   -webkit-text-size-adjust: 100%;
   /* El foco de teclado y los anclas no quedan bajo la barra fija superior. */
@@ -110,14 +155,32 @@ html.lenis body {
 }
 
 body {
-  background-color: var(--color-night-950);
-  color: var(--color-cream-50);
+  background-color: var(--color-cream-50);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Titulares repartidos en líneas parejas; párrafos sin palabras huérfanas. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+/* Respuesta al pulsar en todo lo que se pulsa. */
+:where(a[href], button, summary):active {
+  opacity: 0.86;
 }
 
 /* La barra inferior móvil ocupa 4rem: reservamos el hueco. */
@@ -132,8 +195,27 @@ body {
   color: var(--color-night-950);
 }
 
+/* Cada banda fija el color del anillo según su fondo (contraste >= 3:1). */
+:where([class^='bg-cream-'], [class*=' bg-cream-']) {
+  --color-focus: var(--color-focus-on-light);
+}
+
+:where([class^='bg-night-'], [class*=' bg-night-'], [class^='bg-terra-'], [class*=' bg-terra-']) {
+  --color-focus: var(--color-gold-400);
+}
+
+/* Las píldoras de categoría: el anillo se dibuja sobre la franja arena, no sobre la píldora. */
+.chip-categoria {
+  --color-focus: var(--color-terra-800);
+}
+
+/* Dentro de las tarjetas ámbar el anillo se dibuja sobre ámbar: va en terracota oscura. */
+.foco-oscuro {
+  --color-focus: var(--color-terra-900);
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-gold-500);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -142,22 +224,28 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* ── Reveal sin dependencias ────────────────────────────────────────────── */
+/* ── Árabe (/ar): de derecha a izquierda ───────────────────────────────── */
 
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 220ms var(--ease-premium),
-    transform 220ms var(--ease-premium);
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
+/* Gloock e Inter no tienen letras árabes: cada sistema pone la suya. Las cifras
+   y el nombre de la casa siguen en las fuentes de la marca. */
+:root:lang(ar) {
+  --font-display: "Gloock", "Noto Naskh Arabic", "Geeza Pro", "Times New Roman", serif;
+  --font-sans: "Inter", "Segoe UI", "Geeza Pro", "Noto Sans Arabic", system-ui, sans-serif;
 }
 
-.js [data-reveal].is-in {
-  opacity: 1;
-  transform: none;
-  will-change: auto;
+/* El árabe va ligado: el espaciado entre letras lo rompe. Y sube y baja más
+   que el latino, así que los titulares necesitan más interlínea. */
+:root:lang(ar) :is(h1, h2, h3, a, button, .font-display):not(.latino) {
+  letter-spacing: 0;
+}
+
+:root:lang(ar) :is(h1, h2, h3):not(.latino) {
+  line-height: 1.35;
+}
+
+/* Los textos dentro de los dibujos (sellos) están en letra latina. */
+svg {
+  direction: ltr;
 }
 
 /* ── Enlaces con subrayado ámbar que crece ─────────────────────────────── */
@@ -176,6 +264,10 @@ body {
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 200ms var(--ease-premium);
+}
+
+[dir='rtl'] .gold-underline::after {
+  transform-origin: right;
 }
 
 .gold-underline:hover::after,
@@ -209,17 +301,32 @@ body {
   background:
     linear-gradient(
       to top,
-      rgba(16, 15, 12, 0.97) 0%,
-      rgba(16, 15, 12, 0.72) 46%,
-      rgba(16, 15, 12, 0.26) 100%
+      color-mix(in srgb, var(--color-night-950) 97%, transparent) 0%,
+      color-mix(in srgb, var(--color-night-950) 72%, transparent) 46%,
+      color-mix(in srgb, var(--color-night-950) 26%, transparent) 100%
     ),
-    linear-gradient(105deg, rgba(16, 15, 12, 0.66) 0%, rgba(16, 15, 12, 0.04) 68%);
+    linear-gradient(
+      105deg,
+      color-mix(in srgb, var(--color-night-950) 66%, transparent) 0%,
+      color-mix(in srgb, var(--color-night-950) 4%, transparent) 68%
+    );
 }
 
 /* Trama de estrella octogonal, muy tenue, como la carta. */
 .star-texture {
   color: var(--color-gold-500);
   opacity: 0.045;
+}
+
+/* Sobre terracota la estrella se ve más: es la trama de la carta impresa. */
+.star-texture-terra {
+  color: var(--color-amber-300);
+  opacity: 0.09;
+}
+
+/* Arco marroquí para las fotos de platos. */
+.arco {
+  border-radius: 999px 999px 4px 4px;
 }
 
 /* ── Accesibilidad: movimiento reducido ───────────────────────────────── */
@@ -229,17 +336,107 @@ body {
     scroll-behavior: auto;
   }
 
-  .js [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Ventana de la galería (<dialog> nativo) ──────────────────────────── */
+
+/* Sin esto, el scroll sobre el fondo o dentro de la ventana mueve la página. */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: transparent;
+}
+
+/* ── Motivos de la casa ─────────────────────────────────────────────────── */
+
+/* Fila de arcos marroquíes en el color del texto: remata el borde de una franja. */
+.borde-arcos {
+  display: block;
+  height: 22px;
+  background: currentColor;
+  mask: radial-gradient(circle at 50% 100%, black 21px, transparent 22px) 0 100% / 44px 22px repeat-x;
+}
+
+/* Movimiento ligado al scroll: nada se mueve solo, todo acaba en su sitio y
+   sin soporte (o con movimiento reducido) se queda quieto. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sube {
+      animation: sube linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .cinta-pista {
+      animation: cinta linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    [dir='rtl'] .cinta-pista {
+      animation-name: cinta-rtl;
+    }
+    .sello-gira {
+      animation: gira linear both;
+      animation-timeline: scroll(root);
+    }
+    .flota {
+      animation: flota linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes sube {
+  from {
+    translate: 0 64px;
+    scale: 0.96;
+  }
+  to {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes cinta {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -28% 0;
+  }
+}
+
+@keyframes cinta-rtl {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 28% 0;
+  }
+}
+
+@keyframes gira {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes flota {
+  from {
+    translate: 0 24px;
+  }
+  to {
+    translate: 0 -36px;
   }
 }
