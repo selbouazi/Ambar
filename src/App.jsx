@@ -1,5 +1,6 @@
-import { useLayoutEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { uiAr } from './data/ui.ar'
+import { LangContext, langOf, stripLang } from './i18n'
 import SmoothScroll from './components/SmoothScroll'
 import Navbar from './components/Navbar'
 import MobileBar from './components/MobileBar'
@@ -13,31 +14,25 @@ import NoMatch from './pages/NoMatch'
 
 export default function App() {
   const location = useLocation()
-
-  // El hero pintado en el HTML solo corresponde a la portada. Al navegar fuera
-  // se retira (y se marca) para que, si se vuelve a la portada, Inicio pinte el
-  // suyo con React como en cualquier otra página.
-  useLayoutEffect(() => {
-    if (location.pathname === '/') return
-    const hero = document.getElementById('hero-estatico')
-    if (hero) hero.remove()
-    window.__heroEstatico = false
-  }, [location.pathname])
+  // El idioma sale de la ruta; las rutas de abajo se escriben sin el prefijo /ca o /ar.
+  const lang = langOf(location.pathname)
+  const rutaSinIdioma = { ...location, pathname: stripLang(location.pathname) }
 
   return (
+    <LangContext.Provider value={lang}>
     <SmoothScroll>
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-[2px] focus:bg-gold-500 focus:px-5 focus:py-3 focus:text-[14px] focus:font-semibold focus:text-night-950"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[70] focus:rounded-[2px] focus:bg-gold-500 focus:px-5 focus:py-3 focus:text-[14px] focus:font-semibold focus:text-night-950"
       >
-        Saltar al contenido
+        {{ ca: 'Salta al contingut', ar: uiAr['Saltar al contenido'] }[lang] ?? 'Saltar al contenido'}
       </a>
 
-      <div className="flex min-h-screen flex-col bg-night-950 text-cream-50">
+      <div className="flex min-h-screen flex-col bg-cream-50 text-ink">
         <Navbar />
 
         <main id="contenido" key={location.pathname} className="flex-1">
-          <Routes location={location}>
+          <Routes location={rutaSinIdioma}>
             <Route path="/" element={<Inicio />} />
             <Route path="/carta" element={<Carta />} />
             <Route path="/el-local" element={<Informacion />} />
@@ -56,5 +51,6 @@ export default function App() {
         <MobileBar />
       </div>
     </SmoothScroll>
+    </LangContext.Provider>
   )
 }

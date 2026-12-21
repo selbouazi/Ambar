@@ -23,3 +23,7 @@ docs/qa/
 # Habilidades locales de diseño
 .taste-skill/
 
+
+# Configuracion local de Claude (skills de diseño)
+.claude/
+.hallmark/

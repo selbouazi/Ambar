@@ -28,10 +28,10 @@ export function LogoMark({ className = 'h-11', alt = 'Ambar · restaurante halal
   )
 }
 
-/** Logotipo textual: Anton, sin degradado ni mayúsculas forzadas. */
+/** Logotipo textual en Gloock, sin degradado ni mayúsculas forzadas. */
 export function Wordmark({ className = '', as: Tag = 'span' }) {
   return (
-    <Tag className={`font-display leading-none tracking-[-0.015em] text-cream-50 ${className}`}>
+    <Tag className={`latino font-display leading-none tracking-[-0.015em] text-ink ${className}`}>
       Ambar
     </Tag>
   )

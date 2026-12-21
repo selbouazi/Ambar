@@ -1,3 +1,9 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/informacion", "destination": "/el-local", "permanent": true },
+    { "source": "/contacto", "destination": "/el-local#llegar", "permanent": true },
+    { "source": "/cookies", "destination": "/politica-de-cookies", "permanent": true }
+  ]
 }

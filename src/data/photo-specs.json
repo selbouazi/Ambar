@@ -6,7 +6,9 @@
     "section": "Portada (fondo a pantalla completa)",
     "position": "center 55%",
     "sizes": "100vw",
-    "priority": true
+    "priority": true,
+    "altCa": "Interior del Restaurant Halal Ambar, amb taules parades, sofàs i llum càlida.",
+    "altAr": "داخل مطعم Ambar الحلال، بطاولات مجهّزة وأرائك وإضاءة دافئة."
   },
   "historiaInterior": {
     "file": "comedor",
@@ -14,15 +16,19 @@
     "ratio": "4/5",
     "section": "Portada, bloque «Un rincón marroquí»",
     "position": "center",
-    "sizes": "(min-width: 1024px) 38vw, 100vw"
+    "sizes": "(min-width: 1024px) 38vw, 100vw",
+    "altCa": "Racó del menjador d’Ambar amb taules parades, sofàs i llum càlida.",
+    "altAr": "ركن من قاعة Ambar بطاولات مجهّزة وأرائك وإضاءة دافئة."
   },
   "cuscus": {
     "file": "cuscus",
-    "alt": "Cuscús con verduras y garbanzos, el plato de los viernes.",
+    "alt": "Cuscús con verduras y cebolla, el plato de los viernes.",
     "ratio": "4/3",
-    "section": "Portada y carta, bloque de cuscús (foto pendiente)",
+    "section": "Carta, plato Cuscús (foto del local en Google)",
     "position": "center",
-    "sizes": "(min-width: 1024px) 40vw, 100vw"
+    "sizes": "(min-width: 1024px) 40vw, 100vw",
+    "altCa": "Cuscús amb verdures i ceba, el plat dels divendres.",
+    "altAr": "كسكس بالخضار والبصل، طبق يوم الجمعة."
   },
   "tajine": {
     "file": "tajine",
@@ -30,7 +36,9 @@
     "ratio": "4/3",
     "section": "Carta, categoría Platos",
     "position": "center",
-    "sizes": "(min-width: 1024px) 45vw, 100vw"
+    "sizes": "(min-width: 1024px) 45vw, 100vw",
+    "altCa": "Tagine de carn amb prunes, olives i verdures.",
+    "altAr": "طاجين باللحم والبرقوق والزيتون والخضار."
   },
   "lubina": {
     "file": "lubina",
@@ -38,7 +46,9 @@
     "ratio": "4/3",
     "section": "Carta, categoría Pescado",
     "position": "center 55%",
-    "sizes": "(min-width: 1024px) 45vw, 100vw"
+    "sizes": "(min-width: 1024px) 45vw, 100vw",
+    "altCa": "Peix i marisc servits a la taula d’Ambar.",
+    "altAr": "أسماك ومأكولات بحرية على مائدة Ambar."
   },
   "marisco": {
     "file": "marisco",
@@ -46,48 +56,552 @@
     "ratio": "4/3",
     "section": "Carta, categoría Entrantes",
     "position": "center",
-    "sizes": "(min-width: 1024px) 45vw, 100vw"
+    "sizes": "(min-width: 1024px) 45vw, 100vw",
+    "altCa": "Mariscada amb gambes, musclos, calamars i peix.",
+    "altAr": "طبق مأكولات بحرية بالقمرون وبلح البحر والكلمار والسمك."
   },
   "galeria01": {
     "file": "galeria-01",
     "alt": "Vasos de té con hierbabuena y piñones en una bandeja.",
     "ratio": "4/3",
     "section": "Galería",
-    "position": "center 55%"
+    "position": "center 55%",
+    "altCa": "Gots de te amb menta i pinyons en una safata.",
+    "altAr": "كؤوس شاي بالنعناع والصنوبر على صينية."
   },
   "galeria02": {
     "file": "galeria-02",
     "alt": "Mesa de Ambar con pan, aceitunas, salsas y té.",
     "ratio": "4/3",
     "section": "Galería",
-    "position": "center 55%"
+    "position": "center 55%",
+    "altCa": "Taula d’Ambar amb pa, olives, salses i te.",
+    "altAr": "مائدة في Ambar عليها خبز وزيتون وصلصات وشاي."
   },
   "galeria03": {
     "file": "galeria-03",
     "alt": "Pollo con arroz, ensalada y pan servido en Ambar.",
     "ratio": "4/3",
     "section": "Galería",
-    "position": "center"
+    "position": "center",
+    "altCa": "Pollastre amb arròs, amanida i pa servit a Ambar.",
+    "altAr": "دجاج مع أرز وسلطة وخبز، يُقدَّم في Ambar."
   },
   "galeria04": {
     "file": "galeria-04",
     "alt": "Comedor del Restaurante Halal Ambar con mesas preparadas y luz cálida.",
     "ratio": "4/3",
     "section": "Galería y mapa",
-    "position": "center"
+    "position": "center",
+    "altCa": "Menjador del Restaurant Halal Ambar amb taules parades i llum càlida.",
+    "altAr": "قاعة مطعم Ambar الحلال بطاولات مجهّزة وإضاءة دافئة."
   },
   "galeria05": {
     "file": "galeria-05",
     "alt": "Tajín de pollo con patatas fritas.",
     "ratio": "4/3",
     "section": "Galería",
-    "position": "center"
+    "position": "center",
+    "altCa": "Tagine de pollastre amb patates fregides.",
+    "altAr": "طاجين بالدجاج مع بطاطس مقلية."
   },
   "galeria06": {
     "file": "galeria-06",
     "alt": "Batidos verdes con nata servidos en Ambar.",
     "ratio": "4/3",
     "section": "Galería",
-    "position": "center 45%"
+    "position": "center 45%",
+    "altCa": "Batuts verds amb nata servits a Ambar.",
+    "altAr": "عصائر خضراء بالكريمة، تُقدَّم في Ambar."
+  },
+  "pinchitos": {
+    "file": "pinchitos",
+    "alt": "Pinchitos de pollo con patatas fritas, servidos en Ambar.",
+    "ratio": "4/3",
+    "section": "Carta, pinchitos (foto del local en Google)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Pinxos de pollastre amb patates fregides, servits a Ambar.",
+    "altAr": "أسياخ دجاج مع بطاطس مقلية، تُقدَّم في Ambar."
+  },
+  "tacos": {
+    "file": "tacos",
+    "alt": "Tacos de pollo a la plancha con patatas fritas.",
+    "ratio": "4/3",
+    "section": "Carta, tacos (foto enviada por el titular, retocada con ChatGPT)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Tacos de pollastre a la planxa amb patates fregides.",
+    "altAr": "تاكوس بالدجاج المشوي مع بطاطس مقلية."
+  },
+  "fritura": {
+    "file": "fritura",
+    "alt": "Fritura de calamares, gambas y pescadito.",
+    "ratio": "1/1",
+    "section": "Carta, fritura (foto enviada por el titular)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Fregit de calamars, gambes i peix petit.",
+    "altAr": "مقلي مشكّل من الكلمار والقمرون والسمك الصغير."
+  },
+  "alitas": {
+    "file": "alitas",
+    "alt": "Alitas de pollo con ensaladas y patatas fritas, servidas en Ambar.",
+    "ratio": "4/3",
+    "section": "Carta, alitas (foto enviada por el titular, retocada con ChatGPT)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Ales de pollastre amb amanides i patates fregides, servides a Ambar.",
+    "altAr": "أجنحة دجاج مع سلطات وبطاطس مقلية، تُقدَّم في Ambar."
+  },
+  "cafe": {
+    "file": "cafe",
+    "alt": "Café con leche servido en Ambar.",
+    "ratio": "1/1",
+    "section": "Carta, café con leche (foto enviada por el titular)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Cafè amb llet servit a Ambar.",
+    "altAr": "قهوة بالحليب تُقدَّم في Ambar."
+  },
+  "dorada": {
+    "file": "dorada",
+    "alt": "Dorada a la plancha con limón, tomate y patatas fritas.",
+    "ratio": "4/3",
+    "section": "Carta, dorada (foto del local en Google, retocada con ChatGPT)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Orada a la planxa amb llimona, tomàquet i patates fregides.",
+    "altAr": "سمك الدوراد مشوي مع الليمون والطماطم والبطاطس المقلية."
+  },
+  "gambas": {
+    "file": "gambas",
+    "alt": "Gambas a la plancha con mejillones y limón, servidas en Ambar.",
+    "ratio": "4/3",
+    "section": "Carta, gamba a la plancha (foto enviada por el titular)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Gambes a la planxa amb musclos i llimona, servides a Ambar.",
+    "altAr": "قمرون مشوي مع بلح البحر والليمون، يُقدَّم في Ambar."
+  },
+  "bravas": {
+    "file": "bravas",
+    "alt": "Patatas fritas en dados en un plato de cerámica, servidas en Ambar.",
+    "ratio": "4/3",
+    "section": "Carta, patatas bravas (foto enviada por el titular)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Patates fregides a daus en un plat de ceràmica, servides a Ambar.",
+    "altAr": "بطاطس مقلية مقطّعة في طبق خزفي، تُقدَّم في Ambar."
+  },
+  "tajinCordero": {
+    "file": "tajin-cordero",
+    "alt": "Tajín de carne con ciruelas, orejones, sésamo y huevo cocido.",
+    "ratio": "4/3",
+    "section": "Carta, tajín de cordero (foto enviada por el titular)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Tagín de carn amb prunes, orellanes, sèsam i ou dur.",
+    "altAr": "طاجين لحم بالبرقوق والمشمش المجفف والسمسم والبيض المسلوق."
+  },
+  "ensalada": {
+    "file": "ensalada",
+    "alt": "Ensalada con huevo, atún, zanahoria, remolacha, pasta y arroz.",
+    "ratio": "4/3",
+    "section": "Carta, Ensalada marroquí (foto del local en Google)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Amanida amb ou, tonyina, pastanaga, remolatxa, pasta i arròs.",
+    "altAr": "سلطة بالبيض والتونة والجزر والشمندر والمعكرونة والأرز."
+  },
+  "patasVaca": {
+    "file": "patas-vaca",
+    "alt": "Patas de vaca guisadas con garbanzos.",
+    "ratio": "4/3",
+    "section": "Carta, Patas de vaca (foto del local en Just Eat)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Potes de vaca guisades amb cigrons.",
+    "altAr": "كراعين البقر مطبوخة بالحمص."
+  },
+  "picadaBrasa": {
+    "file": "picada-brasa",
+    "alt": "Carne picada a la brasa con ensaladas y patatas fritas.",
+    "ratio": "4/3",
+    "section": "Carta, Carne picada en brasa con ensalada (fotograma de TikTok del local, retocada con ChatGPT)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Carn picada a la brasa amb amanides i patates fregides.",
+    "altAr": "لحم مفروم مشوي مع سلطات وبطاطس مقلية."
+  },
+  "callos": {
+    "file": "callos",
+    "alt": "Callos con garbanzos en salsa.",
+    "ratio": "4/3",
+    "section": "Carta, Callos con garbanzos (foto del local en Google)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Tripa amb cigrons en salsa.",
+    "altAr": "كرشة بالحمص والمرق."
+  },
+  "picadaCombinado": {
+    "file": "picada-combinado",
+    "alt": "Plato de carne picada con ensaladas y patatas fritas.",
+    "ratio": "4/3",
+    "section": "Carta, Carne picada (fotograma de TikTok del local, retocada con ChatGPT)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Plat de carn picada amb amanides i patates fregides.",
+    "altAr": "طبق لحم مفروم مع سلطات وبطاطس مقلية."
+  },
+  "hamburguesa": {
+    "file": "hamburguesa",
+    "alt": "Hamburguesa con patatas fritas servida sobre madera.",
+    "ratio": "4/3",
+    "section": "Carta, Pollo · Carne picada (fotograma de TikTok del local, retocada con ChatGPT)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Hamburguesa amb patates fregides servida sobre fusta.",
+    "altAr": "همبرغر مع بطاطس مقلية على لوح خشبي."
+  },
+  "pizzaPequena": {
+    "file": "pizza-pequena",
+    "alt": "Pizza con queso fundido, nueces y pera.",
+    "ratio": "4/3",
+    "section": "Carta, Pizza pequeña (foto del local en Just Eat, retocada con ChatGPT)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Pizza amb formatge fos, nous i pera.",
+    "altAr": "بيتزا بالجبن الذائب والجوز والإجاص."
+  },
+  "pizzaMediana": {
+    "file": "pizza-mediana",
+    "alt": "Pizza de marisco con gambas, mejillones y calamar.",
+    "ratio": "4/3",
+    "section": "Carta, Pizza mediana (foto del local en Just Eat, retocada con ChatGPT)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Pizza de marisc amb gambes, musclos i calamar.",
+    "altAr": "بيتزا بفواكه البحر مع الجمبري وبلح البحر والكالامار."
+  },
+  "lubinaPlancha": {
+    "file": "lubina-plancha",
+    "alt": "Pescado a la plancha con tomate, pepino y limón.",
+    "ratio": "4/3",
+    "section": "Carta, Lubina a la plancha (foto del local en Google)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Peix a la planxa amb tomàquet, cogombre i llimona.",
+    "altAr": "سمك مشوي مع الطماطم والخيار والليمون."
+  },
+  "paella": {
+    "file": "paella",
+    "alt": "Paella de marisco con gambas, mejillones y limón.",
+    "ratio": "4/3",
+    "section": "Carta, Paella de marisco (fotograma de TikTok del local, retocada con ChatGPT)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Paella de marisc amb gambes, musclos i llimona.",
+    "altAr": "باييا بالمأكولات البحرية مع القمرون وبلح البحر والليمون."
+  },
+  "sardinas": {
+    "file": "sardinas",
+    "alt": "Sardinas con ensaladas.",
+    "ratio": "4/3",
+    "section": "Carta, Sardinas o boquerones fritos (foto del local en Google)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Sardines amb amanides.",
+    "altAr": "سردين مع سلطات."
+  },
+  "zumoNaranja": {
+    "file": "zumo-naranja",
+    "alt": "Vaso de zumo de naranja.",
+    "ratio": "4/3",
+    "section": "Carta, Zumo de naranja natural (fotograma de TikTok del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Got de suc de taronja.",
+    "altAr": "كأس من عصير البرتقال."
+  },
+  "pinchitosCombinado": {
+    "file": "pinchitos-combinado",
+    "alt": "Pinchitos de pollo con ensaladas y patatas fritas.",
+    "ratio": "4/3",
+    "section": "Carta, Pinchitos de pollo combinados (foto del local en Google)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Pinxos de pollastre amb amanides i patates fregides.",
+    "altAr": "أسياخ دجاج مع سلطات وبطاطس مقلية."
+  },
+  "polloAsado": {
+    "file": "pollo-asado",
+    "alt": "Pollo asado con arroz, patatas fritas y huevo.",
+    "ratio": "4/3",
+    "section": "Carta, Pollo asado 1/2 (recorte de galeria-03)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Pollastre rostit amb arròs, patates fregides i ou.",
+    "altAr": "دجاج مشوي مع الأرز والبطاطس المقلية والبيض."
+  },
+  "nuggets": {
+    "file": "nuggets",
+    "alt": "Nuggets con patatas fritas y lechuga.",
+    "ratio": "4/3",
+    "section": "Carta, Nuggets (TikTok del local, retocada con ChatGPT)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Nuggets amb patates fregides i enciam.",
+    "altAr": "ناجتس مع بطاطس مقلية وخس."
+  },
+  "salchichasBrasa": {
+    "file": "salchichas-brasa",
+    "alt": "Salchichas a la brasa con lechuga y limón.",
+    "ratio": "4/3",
+    "section": "Carta, Salchichas en brasa con ensalada (TikTok del local, retocada con ChatGPT)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Salsitxes a la brasa amb enciam i llimona.",
+    "altAr": "نقانق مشوية مع الخس والليمون."
+  },
+  "polloEntero": {
+    "file": "pollo-entero",
+    "alt": "Pollo asado entero con salsa, aceitunas y almendras.",
+    "ratio": "4/3",
+    "section": "Carta, Pollo asado entero (foto del local en Google)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Pollastre rostit sencer amb salsa, olives i ametlles.",
+    "altAr": "دجاجة كاملة مشوية مع الصلصة والزيتون واللوز."
+  },
+  "salchichasCombinado": {
+    "file": "salchichas-combinado",
+    "alt": "Plato combinado con salchichas, pollo, ensaladas y patatas fritas.",
+    "ratio": "4/3",
+    "section": "Carta, Salchichas (TikTok del local, retocada con ChatGPT)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Plat combinat amb salsitxes, pollastre, amanides i patates fregides.",
+    "altAr": "طبق مشكّل مع نقانق ودجاج وسلطات وبطاطس مقلية."
+  },
+  "zaazaa": {
+    "file": "zaazaa",
+    "alt": "Dos jarras de za3za3 con fruta, sirope y nata.",
+    "ratio": "4/3",
+    "section": "Carta, Za3za3 (TikTok del local, retocada con ChatGPT)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Dues gerres de za3za3 amb fruita, xarop i nata.",
+    "altAr": "كأسان من الزعزع مع الفواكه والشراب والكريمة."
+  },
+  "aguaPequena": {
+    "file": "agua-pequena",
+    "alt": "Botella pequeña de agua en una mesa de Ambar.",
+    "ratio": "4/3",
+    "section": "Carta, Agua pequeña (foto del propietario)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Ampolla petita d’aigua en una taula d’Ambar.",
+    "altAr": "زجاجة ماء صغيرة على طاولة في Ambar."
+  },
+  "cafeSolo": {
+    "file": "cafe-solo",
+    "alt": "Taza de café solo.",
+    "ratio": "4/3",
+    "section": "Carta, Café solo (banco libre, no es del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Tassa de cafè sol.",
+    "altAr": "فنجان قهوة سوداء."
+  },
+  "cortado": {
+    "file": "cortado",
+    "alt": "Cortado servido en vaso.",
+    "ratio": "4/3",
+    "section": "Carta, Cortado (banco libre, no es del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Tallat servit en got.",
+    "altAr": "قهوة كورتادو في كأس."
+  },
+  "latas": {
+    "file": "latas",
+    "alt": "Latas de refresco.",
+    "ratio": "4/3",
+    "section": "Carta, Latas (banco libre, no es del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Llaunes de refresc.",
+    "altAr": "علب مشروبات غازية."
+  },
+  "polloBrasa": {
+    "file": "pollo-brasa",
+    "alt": "Pollo entero en la parrilla, sobre las brasas.",
+    "ratio": "4/3",
+    "section": "Carta, Pollo a la brasa (fotograma de TikTok del local, retocada con ChatGPT)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Pollastre sencer a la graella, sobre les brases.",
+    "altAr": "دجاجة كاملة على الشواية فوق الجمر."
+  },
+  "tacoTernera": {
+    "file": "taco-ternera",
+    "alt": "Taco cerrado, marcado a la plancha.",
+    "ratio": "4/3",
+    "section": "Carta, tacos Ternera (fotograma de TikTok del local, retocada con ChatGPT; no se ve el relleno)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Taco tancat, marcat a la planxa.",
+    "altAr": "تاكو مغلق مشوي على الصاج."
+  },
+  "tacoMixto": {
+    "file": "taco-mixto",
+    "alt": "Taco a la plancha partido en dos, con patatas fritas.",
+    "ratio": "4/3",
+    "section": "Carta, tacos Mixto (foto del local en Just Eat, retocada con ChatGPT; relleno sin confirmar)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Taco a la planxa partit en dos, amb patates fregides.",
+    "altAr": "تاكو مشوي مقسوم إلى نصفين مع بطاطس مقلية."
+  },
+  "energeticas": {
+    "file": "energeticas",
+    "alt": "Latas de bebida energética.",
+    "ratio": "4/3",
+    "section": "Carta, Energéticas (banco libre, retocada con ChatGPT; no es del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Llaunes de beguda energètica.",
+    "altAr": "علب مشروب طاقة."
+  },
+  "aguaGrande": {
+    "file": "agua-grande",
+    "alt": "Botella de agua.",
+    "ratio": "4/3",
+    "section": "Carta, Agua grande (banco libre, no es del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Ampolla d’aigua.",
+    "altAr": "زجاجة ماء."
+  },
+  "croquetas": {
+    "file": "croquetas",
+    "alt": "Croquetas y fingers de pollo empanados con patatas fritas.",
+    "ratio": "4/3",
+    "section": "Carta, Croquetas / Fingers (generada con ChatGPT a partir de fotos del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Croquetes i fingers de pollastre arrebossats amb patates fregides.",
+    "altAr": "كروكيت وأصابع دجاج مقلية مع بطاطس مقلية."
+  },
+  "picadaSalsa": {
+    "file": "picada-salsa",
+    "alt": "Albóndigas de carne picada en salsa de tomate con huevo, en plato de barro.",
+    "ratio": "4/3",
+    "section": "Carta, Carne picada con salsa (generada con ChatGPT a partir de fotos del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Mandonguilles de carn picada amb salsa de tomàquet i ou, en plat de fang.",
+    "altAr": "كفتة بصلصة الطماطم مع بيضة في طبق فخاري."
+  },
+  "bistec": {
+    "file": "bistec",
+    "alt": "Filetes de ternera a la brasa con arroz, ensalada y patatas fritas.",
+    "ratio": "4/3",
+    "section": "Carta, Bistec en brasa con ensalada (generada con ChatGPT a partir de fotos del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Filets de vedella a la brasa amb arròs, amanida i patates fregides.",
+    "altAr": "شرائح لحم عجل مشوية مع أرز وسلطة وبطاطس مقلية."
+  },
+  "pinchitosTernera": {
+    "file": "pinchitos-ternera",
+    "alt": "Pinchitos de ternera con pimiento, patatas fritas y lechuga.",
+    "ratio": "4/3",
+    "section": "Carta, Pinchitos de ternera (generada con ChatGPT a partir de fotos del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Broquetes de vedella amb pebrot, patates fregides i enciam.",
+    "altAr": "أسياخ لحم عجل بالفلفل مع بطاطس مقلية وخس."
+  },
+  "tacoMarisco": {
+    "file": "taco-marisco",
+    "alt": "Taco a la plancha relleno de gambas y calamar, con patatas fritas.",
+    "ratio": "4/3",
+    "section": "Carta, Marisco (gamba y calamar) (generada con ChatGPT a partir de fotos del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Taco a la planxa farcit de gambes i calamar, amb patates fregides.",
+    "altAr": "تاكو مشوي محشو بالقمرون والكلمار مع بطاطس مقلية."
+  },
+  "hamburguesaDoble": {
+    "file": "hamburguesa-doble",
+    "alt": "Hamburguesa doble con queso, lechuga y tomate, con patatas fritas.",
+    "ratio": "4/3",
+    "section": "Carta, Doble (generada con ChatGPT a partir de fotos del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Hamburguesa doble amb formatge, enciam i tomàquet, amb patates fregides.",
+    "altAr": "برغر مزدوج بالجبن والخس والطماطم مع بطاطس مقلية."
+  },
+  "bocadilloPollo": {
+    "file": "bocadillo-pollo",
+    "alt": "Bocadillo de pechuga de pollo con lechuga y tomate, con patatas fritas.",
+    "ratio": "4/3",
+    "section": "Carta, Pechuga de pollo (generada con ChatGPT a partir de fotos del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Entrepà de pit de pollastre amb enciam i tomàquet, amb patates fregides.",
+    "altAr": "سندويش صدر دجاج بالخس والطماطم مع بطاطس مقلية."
+  },
+  "bocadilloPicada": {
+    "file": "bocadillo-picada",
+    "alt": "Bocadillo de carne picada a la brasa con tomate y cebolla, con patatas fritas.",
+    "ratio": "4/3",
+    "section": "Carta, Carne picada (generada con ChatGPT a partir de fotos del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Entrepà de carn picada a la brasa amb tomàquet i ceba, amb patates fregides.",
+    "altAr": "سندويش كفتة مشوية بالطماطم والبصل مع بطاطس مقلية."
+  },
+  "bocadilloMixto": {
+    "file": "bocadillo-mixto",
+    "alt": "Bocadillo de pollo y carne picada con lechuga y tomate, con patatas fritas.",
+    "ratio": "4/3",
+    "section": "Carta, Mixto (generada con ChatGPT a partir de fotos del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Entrepà de pollastre i carn picada amb enciam i tomàquet, amb patates fregides.",
+    "altAr": "سندويش دجاج وكفتة بالخس والطماطم مع بطاطس مقلية."
+  },
+  "bocadilloVegetal": {
+    "file": "bocadillo-vegetal",
+    "alt": "Bocadillo vegetal con atún, huevo, tomate y maíz, con patatas fritas.",
+    "ratio": "4/3",
+    "section": "Carta, Vegetal (generada con ChatGPT a partir de fotos del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Entrepà vegetal amb tonyina, ou, tomàquet i blat de moro, amb patates fregides.",
+    "altAr": "سندويش خضار بالتونة والبيض والطماطم والذرة مع بطاطس مقلية."
+  },
+  "sopaMarisco": {
+    "file": "sopa-marisco",
+    "alt": "Sopa de marisco con gambas, mejillones, calamar y fideos en cazuela.",
+    "ratio": "4/3",
+    "section": "Carta, Sopa de marisco (generada con ChatGPT a partir de fotos del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Sopa de marisc amb gambes, musclos, calamar i fideus en cassola.",
+    "altAr": "حساء مأكولات بحرية بالقمرون وبلح البحر والكلمار والشعيرية."
+  },
+  "batidoPlatano": {
+    "file": "batido-platano",
+    "alt": "Dos jarras de batido de plátano con leche y un plátano al lado.",
+    "ratio": "4/3",
+    "section": "Carta, Batido de plátano con leche (generada con ChatGPT a partir de fotos del local)",
+    "position": "center",
+    "sizes": "96px",
+    "altCa": "Dues gerres de batut de plàtan amb llet i un plàtan al costat.",
+    "altAr": "كوبان من عصير الموز بالحليب وموزة بجانبهما."
   }
 }

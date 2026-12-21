@@ -1,11 +1,9 @@
-import { useEffect } from 'react'
-import { site, mapsHref, instagramHref } from '../data/site'
-import { menu } from '../data/menu'
-import { copy } from '../data/copy'
+import { createContext, useContext, useEffect } from 'react'
+import { site, mapsHref, instagramHref, SITE_URL } from '../data/site'
+import { copyFor, dirOf, esSoloEs, HTML_LOCALE, LANGS, localizePath, menuFor, OG_LOCALE, useLang } from '../i18n'
 
-/** TODO: cambiar por el dominio definitivo si el titular registra uno. */
-export const SITE_URL = 'https://ambar-nu-two.vercel.app'
-const OG_IMAGE = `${SITE_URL}/og.png`
+export { SITE_URL }
+export const OG_IMAGE = `${SITE_URL}/og.png`
 
 function upsertMeta(attr, key, content) {
   if (!content) return
@@ -83,13 +81,14 @@ export function buildRestaurantJsonLd() {
   }
 }
 
-export function buildMenuJsonLd() {
+export function buildMenuJsonLd(lang = 'es') {
+  const nombre = { es: `Carta de ${site.name}`, ca: `Carta d’${site.name}`, ar: 'قائمة طعام مطعم Ambar الحلال' }
   return {
     '@context': 'https://schema.org',
     '@type': 'Menu',
-    name: `Carta de ${site.name}`,
-    inLanguage: 'es-ES',
-    hasMenuSection: menu.map((category) => ({
+    name: nombre[lang],
+    inLanguage: HTML_LOCALE[lang],
+    hasMenuSection: menuFor(lang).map((category) => ({
       '@type': 'MenuSection',
       name: category.name,
       ...(category.note ? { description: category.note } : {}),
@@ -123,6 +122,12 @@ export function buildFaqJsonLd(items) {
   }
 }
 
+/**
+ * Al generar el HTML en la compilación no hay `document`: cada página deja aquí
+ * sus datos de cabecera y el script de prerender los escribe en el HTML.
+ */
+export const HeadCollector = createContext(null)
+
 export default function Seo({
   title,
   description,
@@ -131,9 +136,19 @@ export default function Seo({
   withMenuJsonLd = false,
   withFaqJsonLd = false,
 }) {
+  const lang = useLang()
+  // Las páginas solo en castellano (legales) no tienen versión en otros idiomas.
+  const soloEs = esSoloEs(path)
+  const pathLang = soloEs ? path : localizePath(path, lang)
+  const collector = useContext(HeadCollector)
+  if (collector)
+    Object.assign(collector, { title, description, path: pathLang, basePath: path, lang, soloEs, image, withMenuJsonLd, withFaqJsonLd })
+
   useEffect(() => {
     document.title = title
-    const full = `${SITE_URL}${path}`
+    document.documentElement.lang = soloEs ? 'es' : lang
+    document.documentElement.dir = soloEs ? 'ltr' : dirOf(lang)
+    const full = `${SITE_URL}${pathLang}`
 
     upsertMeta('name', 'description', description)
     upsertMeta('property', 'og:title', title)
@@ -143,7 +158,7 @@ export default function Seo({
     upsertMeta('property', 'og:image', image)
     upsertMeta('property', 'og:image:width', '1200')
     upsertMeta('property', 'og:image:height', '630')
-    upsertMeta('property', 'og:locale', 'es_ES')
+    upsertMeta('property', 'og:locale', OG_LOCALE[soloEs ? 'es' : lang])
     upsertMeta('property', 'og:site_name', site.name)
     upsertMeta('name', 'twitter:card', 'summary_large_image')
     upsertMeta('name', 'twitter:title', title)
@@ -177,7 +192,7 @@ export default function Seo({
         menuScript.id = menuId
         document.head.appendChild(menuScript)
       }
-      menuScript.textContent = JSON.stringify(buildMenuJsonLd())
+      menuScript.textContent = JSON.stringify(buildMenuJsonLd(lang))
     } else if (menuScript) {
       menuScript.remove()
     }
@@ -191,11 +206,27 @@ export default function Seo({
         faqScript.id = faqId
         document.head.appendChild(faqScript)
       }
-      faqScript.textContent = JSON.stringify(buildFaqJsonLd(copy.info.faq))
+      faqScript.textContent = JSON.stringify(buildFaqJsonLd(copyFor(lang).info.faq))
     } else if (faqScript) {
       faqScript.remove()
     }
-  }, [title, description, path, image, withMenuJsonLd, withFaqJsonLd])
+
+    // Enlaces alternos entre idiomas (hreflang), salvo en las páginas solo en castellano.
+    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove())
+    if (!soloEs && path !== '/404') {
+      const alternos = [
+        ...LANGS.map((l) => [l, localizePath(path, l)]),
+        ['x-default', localizePath(path, 'es')],
+      ]
+      for (const [hreflang, ruta] of alternos) {
+        const el = document.createElement('link')
+        el.rel = 'alternate'
+        el.hreflang = hreflang
+        el.href = `${SITE_URL}${ruta}`
+        document.head.appendChild(el)
+      }
+    }
+  }, [title, description, path, pathLang, lang, soloEs, image, withMenuJsonLd, withFaqJsonLd])
 
   return null
 }

@@ -6,18 +6,26 @@
       "items": [
         {
           "name": "Patatas bravas",
-          "price": 4
+          "price": 4,
+          "photo": "bravas"
         },
         {
-          "name": "Croquetas / Fingers / Nuggets",
+          "name": "Nuggets",
+          "price": 4.5,
+          "photo": "nuggets"
+        },
+        {
+          "name": "Croquetas / Fingers",
           "pricePending": true,
           "tags": [
             "a-consultar"
-          ]
+          ],
+          "photo": "croquetas"
         },
         {
           "name": "Alitas de pollo",
-          "price": 4.5
+          "price": 4.5,
+          "photo": "alitas"
         },
         {
           "name": "Ensalada marroquí",
@@ -30,11 +38,13 @@
               "label": "2 personas",
               "price": 8
             }
-          ]
+          ],
+          "photo": "ensalada"
         },
         {
           "name": "Pinchitos de carne / pollo / hígado",
-          "price": 3
+          "price": 3,
+          "photo": "pinchitos"
         }
       ]
     },
@@ -44,38 +54,70 @@
       "items": [
         {
           "name": "Tajín de carne",
-          "price": 7
+          "price": 8.5,
+          "photo": "tajine"
         },
         {
           "name": "Tajín de pollo",
-          "price": 7
+          "price": 7,
+          "photo": "galeria05"
+        },
+        {
+          "name": "Tajín de cordero",
+          "price": 12,
+          "photo": "tajinCordero"
         },
         {
           "name": "Pollo a la brasa",
-          "price": 16
+          "price": 16,
+          "photo": "polloBrasa"
         },
         {
           "name": "Patas de vaca",
-          "price": 7
+          "price": 7,
+          "photo": "patasVaca"
+        },
+        {
+          "name": "Carne picada con salsa",
+          "price": 6,
+          "photo": "picadaSalsa"
         },
         {
           "name": "Carne picada en brasa con ensalada",
-          "price": 9
+          "price": 9,
+          "photo": "picadaBrasa"
         },
         {
           "name": "Salchichas en brasa con ensalada",
-          "price": 9
+          "price": 9,
+          "photo": "salchichasBrasa"
         },
         {
           "name": "Bistec en brasa con ensalada",
-          "price": 9
+          "price": 11,
+          "photo": "bistec"
+        },
+        {
+          "name": "Callos con garbanzos",
+          "price": 7,
+          "photo": "callos"
         },
         {
           "name": "Cuscús (los viernes)",
-          "price": 7,
+          "variants": [
+            {
+              "label": "Pollo",
+              "price": 7
+            },
+            {
+              "label": "Ternera",
+              "price": 8
+            }
+          ],
           "tags": [
             "solo-viernes"
-          ]
+          ],
+          "photo": "cuscus"
         }
       ]
     },
@@ -86,27 +128,33 @@
       "items": [
         {
           "name": "Pinchitos de pollo",
-          "price": 8
+          "price": 8,
+          "photo": "pinchitosCombinado"
         },
         {
           "name": "Carne picada",
-          "price": 8
+          "price": 8,
+          "photo": "picadaCombinado"
         },
         {
           "name": "Pinchitos de ternera",
-          "price": 8
+          "price": 11,
+          "photo": "pinchitosTernera"
         },
         {
           "name": "Salchichas",
-          "price": 8
+          "price": 8,
+          "photo": "salchichasCombinado"
         },
         {
           "name": "Pollo asado entero",
-          "price": 12
+          "price": 14,
+          "photo": "polloEntero"
         },
         {
           "name": "Pollo asado 1/2",
-          "price": 6
+          "price": 7,
+          "photo": "polloAsado"
         }
       ]
     },
@@ -116,16 +164,26 @@
       "menuExtra": "Menú: bebida + patatas, +2 €",
       "items": [
         {
-          "name": "Pollo · Ternera · Carne picada",
-          "price": 5
+          "name": "Pollo · Carne picada",
+          "price": 5,
+          "photo": "tacos"
+        },
+        {
+          "name": "Ternera",
+          "price": 7,
+          "photo": "tacoTernera",
+          "photoPending": true
         },
         {
           "name": "Mixto",
-          "price": 5.5
+          "price": 5.5,
+          "photo": "tacoMixto",
+          "photoPending": true
         },
         {
           "name": "Marisco (gamba y calamar)",
-          "price": 6
+          "price": 6,
+          "photo": "tacoMarisco"
         }
       ]
     },
@@ -136,11 +194,13 @@
       "items": [
         {
           "name": "Pollo · Carne picada",
-          "price": 5
+          "price": 5,
+          "photo": "hamburguesa"
         },
         {
           "name": "Doble",
-          "price": 7
+          "price": 7,
+          "photo": "hamburguesaDoble"
         }
       ]
     },
@@ -151,19 +211,24 @@
       "items": [
         {
           "name": "Pechuga de pollo",
-          "price": 4.5
+          "price": 4.5,
+          "photo": "bocadilloPollo"
         },
         {
           "name": "Carne picada",
-          "price": 5
+          "price": 5,
+          "photo": "bocadilloPicada"
         },
         {
           "name": "Mixto",
-          "price": 5
+          "price": 5,
+          "photo": "bocadilloMixto",
+          "photoPending": true
         },
         {
           "name": "Vegetal",
-          "price": 4.5
+          "price": 4.5,
+          "photo": "bocadilloVegetal"
         }
       ]
     },
@@ -174,11 +239,13 @@
       "items": [
         {
           "name": "Pizza pequeña",
-          "price": 7
+          "price": 7,
+          "photo": "pizzaPequena"
         },
         {
           "name": "Pizza mediana",
-          "price": 9
+          "price": 9,
+          "photo": "pizzaMediana"
         }
       ]
     },
@@ -188,11 +255,13 @@
       "items": [
         {
           "name": "Lubina a la plancha",
-          "price": 12
+          "price": 12,
+          "photo": "lubinaPlancha"
         },
         {
           "name": "Dorada a la plancha",
-          "price": 12
+          "price": 12,
+          "photo": "dorada"
         },
         {
           "name": "Fritura",
@@ -205,11 +274,13 @@
               "label": "2 personas",
               "price": 28
             }
-          ]
+          ],
+          "photo": "fritura"
         },
         {
           "name": "Gamba a la plancha (1/2 kg)",
-          "price": 10
+          "price": 10,
+          "photo": "gambas"
         },
         {
           "name": "Paella de marisco",
@@ -222,15 +293,18 @@
               "label": "2 personas",
               "price": 16
             }
-          ]
+          ],
+          "photo": "paella"
         },
         {
           "name": "Sardinas o boquerones fritos",
-          "price": 7
+          "price": 7,
+          "photo": "sardinas"
         },
         {
           "name": "Sopa de marisco",
-          "price": 4.5
+          "price": 4.5,
+          "photo": "sopaMarisco"
         }
       ]
     },
@@ -240,20 +314,24 @@
       "items": [
         {
           "name": "Batido de aguacate",
-          "price": 3
+          "price": 3,
+          "photo": "galeria06"
         },
         {
           "name": "Batido de plátano con leche",
-          "price": 2.5
+          "price": 2.5,
+          "photo": "batidoPlatano"
         },
         {
           "name": "Zumo de naranja natural",
-          "price": 2.5
+          "price": 3,
+          "photo": "zumoNaranja"
         },
         {
           "name": "Za3za3",
           "description": "Batido de fruta con frutos secos.",
-          "price": 5
+          "price": 5,
+          "photo": "zaazaa"
         }
       ]
     },
@@ -263,35 +341,44 @@
       "items": [
         {
           "name": "Té verde",
-          "price": 1.5
+          "price": 1.5,
+          "photo": "galeria01"
         },
         {
           "name": "Café con leche",
-          "price": 1.4
+          "price": 1.5,
+          "photo": "cafe"
         },
         {
           "name": "Café solo",
-          "price": 1
+          "price": 1.2,
+          "photo": "cafeSolo"
         },
         {
           "name": "Cortado",
-          "price": 1.2
+          "price": 1.2,
+          "photo": "cortado"
         },
         {
           "name": "Latas",
-          "price": 1.7
+          "price": 1.7,
+          "photo": "latas"
         },
         {
           "name": "Energéticas",
-          "price": 2.5
+          "price": 2.5,
+          "photo": "energeticas"
         },
         {
           "name": "Agua pequeña",
-          "price": 1
+          "price": 1.2,
+          "photo": "aguaPequena"
         },
         {
           "name": "Agua grande",
-          "price": 1.5
+          "price": 1.5,
+          "photo": "aguaGrande",
+          "photoPending": true
         }
       ]
     }

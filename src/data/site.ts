@@ -67,6 +67,15 @@ export interface Business {
     source: 'Google'
   }
   priceRange: string
+  orders: {
+    /** Enlace de reparto (Just Eat, Glovo…). null = todavía no lo ha dado el titular. */
+    deliveryUrl: string | null
+    deliveryPlatform: string | null
+    /** Número de WhatsApp en formato internacional sin «+». */
+    whatsapp: string
+    /** false = sin confirmar que ese número tenga WhatsApp: no se ofrece el botón. */
+    whatsappConfirmed: boolean
+  }
   cuisine: string[]
   services: {
     eatIn: boolean
@@ -137,10 +146,14 @@ export const site: Business = {
     'Restaurante halal en El Vendrell: cocina marroquí, parrilla, pescado, platos combinados y cuscús los viernes.',
 
   address: { ...ADDRESS },
-  addressLines: ['Ctra. de Valls, 70', '43700 El Vendrell', 'Tarragona'],
+  // \u200e (marca invisible de izquierda a derecha): sin ella, en la página en
+  // árabe el código postal saltaría detrás de la ciudad.
+  addressLines: ['Ctra. de Valls, 70', '\u200e43700 El Vendrell', 'Tarragona'],
 
   phone: {
-    display: '666 05 55 26',
+    // Espacios duros: el número no se parte en dos líneas y, en la página en
+    // árabe, los grupos de cifras no cambian de orden.
+    display: '666\u00a005\u00a055\u00a026',
     uri: '+34666055526',
   },
 
@@ -152,6 +165,14 @@ export const site: Business = {
   },
 
   priceRange: '1–10 € por persona',
+  orders: {
+    // PENDIENTE: enlace de la plataforma de reparto que use el local (si usa alguna).
+    deliveryUrl: null,
+    deliveryPlatform: null,
+    // Comprobar que el 666 05 55 26 recibe WhatsApp; con false, la reserva solo ofrece llamar.
+    whatsapp: '34666055526',
+    whatsappConfirmed: true,
+  },
   cuisine: ['Cocina marroquí', 'Halal'],
 
   services: {
@@ -295,10 +316,17 @@ export const site: Business = {
   ],
 }
 
+/**
+ * Dirección pública de la web, sin barra final. Es el único sitio donde está:
+ * canonical, Open Graph, JSON-LD, sitemap y robots salen de aquí.
+ * PENDIENTE: cambiar por el dominio propio cuando el titular lo registre.
+ */
+export const SITE_URL = 'https://ambar-nu-two.vercel.app'
+
 export const telHref = `tel:${site.phone.uri}`
 export const mapsHref = site.links.maps
 export const directionsHref = site.links.directions
 export const instagramHref = site.links.instagram
 export const tiktokHref = site.links.tiktok
 
-export const hoursSummary = 'Lunes cerrado · Martes a domingo, de 12:30 a 24:00'
+export const hoursSummary = 'Martes a domingo, de 12:30 a 24:00. Lunes cerrado.'

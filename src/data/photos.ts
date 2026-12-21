@@ -17,6 +17,10 @@ export type PhotoRatio = '16/9' | '4/5' | '4/3' | '3/2' | '1/1'
 export interface PhotoSpec {
   file: string
   alt: string
+  /** Texto alternativo en catalán (pendiente de revisión). */
+  altCa?: string
+  /** Texto alternativo en árabe (pendiente de revisión). */
+  altAr?: string
   ratio: PhotoRatio
   section: string
   position?: string

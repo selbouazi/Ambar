@@ -26,6 +26,10 @@ export interface MenuItem {
   variants?: MenuVariant[]
   tags?: MenuTag[]
   pricePending?: boolean
+  /** Clave de photo-specs.json: solo fotos reales de ese mismo plato. */
+  photo?: string
+  /** La foto está por confirmar: se marca con un «?» encima. */
+  photoPending?: boolean
 }
 
 export interface MenuCategory {

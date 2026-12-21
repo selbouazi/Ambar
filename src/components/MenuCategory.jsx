@@ -1,151 +1,166 @@
 import Reveal from './Reveal'
 import Photo from './Photo'
+import { StarMotif, StarPattern } from './Ornament'
 import { formatPrice, priceOf } from '../data/menu'
+import { hasPhoto } from '../data/photos'
+import { platosAr } from '../data/ui.ar'
+import { useLang, useT } from '../i18n'
 
 const TAG_LABEL = {
-  'solo-viernes': 'Solo viernes',
-  'menu-2': 'Menú +2 €',
-  'por-persona': 'Por persona',
-  'a-consultar': 'A consultar',
+  'solo-viernes': ['Solo viernes', 'Només divendres'],
+  'menu-2': ['Menú +2 €', 'Menú +2 €'],
+  'por-persona': ['Por persona', 'Per persona'],
+  'a-consultar': ['A consultar', 'A consultar'],
 }
 
 function Tags({ tags }) {
+  const t = useT()
   const visible = (tags || []).filter((tag) => tag !== 'a-consultar')
   if (!visible.length) return null
   return (
-    <span className="flex shrink-0 flex-wrap items-center gap-1.5">
+    <span className="flex flex-wrap gap-1.5">
       {visible.map((tag) => (
         <span
           key={tag}
-          className="whitespace-nowrap border border-gold-700/35 px-2 py-0.5 text-[13px] font-medium text-gold-700"
+          className="whitespace-nowrap rounded-full bg-amber-400 px-2.5 py-0.5 text-[12px] font-semibold text-terra-900"
         >
-          {TAG_LABEL[tag] || tag}
+          {TAG_LABEL[tag] ? t(...TAG_LABEL[tag]) : tag}
         </span>
       ))}
     </span>
   )
 }
 
-function Leader() {
-  return <span aria-hidden="true" className="menu-leader mb-[0.4em] min-w-6 flex-1 self-end" />
-}
-
-function MenuItemRow({ item }) {
+/** Precio en píldora terracota: se encuentra de un vistazo. */
+function Price({ children }) {
   return (
-    <li className="menu-row border-b border-ink/12 py-4">
-      {item.variants?.length ? (
-        <>
-          <h3 className="text-[17px] font-medium leading-snug text-ink">{item.name}</h3>
-          <ul className="mt-1.5 space-y-1">
-            {item.variants.map((variant) => (
-              <li key={variant.label} className="flex items-baseline gap-3">
-                <span className="text-[15px] text-ink-soft">{variant.label}</span>
-                <Leader />
-                <span className="tnum shrink-0 text-[18px] font-semibold text-gold-700">
-                  {formatPrice(variant.price)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : (
-        <>
-          {/* items-end: puntos y precio quedan en la última línea del nombre
-              cuando este ocupa dos líneas, como en una carta impresa. */}
-          <div className="flex items-end gap-3">
-            <h3 className="min-w-0 text-[17px] font-medium leading-snug text-ink">{item.name}</h3>
-            <Tags tags={item.tags} />
-            <Leader />
-            <span className="tnum shrink-0 text-[18px] font-semibold leading-snug text-gold-700">
-              {priceOf(item)}
-            </span>
-          </div>
-          {item.description && (
-            <p className="mt-1 max-w-xl text-[14px] leading-relaxed text-ink-mute">
-              {item.description}
-            </p>
-          )}
-        </>
-      )}
-    </li>
+    <span className="tnum shrink-0 whitespace-nowrap rounded-full bg-terra-800 px-3 py-1.5 text-[15px] font-semibold leading-none text-amber-300">
+      {children}
+    </span>
   )
 }
 
 /**
- * Una categoría de la carta. Se lee como el menú impreso: nombre a la
- * izquierda, precio a la derecha, puntos guía entre ambos. En pantallas
- * anchas, las categorías con más de cinco platos se reparten en dos columnas.
+ * Mientras un plato no tiene foto propia: azulejo de la casa, en tres tonos
+ * que se alternan para que la carta no se vea repetida. Decorativo; el nombre
+ * del plato va debajo, en texto.
  */
-export default function MenuCategory({ category, headingId, photoKey, photoCaption }) {
-  const twoColumns = category.items.length > 5
-  const half = Math.ceil(category.items.length / 2)
-  const columns = twoColumns
-    ? [category.items.slice(0, half), category.items.slice(half)]
-    : [category.items]
+const AZULEJOS = [
+  { fondo: 'bg-terra-800', trama: 'text-amber-300', estrella: 'text-amber-400', tile: 90 },
+  { fondo: 'bg-amber-400', trama: 'text-terra-800', estrella: 'text-terra-800', tile: 70 },
+  { fondo: 'bg-terra-900', trama: 'text-amber-300', estrella: 'text-amber-300', tile: 120 },
+]
 
+function SinFoto({ index }) {
+  const a = AZULEJOS[index % AZULEJOS.length]
+  return (
+    <div aria-hidden="true" className={`relative flex aspect-[4/3] items-center justify-center overflow-hidden ${a.fondo}`}>
+      <StarPattern className={`pointer-events-none absolute inset-0 h-full w-full opacity-[0.16] ${a.trama}`} tile={a.tile} />
+      <span className={`relative grid h-20 w-20 place-items-center rounded-full border border-current ${a.estrella}`}>
+        <StarMotif className="h-11 w-11" filled />
+      </span>
+    </div>
+  )
+}
+
+function DishCard({ item, index }) {
+  const t = useT()
+  const conFoto = item.photo && hasPhoto(item.photo)
+  return (
+    <li className="sube flex flex-col overflow-hidden rounded-[6px] border border-terra-700/15 bg-paper shadow-carta">
+      {conFoto ? (
+        <div className="relative">
+          <Photo
+            photoKey={item.photo}
+            alt=""
+            ratio="4/3"
+            sizes="(min-width: 1024px) 18rem, (min-width: 640px) 30vw, 46vw"
+          />
+          {item.photoPending && (
+            <span className="absolute inset-0 grid place-items-center bg-terra-900/35">
+              <span
+                aria-hidden="true"
+                className="grid h-16 w-16 place-items-center rounded-full bg-amber-400 font-display text-[2.5rem] leading-none text-terra-900 sm:h-20 sm:w-20 sm:text-[3rem]"
+              >
+                ?
+              </span>
+              <span className="sr-only">{t('Foto por confirmar', 'Foto per confirmar')}</span>
+            </span>
+          )}
+        </div>
+      ) : (
+        <SinFoto index={index} />
+      )}
+      <div className="flex flex-1 flex-col gap-2 p-3.5 sm:p-4">
+        <h3 className="text-[16px] font-semibold leading-snug text-ink sm:text-[17px]">{item.name}</h3>
+        <Tags tags={item.tags} />
+        {item.description && <p className="text-[14px] leading-relaxed text-ink-mute">{item.description}</p>}
+        {item.variants?.length ? (
+          <ul className="mt-auto space-y-1.5 pt-1">
+            {item.variants.map((variant) => (
+              <li key={variant.label} className="flex items-center justify-between gap-2">
+                <span className="text-[14px] text-ink-soft">{variant.label}</span>
+                <Price>{formatPrice(variant.price)}</Price>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="mt-auto pt-1">
+            <Price>{t(priceOf(item))}</Price>
+          </div>
+        )}
+      </div>
+    </li>
+  )
+}
+
+/** Una categoría de la carta: cabecera con adorno y cada plato en su tarjeta, con foto y precio. */
+export default function MenuCategory({ category, headingId }) {
+  const t = useT()
+  const lang = useLang()
   return (
     <section id={category.id} aria-labelledby={headingId} className="scroll-mt-40">
       <Reveal>
-        <div className="flex items-end justify-between gap-6 border-b border-ink/20 pb-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <StarMotif className="h-6 w-6 shrink-0 text-terra-700" filled />
           <h2
             id={headingId}
-            className="font-display text-[clamp(2.2rem,4.8vw,3.6rem)] leading-none tracking-[-0.015em] text-ink"
+            className="font-display text-[clamp(2rem,4vw,2.9rem)] leading-[1.05] tracking-[-0.01em] text-terra-800"
           >
             {category.name}
           </h2>
-          <span className="tnum pb-1 text-[13px] text-ink-mute">
-            {category.items.length} {category.items.length === 1 ? 'plato' : 'platos'}
+          <span className="tnum ms-auto rounded-full border border-terra-700/25 px-3 py-1 text-[13px] font-medium text-terra-800">
+            {lang === 'ar'
+              ? platosAr(category.items.length)
+              : `${category.items.length} ${category.items.length === 1 ? t('plato', 'plat') : t('platos', 'plats')}`}
           </span>
+        </div>
+        <div aria-hidden="true" className="mt-4 flex items-center gap-3 text-amber-500">
+          <span className="h-px flex-1 bg-terra-700/20" />
+          <StarMotif className="h-3 w-3" />
+          <StarMotif className="h-4 w-4" filled />
+          <StarMotif className="h-3 w-3" />
+          <span className="h-px flex-1 bg-terra-700/20" />
         </div>
       </Reveal>
 
       {(category.intro || category.note || category.menuExtra) && (
-        <Reveal delay={40}>
-          <div className="mt-4 space-y-2 text-[15px] leading-relaxed text-ink-soft">
-            {category.intro && <p>{category.intro}</p>}
-            {category.note && <p>{category.note}</p>}
-            {category.menuExtra && (
-              <p className="inline-block border border-gold-700/35 px-3 py-1 text-[13px] font-medium text-gold-700">
-                {category.menuExtra}
-              </p>
-            )}
-          </div>
-        </Reveal>
-      )}
-
-      {photoKey && (
-        <Reveal delay={60}>
-          <figure className="mt-7">
-            <Photo
-              photoKey={photoKey}
-              ratio="16/9"
-              sizes="(min-width: 1024px) 76rem, 100vw"
-              className="w-full"
-            />
-            {photoCaption && (
-              <figcaption className="mt-2 text-[13px] text-ink-mute">{photoCaption}</figcaption>
-            )}
-          </figure>
-        </Reveal>
-      )}
-
-      <Reveal delay={80}>
-        <div
-          className={
-            twoColumns
-              ? 'mt-2 grid gap-x-12 lg:grid-cols-2 lg:gap-x-20'
-              : 'mt-2'
-          }
-        >
-          {columns.map((column, columnIndex) => (
-            <ul key={columnIndex}>
-              {column.map((item, index) => (
-                <MenuItemRow key={`${item.name}-${index}`} item={item} />
-              ))}
-            </ul>
-          ))}
+        <div className="mt-5 flex flex-wrap items-center gap-3 text-[15px] leading-relaxed text-ink-soft">
+          {category.intro && <p>{category.intro}</p>}
+          {category.note && <p>{category.note}</p>}
+          {category.menuExtra && (
+            <p className="rounded-full bg-terra-800 px-4 py-1.5 text-[13px] font-semibold text-amber-300">
+              {category.menuExtra}
+            </p>
+          )}
         </div>
-      </Reveal>
+      )}
+
+      <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+        {category.items.map((item, index) => (
+          <DishCard key={`${item.name}-${index}`} item={item} index={index} />
+        ))}
+      </ul>
     </section>
   )
 }
