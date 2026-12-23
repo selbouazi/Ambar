@@ -9,7 +9,7 @@ import Icon from '../components/Icons'
 import Reserva from '../components/Reserva'
 import { StarMotif, HalalSeal, StarPattern } from '../components/Ornament'
 import { CouscousNotice, LiveStatus } from '../components/Hours'
-import { site, mapsHref, telHref, instagramHref, tiktokHref } from '../data/site'
+import { site, mapsHref, telHref } from '../data/site'
 import { formatPrice, priceOf } from '../data/menu'
 import { useCopy, useMenu, usePath, useSiteText, useT } from '../i18n'
 import { formatoNota, useGoogle } from '../lib/google'
@@ -418,24 +418,18 @@ function Visita() {
                 {t('Pedir en', 'Demana a')} {n.orders.deliveryPlatform}
               </a>
             )}
-            <a
-              href={instagramHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 text-ink-soft hover:text-ink"
-            >
-              <Icon name="instagram" className="h-4 w-4 text-gold-700" />
-              Instagram
-            </a>
-            <a
-              href={tiktokHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 text-ink-soft hover:text-ink"
-            >
-              <Icon name="tiktok" className="h-4 w-4 text-gold-700" />
-              TikTok
-            </a>
+            {n.redes.map((red) => (
+              <a
+                key={red.id}
+                href={red.enlace}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-1.5 text-ink-soft hover:text-ink"
+              >
+                <Icon name={red.id} className="h-4 w-4 text-gold-700" />
+                {red.nombre}
+              </a>
+            ))}
           </p>
         </div>
 

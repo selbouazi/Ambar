@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect } from 'react'
-import { site, mapsHref, instagramHref, SITE_URL } from '../data/site'
+import { site, mapsHref, SITE_URL } from '../data/site'
 import { copyFor, dirOf, esSoloEs, HTML_LOCALE, LANGS, localizePath, menuFor, OG_LOCALE, useLang } from '../i18n'
 
 export { SITE_URL }
@@ -82,7 +82,7 @@ export function buildRestaurantJsonLd() {
     ...(especiales.length ? { specialOpeningHoursSpecification: especiales } : {}),
     acceptsReservations: true,
     hasMap: mapsHref,
-    sameAs: [instagramHref, mapsHref],
+    sameAs: [...site.redes.map((red) => red.enlace), mapsHref],
     amenityFeature: [
       { '@type': 'LocationFeatureSpecification', name: 'Cocina halal', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'Apto para familias', value: true },

@@ -131,8 +131,8 @@ export function Cookies() {
             <strong>Google Maps:</strong> {copy.legal.cookiesMap}
           </li>
           <li>
-            <strong>Instagram:</strong> los enlaces a Instagram abren una pestaña nueva.
-            Al visitarlos, se aplican la política de cookies y privacidad de Instagram.
+            <strong>Redes sociales:</strong> los enlaces a nuestros perfiles abren una pestaña
+            nueva. Al visitarlos, se aplica la política de cookies y privacidad de cada red.
           </li>
         </ul>
         <p className="mt-4">

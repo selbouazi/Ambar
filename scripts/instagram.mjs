@@ -17,7 +17,9 @@
 import fs from 'node:fs/promises'
 import { chromium } from 'playwright'
 
-const HANDLE = 'amb_ar2022'
+// El usuario sale del panel (src/data/local.json), como en el resto de la web.
+const HANDLE = JSON.parse(await fs.readFile('src/data/local.json', 'utf8')).redes?.instagram
+if (!HANDLE) throw new Error('No hay Instagram puesto en src/data/local.json')
 const CUANTOS = 3
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36'

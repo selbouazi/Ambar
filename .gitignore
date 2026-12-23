@@ -28,6 +28,8 @@ docs/qa/
 .claude/
 .hallmark/
 
-# Panel (Sanity): carga inicial con rutas de este ordenador y archivos de trabajo
+# Panel (Sanity): carga inicial con rutas de este ordenador y archivos de trabajo.
+# publicado.json lo escribe scripts/cms.mjs en cada compilación.
+public/publicado.json
 studio/carga/
 studio/.sanity/

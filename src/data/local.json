@@ -1,5 +1,5 @@
 {
-  "_comment": "Horario y festivos. Al compilar, scripts/cms.mjs lo rellena con lo que el dueño pone en el panel (Sanity). Si el panel no responde, la web usa lo que hay aquí.",
+  "_comment": "Horario, festivos y redes sociales. Al compilar, scripts/cms.mjs lo rellena con lo que el dueño pone en el panel (Sanity). Si el panel no responde, la web usa lo que hay aquí.",
   "hours": {
     "monday": {
       "closed": true
@@ -35,5 +35,9 @@
       "closes": "24:00"
     }
   },
-  "specialDays": []
+  "specialDays": [],
+  "redes": {
+    "instagram": "amb_ar2022",
+    "tiktok": "restaurantambar"
+  }
 }

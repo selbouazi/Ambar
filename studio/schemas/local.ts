@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { REDES, leerUsuario } from '../../src/lib/redes.js'
 import { HORAS, validarHora } from './horas'
 
 const DIAS = [
@@ -133,6 +134,20 @@ export const local = defineType({
         'Festivos, vacaciones o días con otro horario. Mandan sobre el horario de la semana y la web los avisa con un mes de antelación.',
       of: [defineArrayMember({ type: 'diaEspecial' })],
     }),
+    defineField({
+      name: 'redes',
+      title: 'Redes sociales',
+      type: 'object',
+      description: 'El usuario de cada una, sin @. La que dejes vacía no sale en la web.',
+      fields: REDES.map(({ id, nombre }) =>
+        defineField({
+          name: id,
+          title: nombre,
+          type: 'string',
+          validation: (regla) => regla.custom((valor) => leerUsuario(id, valor).error ?? true),
+        }),
+      ),
+    }),
   ],
-  preview: { prepare: () => ({ title: 'El local: horario y festivos' }) },
+  preview: { prepare: () => ({ title: 'El local: horario, festivos y redes' }) },
 })

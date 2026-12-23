@@ -6,12 +6,13 @@
  * Los datos marcados con `pending` deben confirmarse con el titular antes de
  * publicar. No inventar valores para sustituirlos.
  *
- * El horario y los festivos salen de local.json (lo rellena el panel de
- * Sanity al compilar) y la nota de Google, de google.json (en el navegador se
- * actualiza en directo con /api/resenas).
+ * El horario, los festivos y las redes sociales salen de local.json (lo
+ * rellena el panel de Sanity al compilar) y la nota de Google, de google.json
+ * (en el navegador se actualiza en directo con /api/resenas).
  */
 import local from './local.json'
 import google from './google.json'
+import { listarRedes } from '../lib/redes.js'
 import { mesYAno, resumenHorario, type SpecialDay } from '../lib/resumen-horario'
 
 export type { SpecialDay } from '../lib/resumen-horario'
@@ -24,6 +25,16 @@ export type DayKey =
   | 'friday'
   | 'saturday'
   | 'sunday'
+
+/** Una red social del local, lista para enlazar. */
+export interface Red {
+  id: string
+  nombre: string
+  usuario: string
+  /** «@usuario», o el nombre de la red si la página no tiene usuario. */
+  etiqueta: string
+  enlace: string
+}
 
 export interface OpeningDay {
   key: DayKey
@@ -125,9 +136,9 @@ export interface Business {
     maps: string
     mapsEmbed: string
     directions: string
-    instagram: string
-    tiktok: string
   }
+  /** Redes sociales que hay puestas en el panel, con su dirección. */
+  redes: Red[]
   /** Hechos respaldados por la ficha de Google y las reseñas reales. */
   familyFacts: string[]
   reviews: Review[]
@@ -255,9 +266,10 @@ export const site: Business = {
     maps: `https://www.google.com/maps/search/?api=1&query=${MAPS_QUERY}`,
     mapsEmbed: `https://www.google.com/maps?q=${MAPS_QUERY}&output=embed&hl=es`,
     directions: `https://www.google.com/maps/dir/?api=1&destination=${MAPS_QUERY}`,
-    instagram: 'https://www.instagram.com/amb_ar2022',
-    tiktok: 'https://www.tiktok.com/@restaurantambar',
   },
+
+  // Salen de local.json, que rellena el panel (Sanity) al compilar.
+  redes: listarRedes(local.redes),
 
   familyFacts: [
     'Local tranquilo y climatizado, con música suave.',
@@ -300,18 +312,11 @@ export const site: Business = {
   ],
 }
 
-/**
- * Dirección pública de la web, sin barra final. Es el único sitio donde está:
- * canonical, Open Graph, JSON-LD, sitemap y robots salen de aquí.
- * PENDIENTE: cambiar por el dominio propio cuando el titular lo registre.
- */
-export const SITE_URL = 'https://ambar-nu-two.vercel.app'
+export { SITE_URL } from './direccion'
 
 export const telHref = `tel:${site.phone.uri}`
 export const mapsHref = site.links.maps
 export const directionsHref = site.links.directions
-export const instagramHref = site.links.instagram
-export const tiktokHref = site.links.tiktok
 
 /** «Martes a domingo, de 12:30 a 24:00. Lunes cerrado.», sacado del horario. */
 export const hoursSummary = resumenHorario(site.hours, 'es')

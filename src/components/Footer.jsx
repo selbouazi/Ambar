@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from './Icons'
 import { LogoMark, Wordmark } from './Brand'
-import { site, mapsHref, telHref, instagramHref, tiktokHref } from '../data/site'
+import { site, mapsHref, telHref } from '../data/site'
 import { StarPattern } from './Ornament'
 import { useCopy, usePath, useSiteText, useT } from '../i18n'
 import { formatoNota, useGoogle } from '../lib/google'
@@ -66,30 +66,20 @@ export default function Footer() {
                   </span>
                 </a>
               </li>
-              <li>
-                <a
-                  href={instagramHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2.5 text-cream-100 hover:text-amber-300"
-                  aria-label={`@amb_ar2022 ${t('en', 'a')} Instagram`}
-                >
-                  <Icon name="instagram" className="h-4 w-4 text-amber-400" />
-                  <bdi dir="ltr">@amb_ar2022</bdi>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={tiktokHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2.5 text-cream-100 hover:text-amber-300"
-                  aria-label={`@restaurantambar ${t('en', 'a')} TikTok`}
-                >
-                  <Icon name="tiktok" className="h-4 w-4 text-amber-400" />
-                  <bdi dir="ltr">@restaurantambar</bdi>
-                </a>
-              </li>
+              {site.redes.map((red) => (
+                <li key={red.id}>
+                  <a
+                    href={red.enlace}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2.5 text-cream-100 hover:text-amber-300"
+                    aria-label={red.etiqueta === red.nombre ? red.nombre : `${red.etiqueta} ${t('en', 'a')} ${red.nombre}`}
+                  >
+                    <Icon name={red.id} className="h-4 w-4 text-amber-400" />
+                    <bdi dir="ltr">{red.etiqueta}</bdi>
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

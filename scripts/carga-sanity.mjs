@@ -1,6 +1,6 @@
 /**
  * Prepara la primera carga del panel con lo que ya tiene la web: horario,
- * festivos, secciones de la carta y platos con sus fotos.
+ * festivos, redes sociales, secciones de la carta y platos con sus fotos.
  *
  *   npm run carga-sanity           → escribe studio/carga/ambar.ndjson
  *   cd studio && npm run cargar    → lo sube al panel
@@ -80,6 +80,7 @@ const documentos = [
         motivoAr: d.reason?.ar,
       }),
     ),
+    redes: local.redes,
   },
   ...menu.categories.map((c, i) =>
     con({

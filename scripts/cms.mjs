@@ -2,9 +2,12 @@
  * Trae del panel (Sanity) el horario, los festivos y la carta antes de
  * compilar, y los deja donde la web los lee:
  *
- *   src/data/local.json       horario y días especiales
+ *   src/data/local.json       horario, días especiales y redes sociales
  *   src/data/menu.json        carta
  *   public/photos/cms-*.jpg   fotos nuevas subidas al panel (y su ficha en photo-specs.json)
+ *
+ *   public/publicado.json     de cuándo es lo último que lleva la web: el panel lo
+ *                             mira para decir «ya está en la web»
  *
  * Las fotos que ya tenía la web no se bajan: se reconocen por su huella (sha1).
  * Después pasa scripts/photos.mjs, que solo procesa las nuevas.
@@ -20,6 +23,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { REDES, leerUsuario } from '../src/lib/redes.js'
 
 const ROOT = process.cwd()
 const ruta = (...partes) => path.join(ROOT, ...partes)
@@ -27,8 +31,10 @@ const API = 'v2025-02-19'
 
 /** Solo lo publicado: los borradores del panel no salen en la web. */
 export const CONSULTA = `{
+  "actualizado": *[_type in ["local", "categoria"]] | order(_updatedAt desc)[0]._updatedAt,
   "local": *[_id == "local"][0]{
     horario,
+    redes,
     diasEspeciales[]{ desde, hasta, cerrado, abre, cierra, motivo, motivoCa, motivoAr }
   },
   "categorias": *[_type == "categoria"] | order(orden asc) {
@@ -105,6 +111,18 @@ export function aLocal(local, hoy) {
     .filter((d) => d.to >= haceUnaSemana)
     .sort((a, b) => a.from.localeCompare(b.from))
   return { hours, specialDays }
+}
+
+/** Usuarios de las redes. null si en el panel aún no se han tocado: se dejan las que ya tiene la web. */
+export function aRedes(redes) {
+  if (!redes) return null
+  const limpias = {}
+  for (const { id, nombre } of REDES) {
+    const { usuario, error } = leerUsuario(id, redes[id])
+    if (error) console.warn(`· Panel: ${nombre} no sale en la web. ${error}`)
+    else poner(limpias, id, usuario || undefined)
+  }
+  return limpias
 }
 
 function aPlato(p, fotoDe) {
@@ -228,7 +246,7 @@ export function procesar(datos, { specs, manifest, hoy }) {
       if (clave.startsWith('cms-') && !usadas.has(clave)) delete fichas[clave]
     }
   }
-  return { categorias, local, specs: fichas, nuevas, usadas }
+  return { categorias, local, redes: aRedes(datos?.local?.redes), specs: fichas, nuevas, usadas }
 }
 
 const leerJson = (archivo) => JSON.parse(readFileSync(archivo, 'utf8'))
@@ -288,9 +306,9 @@ async function main() {
   }
 
   if (resultado.local) {
-    const { _comment } = leerJson(archivos.local)
-    const cambio = escribirJson(archivos.local, { _comment, ...resultado.local })
-    console.log(`· Panel: horario y ${resultado.local.specialDays.length} días especiales${cambio ? '' : ' (sin cambios)'}.`)
+    const { _comment, redes } = leerJson(archivos.local)
+    const cambio = escribirJson(archivos.local, { _comment, ...resultado.local, redes: resultado.redes ?? redes })
+    console.log(`· Panel: horario, ${resultado.local.specialDays.length} días especiales y redes${cambio ? '' : ' (sin cambios)'}.`)
   } else {
     console.warn('· Panel: aún no hay horario; se deja el de src/data/local.json.')
   }
@@ -324,6 +342,7 @@ async function main() {
   if (cambiosFotos || fichasCambiadas) {
     execFileSync(process.execPath, [ruta('scripts', 'photos.mjs')], { cwd: ROOT, stdio: 'inherit' })
   }
+  if (datos?.actualizado) writeFileSync(ruta('public', 'publicado.json'), `${JSON.stringify({ hasta: datos.actualizado })}\n`)
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
