@@ -1,13 +1,39 @@
 {
   "_comment": "Horario y festivos. Al compilar, scripts/cms.mjs lo rellena con lo que el dueño pone en el panel (Sanity). Si el panel no responde, la web usa lo que hay aquí.",
   "hours": {
-    "monday": { "closed": true },
-    "tuesday": { "closed": false, "opens": "12:30", "closes": "24:00" },
-    "wednesday": { "closed": false, "opens": "12:30", "closes": "24:00" },
-    "thursday": { "closed": false, "opens": "12:30", "closes": "24:00" },
-    "friday": { "closed": false, "opens": "12:30", "closes": "24:00" },
-    "saturday": { "closed": false, "opens": "12:30", "closes": "24:00" },
-    "sunday": { "closed": false, "opens": "12:30", "closes": "24:00" }
+    "monday": {
+      "closed": true
+    },
+    "tuesday": {
+      "closed": false,
+      "opens": "12:30",
+      "closes": "24:00"
+    },
+    "wednesday": {
+      "closed": false,
+      "opens": "12:30",
+      "closes": "24:00"
+    },
+    "thursday": {
+      "closed": false,
+      "opens": "12:30",
+      "closes": "24:00"
+    },
+    "friday": {
+      "closed": false,
+      "opens": "12:30",
+      "closes": "24:00"
+    },
+    "saturday": {
+      "closed": false,
+      "opens": "12:30",
+      "closes": "24:00"
+    },
+    "sunday": {
+      "closed": false,
+      "opens": "12:30",
+      "closes": "24:00"
+    }
   },
   "specialDays": []
 }
