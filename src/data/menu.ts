@@ -7,9 +7,11 @@ import data from './menu.json'
  * - `variants` para platos con precio por persona o tamaño.
  * - `tags` se muestran como etiquetas en la carta.
  *
- * Para editar la carta, cambia `src/data/menu.json`; este archivo solo añade
- * tipos y utilidades de formato.
+ * La carta se edita en el panel (Sanity): al compilar, scripts/cms.mjs escribe
+ * `src/data/menu.json`. Si el panel no responde, se usa el menu.json que hay.
+ * Este archivo solo añade tipos y utilidades de formato.
  */
+import type { Alergeno } from './alergenos'
 
 export type MenuTag = 'solo-viernes' | 'menu-2' | 'por-persona' | 'a-consultar'
 
@@ -30,6 +32,15 @@ export interface MenuItem {
   photo?: string
   /** La foto está por confirmar: se marca con un «?» encima. */
   photoPending?: boolean
+  /** Alérgenos que lleva (los 14 de la UE). */
+  allergens?: Alergeno[]
+  /** Oculto en la web (por ejemplo, si se ha acabado): no sale en ningún sitio. */
+  hidden?: boolean
+  /** Traducciones del panel; si faltan, se usan las de menu.ca.ts y menu.ar.ts. */
+  nameCa?: string
+  nameAr?: string
+  descriptionCa?: string
+  descriptionAr?: string
 }
 
 export interface MenuCategory {
@@ -38,10 +49,21 @@ export interface MenuCategory {
   intro?: string
   note?: string
   menuExtra?: string
+  nameCa?: string
+  nameAr?: string
+  introCa?: string
+  introAr?: string
+  noteCa?: string
+  noteAr?: string
+  menuExtraCa?: string
+  menuExtraAr?: string
   items: MenuItem[]
 }
 
-export const menu = data.categories as MenuCategory[]
+/** La carta sin los platos ocultos, ni las categorías que se quedan vacías. */
+export const menu = (data.categories as MenuCategory[])
+  .map((category) => ({ ...category, items: category.items.filter((item) => !item.hidden) }))
+  .filter((category) => category.items.length > 0)
 
 export const menuItemCount = menu.reduce((total, category) => total + category.items.length, 0)
 

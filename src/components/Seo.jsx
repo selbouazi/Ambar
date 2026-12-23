@@ -38,8 +38,23 @@ function buildOpeningHours() {
     }))
 }
 
+/** Festivos y días especiales del panel que aún no han pasado (00:00–00:00 = cerrado todo el día). */
+function buildSpecialHours() {
+  const hoy = new Date().toISOString().slice(0, 10)
+  return site.specialDays
+    .filter((day) => day.to >= hoy)
+    .map((day) => ({
+      '@type': 'OpeningHoursSpecification',
+      validFrom: day.from,
+      validThrough: day.to,
+      opens: day.closed ? '00:00' : day.opens,
+      closes: day.closed || day.closes === '24:00' ? '00:00' : day.closes,
+    }))
+}
+
 export function buildRestaurantJsonLd() {
   const hours = buildOpeningHours()
+  const especiales = buildSpecialHours()
 
   return {
     '@context': 'https://schema.org',
@@ -64,6 +79,7 @@ export function buildRestaurantJsonLd() {
       addressCountry: site.address.countryCode,
     },
     ...(hours.length ? { openingHoursSpecification: hours } : {}),
+    ...(especiales.length ? { specialOpeningHoursSpecification: especiales } : {}),
     acceptsReservations: true,
     hasMap: mapsHref,
     sameAs: [instagramHref, mapsHref],

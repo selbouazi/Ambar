@@ -1,0 +1,6 @@
+{
+  "_comment": "Proyecto de Sanity del panel. El projectId sale al crear el proyecto (sanity.io/manage) y no es secreto: lo usan el panel y scripts/cms.mjs al compilar la web. Mientras esté vacío, la web usa los datos de src/data/.",
+  "projectId": "di3884c1",
+  "dataset": "production",
+  "studioHost": "ambar-vendrell"
+}

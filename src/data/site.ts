@@ -5,7 +5,16 @@
  *
  * Los datos marcados con `pending` deben confirmarse con el titular antes de
  * publicar. No inventar valores para sustituirlos.
+ *
+ * El horario y los festivos salen de local.json (lo rellena el panel de
+ * Sanity al compilar) y la nota de Google, de google.json (en el navegador se
+ * actualiza en directo con /api/resenas).
  */
+import local from './local.json'
+import google from './google.json'
+import { mesYAno, resumenHorario, type SpecialDay } from '../lib/resumen-horario'
+
+export type { SpecialDay } from '../lib/resumen-horario'
 
 export type DayKey =
   | 'monday'
@@ -62,6 +71,8 @@ export interface Business {
   rating: {
     score: number
     count: number
+    /** Día de los datos, AAAA-MM-DD. */
+    date: string
     /** Fecha a la que corresponden los datos, visible en la web. */
     dateLabel: string
     source: 'Google'
@@ -101,6 +112,8 @@ export interface Business {
   hours: OpeningDay[]
   /** false = horario incompleto; la web no anuncia «abierto ahora». */
   scheduleConfirmed: boolean
+  /** Festivos, vacaciones y días con otro horario: mandan sobre `hours`. */
+  specialDays: SpecialDay[]
   timezone: string
   couscousDay: DayKey
   parking: {
@@ -138,6 +151,18 @@ const MAPS_QUERY = encodeURIComponent(
   'Restaurante Halal Ambar, Ctra. de Valls, 70, 43700 El Vendrell',
 )
 
+const WEEK_KEYS: DayKey[] = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
+
+const DAY_LABELS: Record<DayKey, string> = {
+  monday: 'Lunes',
+  tuesday: 'Martes',
+  wednesday: 'Miércoles',
+  thursday: 'Jueves',
+  friday: 'Viernes',
+  saturday: 'Sábado',
+  sunday: 'Domingo',
+}
+
 export const site: Business = {
   name: 'Restaurante Halal Ambar',
   shortName: 'Ambar',
@@ -157,10 +182,12 @@ export const site: Business = {
     uri: '+34666055526',
   },
 
+  // Copia de la ficha de Google; en el navegador se actualiza en directo.
   rating: {
-    score: 4.9,
-    count: 154,
-    dateLabel: 'noviembre de 2026',
+    score: google.rating,
+    count: google.count,
+    date: google.date,
+    dateLabel: mesYAno(google.date, 'es'),
     source: 'Google',
   },
 
@@ -197,66 +224,23 @@ export const site: Business = {
     nfc: true,
   },
 
-  // Horario confirmado por el titular: lunes cerrado y de martes a domingo
-  // de 12:30 a 24:00.
-  hours: [
-    { key: 'monday', label: 'Lunes', closed: true, confirmed: true, note: 'Cerrado' },
-    {
-      key: 'tuesday',
-      label: 'Martes',
-      closed: false,
-      opens: '12:30',
-      closes: '24:00',
+  // El horario sale de local.json, que rellena el panel (Sanity) al compilar.
+  hours: WEEK_KEYS.map((key) => {
+    const day: { closed: boolean; opens?: string; closes?: string } = local.hours[key] ?? { closed: true }
+    const closed = day.closed || !day.opens || !day.closes
+    return {
+      key,
+      label: DAY_LABELS[key],
+      closed,
+      ...(closed ? {} : { opens: day.opens, closes: day.closes }),
       confirmed: true,
-      note: '12:30–24:00',
-    },
-    {
-      key: 'wednesday',
-      label: 'Miércoles',
-      closed: false,
-      opens: '12:30',
-      closes: '24:00',
-      confirmed: true,
-      note: '12:30–24:00',
-    },
-    {
-      key: 'thursday',
-      label: 'Jueves',
-      closed: false,
-      opens: '12:30',
-      closes: '24:00',
-      confirmed: true,
-      note: '12:30–24:00',
-    },
-    {
-      key: 'friday',
-      label: 'Viernes',
-      closed: false,
-      opens: '12:30',
-      closes: '24:00',
-      confirmed: true,
-      note: '12:30–24:00',
-    },
-    {
-      key: 'saturday',
-      label: 'Sábado',
-      closed: false,
-      opens: '12:30',
-      closes: '24:00',
-      confirmed: true,
-      note: '12:30–24:00',
-    },
-    {
-      key: 'sunday',
-      label: 'Domingo',
-      closed: false,
-      opens: '12:30',
-      closes: '24:00',
-      confirmed: true,
-      note: '12:30–24:00',
-    },
-  ],
+      note: closed ? 'Cerrado' : `${day.opens}–${day.closes}`,
+    }
+  }),
   scheduleConfirmed: true,
+  specialDays: (local.specialDays as SpecialDay[])
+    .filter((d) => d.from)
+    .map((d) => ({ ...d, to: d.to && d.to >= d.from ? d.to : d.from })),
 
   timezone: 'Europe/Madrid',
   couscousDay: 'friday',
@@ -329,4 +313,8 @@ export const directionsHref = site.links.directions
 export const instagramHref = site.links.instagram
 export const tiktokHref = site.links.tiktok
 
-export const hoursSummary = 'Martes a domingo, de 12:30 a 24:00. Lunes cerrado.'
+/** «Martes a domingo, de 12:30 a 24:00. Lunes cerrado.», sacado del horario. */
+export const hoursSummary = resumenHorario(site.hours, 'es')
+
+/** 4.9 → «4,9», como en Google. */
+export const notaGoogle = (score: number = site.rating.score) => score.toFixed(1).replace('.', ',')

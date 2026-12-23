@@ -9,10 +9,16 @@
  * - Reescribe `src/data/photo-manifest.json`, que es lo que consume <Photo>.
  * - Genera `docs/FOTOS-PENDIENTES.md` con el estado de las fotos.
  *
- * No descarga nada de internet: las fotos las coloca el propietario.
+ * Solo procesa las fotos nuevas o cambiadas: guarda en el manifiesto la huella
+ * (sha1) de cada original y, si no ha cambiado y sus variantes siguen ahí, las
+ * reaprovecha. Para rehacerlas todas: `npm run photos -- --todas`.
+ *
+ * No descarga nada de internet: las fotos las coloca el propietario o las baja
+ * scripts/cms.mjs del panel (las que empiezan por `cms-`).
  */
 
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
+import { access, mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import sharp from 'sharp'
 
@@ -25,6 +31,8 @@ const DOC_PATH = path.join(ROOT, 'docs', 'FOTOS-PENDIENTES.md')
 
 const WIDTHS = [640, 960, 1440, 1920]
 const EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif'])
+
+const TODAS = process.argv.includes('--todas')
 
 const specs = JSON.parse(await readFile(SPECS_PATH, 'utf8'))
 const specByFile = new Map(Object.entries(specs).map(([key, spec]) => [spec.file, { key, ...spec }]))
@@ -41,6 +49,24 @@ try {
 
 const manifest = {}
 const found = new Set()
+let reaprovechadas = 0
+
+let previo = {}
+try {
+  previo = JSON.parse(await readFile(MANIFEST_PATH, 'utf8'))
+} catch {
+  previo = {}
+}
+
+const existe = (ruta) => access(ruta).then(() => true, () => false)
+
+/** ¿Siguen en su sitio todas las variantes que apunta el manifiesto? */
+async function variantesEnSuSitio(entrada) {
+  const srcs = Object.values(entrada?.formats ?? {}).flat().map((variante) => variante.src)
+  if (!srcs.length) return false
+  const hay = await Promise.all(srcs.map((src) => existe(path.join(ROOT, 'public', src))))
+  return hay.every(Boolean)
+}
 
 for (const entry of entries.sort()) {
   const ext = path.extname(entry).toLowerCase()
@@ -49,6 +75,17 @@ for (const entry of entries.sort()) {
   const base = path.basename(entry, ext)
   const spec = specByFile.get(base)
   const input = path.join(PHOTOS_DIR, entry)
+  const hash = createHash('sha1').update(await readFile(input)).digest('hex')
+
+  // Sin cambios desde la última vez: se reaprovechan las variantes. (Las de antes
+  // de guardar la huella se dan por buenas si están todas.)
+  const anterior = previo[base]
+  if (!TODAS && anterior && (!anterior.hash || anterior.hash === hash) && (await variantesEnSuSitio(anterior))) {
+    manifest[base] = { ...anterior, position: spec?.position || anterior.position || 'center', hash }
+    found.add(base)
+    reaprovechadas++
+    continue
+  }
 
   const meta = await sharp(input).metadata()
   if (!meta.width || !meta.height) {
@@ -99,9 +136,16 @@ for (const entry of entries.sort()) {
     height: largest.height,
     position: spec?.position || 'center',
     formats,
+    hash,
   }
   found.add(base)
   console.log(`✓ ${entry} → ${widths.length * 3} variantes`)
+}
+
+// Variantes de fotos del panel que ya no están: fuera.
+for (const archivo of await readdir(OUT_DIR)) {
+  const variante = /^(cms-.+)-\d+\.(avif|webp|jpg)$/.exec(archivo)
+  if (variante && !found.has(variante[1])) await unlink(path.join(OUT_DIR, archivo))
 }
 
 await writeFile(
@@ -197,5 +241,5 @@ fuerza. Los originales se conservan en \`src/assets/photos/raw/\`.
 await writeFile(DOC_PATH, doc)
 
 console.log('')
-console.log(`Manifiesto: ${Object.keys(manifest).length} fotos procesadas.`)
+console.log(`Manifiesto: ${Object.keys(manifest).length} fotos (${reaprovechadas} sin cambios, ${Object.keys(manifest).length - reaprovechadas} procesadas).`)
 console.log(`Pendientes: ${missing.length}. Informe en docs/FOTOS-PENDIENTES.md.`)

@@ -5,6 +5,7 @@ import { LogoMark, Wordmark } from './Brand'
 import { site, mapsHref, telHref, instagramHref, tiktokHref } from '../data/site'
 import { StarPattern } from './Ornament'
 import { useCopy, usePath, useSiteText, useT } from '../i18n'
+import { formatoNota, useGoogle } from '../lib/google'
 
 /** Año de la compilación; en el navegador se actualiza al real. */
 const BUILD_YEAR = new Date().getFullYear()
@@ -16,6 +17,9 @@ export default function Footer() {
   const t = useT()
   const path = usePath()
   const { hoursSummary, dateLabel } = useSiteText()
+  // El pie no pide nada a Google (la carta se abre mucho desde el QR de la mesa):
+  // solo se actualiza si otra parte de la página ya lo ha pedido.
+  const google = useGoogle({ pedir: false })
 
   return (
     <footer className="relative bg-terra-900 text-cream-100">
@@ -133,8 +137,9 @@ export default function Footer() {
             <bdi dir="ltr">© {year} {site.name} · {site.address.city}</bdi>
           </p>
           <p className="tnum">
-            {site.rating.score.toString().replace('.', ',')} {t('sobre 5', 'sobre 5')} · {site.rating.count}{' '}
-            {t('reseñas en Google', 'ressenyes a Google')} · {dateLabel}
+            {formatoNota(google.rating)} {t('sobre 5', 'sobre 5')} · {google.count}{' '}
+            {t('reseñas en Google', 'ressenyes a Google')}
+            {google.live ? '' : ` · ${dateLabel}`}
           </p>
         </div>
       </div>

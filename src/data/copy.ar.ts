@@ -7,13 +7,14 @@
  * El nombre «Ambar» y la dirección se dejan en letra latina: es como están en
  * el rótulo y en Google Maps.
  */
-import { site } from './site'
+import { site, notaGoogle } from './site'
+import { resumenHorario } from '../lib/resumen-horario'
 import { menuItemCount } from './menu'
 import type { copy as CopyEs } from './copy'
 
 const TEL = site.phone.display
 
-export const hoursSummaryAr = 'من الثلاثاء إلى الأحد، من 12:30 إلى 24:00. مغلق يوم الاثنين.'
+export const hoursSummaryAr = resumenHorario(site.hours, 'ar')
 
 export const copyAr: typeof CopyEs = {
   nav: {
@@ -45,7 +46,8 @@ export const copyAr: typeof CopyEs = {
 
   resenas: {
     title: 'من يزورنا يعود',
-    description: `آراء حقيقية من صفحتنا على Google. المعدل ${site.rating.score.toString().replace('.', ',')} من 5 بناءً على ${site.rating.count} تقييمًا.`,
+    description: (nota: string = notaGoogle(), total: number = site.rating.count) =>
+      `آراء حقيقية من صفحتنا على Google. المعدل ${nota} من 5 بناءً على ${total} تقييمًا.`,
   },
 
   familias: {
@@ -95,7 +97,7 @@ export const copyAr: typeof CopyEs = {
 
   info: {
     lead: 'كل ما تحتاجه لزيارتك: أوقات العمل، وكيف تصل، وأين توقف سيارتك، وما يمكنك طلبه. وإن بقي لديك سؤال، اتصل بنا.',
-    horarioDesc: 'من الثلاثاء إلى الأحد، من 12:30 إلى 24:00. نغلق يوم الاثنين.',
+    horarioDesc: hoursSummaryAr,
     horarioNote: 'قد تتغيّر الأوقات في أيام العطل. اتصل بنا إن كنت قادمًا من بعيد.',
     couscousTitle: 'الكسكس، يوم الجمعة فقط',
     couscousText: 'نحضّره في ذلك اليوم ونقدّمه حتى نفاد الكمية.',
@@ -182,7 +184,7 @@ export const copyAr: typeof CopyEs = {
       },
       {
         question: 'ما هي أوقات العمل؟',
-        answer: `من الثلاثاء إلى الأحد، من 12:30 إلى 24:00. نغلق يوم الاثنين. قد تتغيّر الأوقات في أيام العطل؛ اتصل بنا على ${TEL}.`,
+        answer: `${hoursSummaryAr} قد تتغيّر الأوقات في أيام العطل؛ اتصل بنا على ${TEL}.`,
       },
     ],
   },
@@ -191,6 +193,8 @@ export const copyAr: typeof CopyEs = {
     lead: 'تقييمات منشورة في صفحة المطعم على Google. نعرضها كما هي، بالإسبانية، مع مقتطفات عندما يكون النص طويلًا.',
     footnote:
       'مقتطفات من تقييمات Google. لا يتحقق هذا الموقع من التقييمات. يمكنك قراءتها كلها في صفحة المطعم.',
+    footnoteLive:
+      'تقييمات من Google Maps كما كتبها أصحابها. لا يتحقق هذا الموقع من التقييمات. يمكنك قراءتها كلها في صفحة المطعم.',
     highlightsTitle: 'أكثر ما يتكرر',
     closingTitle: 'تعال وجرّب بنفسك',
     closingText: 'اتصل للحجز أو اطلب طعامك لتأخذه معك.',
@@ -215,7 +219,7 @@ export const copyAr: typeof CopyEs = {
     home: {
       title: 'مطعم Ambar الحلال · مطبخ مغربي في El Vendrell',
       description:
-        'مطعم حلال في El Vendrell: طاجين ومشاوي وأسماك وكسكس يوم الجمعة وأطباق مشكّلة. 4,9 من 5 بناءً على 154 تقييمًا على Google.',
+        `مطعم حلال في El Vendrell: طاجين ومشاوي وأسماك وكسكس يوم الجمعة وأطباق مشكّلة. ${notaGoogle()} من 5 بناءً على ${site.rating.count} تقييمًا على Google.`,
     },
     carta: {
       title: 'قائمة الطعام · مطعم Ambar الحلال، El Vendrell',
@@ -230,7 +234,7 @@ export const copyAr: typeof CopyEs = {
     resenas: {
       title: 'التقييمات · مطعم Ambar الحلال، El Vendrell',
       description:
-        'آراء زبائن Ambar في El Vendrell: 4,9 من 5 بناءً على 154 تقييمًا على Google. مطبخ مغربي حلال وطاجين وكسكس يوم الجمعة.',
+        `آراء زبائن Ambar في El Vendrell: ${notaGoogle()} من 5 بناءً على ${site.rating.count} تقييمًا على Google. مطبخ مغربي حلال وطاجين وكسكس يوم الجمعة.`,
     },
     notFound: {
       title: 'الصفحة غير موجودة · مطعم Ambar الحلال',

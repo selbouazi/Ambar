@@ -1,5 +1,5 @@
 /** Todos los textos de la web en un único lugar. */
-import { site, hoursSummary } from './site'
+import { site, hoursSummary, notaGoogle } from './site'
 import { menuItemCount } from './menu'
 
 export const copy = {
@@ -34,7 +34,9 @@ export const copy = {
 
   resenas: {
     title: 'Quien viene, repite',
-    description: `Opiniones reales de la ficha de Google. ${site.rating.score.toString().replace('.', ',')} sobre 5 con ${site.rating.count} reseñas.`,
+    /** Con la nota y el número de reseñas de Google, en directo si los hay. */
+    description: (nota: string = notaGoogle(), total: number = site.rating.count) =>
+      `Opiniones reales de la ficha de Google. ${nota} sobre 5 con ${total} reseñas.`,
   },
 
   familias: {
@@ -85,7 +87,7 @@ export const copy = {
 
   info: {
     lead: 'Todo lo práctico para tu visita: horario, cómo llegar, dónde aparcar y qué puedes pedir. Si te queda alguna duda, llámanos.',
-    horarioDesc: 'De martes a domingo, de 12:30 a 24:00. Los lunes cerramos.',
+    horarioDesc: hoursSummary,
     horarioNote: 'El horario puede variar en festivos. Llámanos si vienes desde lejos.',
     couscousTitle: 'Cuscús, solo los viernes',
     couscousText: 'Se prepara ese día y se sirve mientras dure la olla.',
@@ -173,8 +175,7 @@ export const copy = {
       },
       {
         question: '¿Cuál es el horario?',
-        answer:
-          'De martes a domingo, de 12:30 a 24:00. Los lunes cerramos. En festivos puede cambiar; llámanos al 666 05 55 26.',
+        answer: `${hoursSummary} En festivos puede cambiar; llámanos al 666 05 55 26.`,
       },
     ],
   },
@@ -183,6 +184,9 @@ export const copy = {
     lead: 'Reseñas publicadas en la ficha de Google del restaurante. Las mostramos tal cual, con extractos cuando el texto es largo.',
     footnote:
       'Reseñas de Google, extractos. Las reseñas no están verificadas por la web. Puedes leerlas todas en la ficha del restaurante.',
+    /** Con las reseñas en directo de Google: van enteras, sin extractos. */
+    footnoteLive:
+      'Reseñas de Google Maps, tal cual las escribieron. Las reseñas no están verificadas por la web. Puedes leerlas todas en la ficha del restaurante.',
     highlightsTitle: 'Lo que más se repite',
     closingTitle: 'Ven a comprobarlo tú mismo',
     closingText: 'Llama para reservar o pide para llevar.',
@@ -206,7 +210,7 @@ export const copy = {
     home: {
       title: 'Restaurante Halal Ambar · Cocina marroquí halal en El Vendrell',
       description:
-        'Restaurante halal en El Vendrell: tajín, parrilla, pescado, cuscús los viernes y platos combinados. 4,9 sobre 5 con 154 reseñas en Google.',
+        `Restaurante halal en El Vendrell: tajín, parrilla, pescado, cuscús los viernes y platos combinados. ${notaGoogle()} sobre 5 con ${site.rating.count} reseñas en Google.`,
     },
     carta: {
       title: 'La carta · Restaurante Halal Ambar, El Vendrell',
@@ -221,7 +225,7 @@ export const copy = {
     resenas: {
       title: 'Reseñas · Restaurante Halal Ambar, El Vendrell',
       description:
-        'Opiniones de clientes de Ambar en El Vendrell: 4,9 sobre 5 con 154 reseñas en Google. Cocina marroquí halal, tajín y cuscús de los viernes.',
+        `Opiniones de clientes de Ambar en El Vendrell: ${notaGoogle()} sobre 5 con ${site.rating.count} reseñas en Google. Cocina marroquí halal, tajín y cuscús de los viernes.`,
     },
     notFound: {
       title: 'Página no encontrada · Restaurante Halal Ambar',

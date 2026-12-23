@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "node scripts/cms.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "photos": "node scripts/photos.mjs",
+    "cms": "node scripts/cms.mjs",
+    "carga-sanity": "node scripts/carga-sanity.mjs",
     "instagram": "node scripts/instagram.mjs",
     "brand": "node scripts/brand.mjs",
     "og": "node scripts/og.mjs",
