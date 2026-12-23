@@ -14,7 +14,12 @@ export default defineConfig({
   title: 'Ambar · Panel',
   projectId: proyecto.projectId || 'falta-id',
   dataset: proyecto.dataset,
-  plugins: [structureTool({ structure: estructura }), esESLocale()],
+  plugins: [structureTool({ title: 'Contenido', structure: estructura }), esESLocale()],
+  // Fuera lo que el dueño no va a usar: versiones, borradores programados, tareas y avisos de Sanity.
+  releases: { enabled: false },
+  scheduledDrafts: { enabled: false },
+  tasks: { enabled: false },
+  announcements: { enabled: false },
   schema: {
     types: schemaTypes,
     templates: (plantillas) => plantillas.filter(({ schemaType }) => !UNICOS.has(schemaType)),
