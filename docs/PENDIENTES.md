@@ -57,12 +57,13 @@ Queda por confirmar:
 ## 6. Publicación
 
 - Dominio definitivo. Ahora `SITE_URL` es
-  `https://restaurante-halal-ambar.vercel.app` (en `src/components/Seo.jsx`).
-  Al cambiarlo hay que actualizar también `index.html`, `public/robots.txt`,
-  `public/sitemap.xml` y `public/manifest.webmanifest`.
+  `https://ambar-nu-two.vercel.app` (en `src/data/direccion.ts`). El sitemap,
+  `robots.txt` y las etiquetas se actualizan solos al compilar. El panel
+  también la usa: hay que volver a publicarlo (`npm run deploy` en `studio/`).
 - Cuenta de despliegue y analítica: la web no incluye cookies propias ni
   analítica. Si se añade, hay que actualizar la política de cookies.
-- Confirmar el enlace de Instagram `@amb_ar2022`.
+- Confirmar las cuentas de Instagram (`@amb_ar2022`) y TikTok
+  (`@restaurantambar`). Se cambian desde el panel, en «Redes».
 
 ## 7. Contenido que falta
 
@@ -86,8 +87,8 @@ Queda por confirmar:
 - **WhatsApp para reservas**: el formulario ya abre WhatsApp con el mensaje
   escrito. Falta comprobar que el 666 05 55 26 recibe WhatsApp; si no, poner
   `site.orders.whatsappConfirmed: false` y la reserva solo ofrecerá llamar.
-- **Dominio propio**: cambiar `SITE_URL` en `src/data/site.ts` (canonical,
-  hreflang, sitemap y Open Graph salen de ahí).
+- **Dominio propio**: cambiar `SITE_URL` en `src/data/direccion.ts` (canonical,
+  hreflang, sitemap, Open Graph y el panel salen de ahí).
 - **Fotos de platos**: la carta solo tiene foto en tajín de carne, tajín de
   pollo, cuscús y té verde (fotos reales del local). El resto necesita foto
   real del plato; la del cuscús enviada por el titular mide 361 px y solo sirve

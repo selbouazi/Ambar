@@ -1,0 +1,1693 @@
+/*
+ * El panel del dueño. Se parece a la web a propósito: mismos colores, mismas
+ * letras y las mismas tarjetas que la carta (src/index.css). Todo cuelga de
+ * .panel para no tocar el resto de Sanity.
+ */
+
+@font-face {
+  font-family: 'Ambar Titulo';
+  src: url('../../public/fonts/gloock-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ambar Texto';
+  src: url('../../public/fonts/inter-normal.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+.panel {
+  --arena: #f4e6cc;
+  --arena-honda: #ead4ae;
+  --papel: #fbf2e2;
+  --terracota: #74301a;
+  --terracota-honda: #5c2614;
+  --ambar: #e8a93f;
+  --ambar-claro: #f2c77a;
+  --tinta: #17140f;
+  --tinta-suave: #5f5748;
+  --dorado: #7c5a23;
+  --verde: #2f5d3a;
+  --raya: rgb(116 48 26 / 0.18);
+  --titulo: 'Ambar Titulo', Georgia, serif;
+  --texto: 'Ambar Texto', system-ui, sans-serif;
+  --suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --lado: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  background: var(--arena);
+  color: var(--tinta);
+  color-scheme: light;
+  font: 400 17px/1.45 var(--texto);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* En árabe, la letra del propio móvil (la que ya lee en WhatsApp). Las cifras y
+   los nombres de los platos siguen en las de la casa. */
+.panel:lang(ar) {
+  --titulo: 'Ambar Titulo', 'Noto Naskh Arabic', 'Geeza Pro', 'Times New Roman', serif;
+  --texto: 'Ambar Texto', 'Segoe UI', 'Geeza Pro', 'Noto Sans Arabic', system-ui, sans-serif;
+}
+
+/* El árabe sube y baja más que el latino, y al mismo tamaño se ve más pequeño. */
+.panel:lang(ar) {
+  font-size: 18px;
+}
+
+.panel:lang(ar) :is(h1, h2, .espera) {
+  line-height: 1.35;
+}
+
+.panel:lang(ar) .nota {
+  font-size: 17px;
+}
+
+.panel:lang(ar) :is(.ayuda, .antes, .foto-botones .boton) {
+  font-size: 16px;
+}
+
+.panel:lang(ar) .pestanas button {
+  font-size: 14px;
+}
+
+.panel *,
+.panel *::before,
+.panel *::after {
+  box-sizing: border-box;
+}
+
+.panel :where(h1, h2, h3, p, ul, li, fieldset, legend, del, ins, figure) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  text-decoration: none;
+}
+
+.panel :where(button, input, select, textarea) {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+.panel :where(button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: inherit;
+}
+
+.panel :where(a) {
+  color: inherit;
+}
+
+.panel :where(b) {
+  font-weight: 600;
+}
+
+.panel :where(svg) {
+  display: block;
+  flex: none;
+}
+
+/* Las flechas de ir y volver miran al otro lado en árabe. */
+:is(.panel, .volver-al-panel)[dir='rtl'] :is([data-icono='atras'], [data-icono='adelante']) {
+  scale: -1 1;
+}
+
+.panel :where(button, a, label, summary, select) {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.panel :where(button:disabled) {
+  cursor: default;
+}
+
+.panel :focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: 2px;
+}
+
+.panel .solo-lector {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Armazón ────────────────────────────────────────────────────────────── */
+
+.panel > .cuerpo {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.panel .cabecera {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: max(12px, env(safe-area-inset-top, 0px)) var(--lado) 6px;
+  background: var(--terracota) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23f2c77a' stroke-opacity='.13'%3E%3Cpath d='M45,14.4 50,32.9 66.6,23.4 57.1,40 75.6,45 57.1,50 66.6,66.6 50,57.1 45,75.6 40,57.1 23.4,66.6 32.9,50 14.4,45 32.9,40 23.4,23.4 40,32.9Z'/%3E%3Cpath d='M45,29.7 47.5,38.9 55.8,34.2 51.1,42.5 60.3,45 51.1,47.5 55.8,55.8 47.5,51.1 45,60.3 42.5,51.1 34.2,55.8 38.9,47.5 29.7,45 38.9,42.5 34.2,34.2 42.5,38.9Z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 90px;
+  color: var(--ambar-claro);
+}
+
+/* Los arcos de la web, rematando la cabecera. */
+.panel .cabecera::after {
+  content: '';
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  block-size: 16px;
+  background: var(--terracota);
+  mask: radial-gradient(circle at 50% 0, #000 15px, transparent 16px) 50% 0 / 32px 16px repeat-x;
+}
+
+.panel .cabecera img {
+  inline-size: 60px;
+  block-size: auto;
+}
+
+.panel .cabecera h1 {
+  flex: 1;
+  font: 400 26px/1.1 var(--titulo);
+  text-wrap: balance;
+}
+
+.panel .cabecera :is(a, .idioma) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  min-block-size: 44px;
+  font-size: 15px;
+  text-underline-offset: 3px;
+}
+
+.panel .cabecera .largo {
+  display: none;
+}
+
+/* El botón es de 44 px para el dedo; la píldora que se ve, más baja. */
+.panel .cabecera .idioma {
+  position: relative;
+  padding-inline: 13px;
+  font-weight: 600;
+}
+
+.panel .cabecera .idioma::before {
+  content: '';
+  position: absolute;
+  inset: 5px 0;
+  border: 1px solid rgb(242 199 122 / 0.6);
+  border-radius: 99px;
+}
+
+@media (min-width: 480px) {
+  .panel .cabecera {
+    gap: 16px;
+  }
+
+  .panel .cabecera .largo {
+    display: inline;
+  }
+
+  .panel .cabecera .corto {
+    display: none;
+  }
+}
+
+@media (max-width: 379px) {
+  .panel .cabecera {
+    gap: 8px;
+  }
+
+  .panel .cabecera img {
+    inline-size: 48px;
+  }
+
+  .panel:lang(ar) .pestanas button {
+    font-size: 13px;
+  }
+}
+
+/* Para que «Días cerrados» y «شبكات التواصل» quepan en una línea. */
+@media (max-width: 479px) {
+  .panel .cabecera h1 {
+    font-size: min(24px, 6.1vw);
+  }
+
+  .panel:lang(ar) .cabecera h1 {
+    font-size: min(21px, 5.4vw);
+  }
+}
+
+.panel .cabecera :focus-visible {
+  outline-color: var(--ambar-claro);
+}
+
+.panel main {
+  max-inline-size: 960px;
+  margin-inline: auto;
+  padding: 28px var(--lado) 24px;
+}
+
+.panel .nota {
+  color: var(--tinta-suave);
+  font-size: 16px;
+  text-wrap: pretty;
+}
+
+.panel .ayuda {
+  color: var(--tinta-suave);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+.panel .error {
+  color: #8d1f12;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.panel .espera {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding: 72px 12px;
+  text-align: center;
+  font: 400 24px/1.3 var(--titulo);
+  color: var(--terracota);
+}
+
+.panel .extras {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 8px var(--lado) 24px;
+}
+
+.panel .extras button {
+  min-block-size: 44px;
+  color: var(--tinta-suave);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.panel .pestanas {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 140px));
+  justify-content: center;
+  padding: 6px 4px max(6px, env(safe-area-inset-bottom, 0px));
+  background: var(--papel);
+  border-block-start: 1px solid var(--raya);
+}
+
+.panel .pestanas button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding-block: 4px;
+  border-radius: 10px;
+  color: var(--tinta-suave);
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.panel .pestanas button > span {
+  padding: 3px 18px;
+  border-radius: 99px;
+  transition: background-color 200ms;
+}
+
+.panel .pestanas button[aria-current] {
+  color: var(--terracota);
+  font-weight: 600;
+}
+
+.panel .pestanas button[aria-current] > span {
+  background: var(--terracota);
+  color: var(--ambar-claro);
+}
+
+/* ── Botones ────────────────────────────────────────────────────────────── */
+
+.panel .boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 48px;
+  padding: 8px 18px;
+  border-radius: 99px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.panel .boton.principal {
+  min-block-size: 52px;
+  padding-inline: 28px;
+  background: var(--terracota-honda);
+  color: var(--ambar-claro);
+  font-size: 18px;
+}
+
+.panel .boton.principal:disabled {
+  opacity: 0.4;
+}
+
+.panel .boton.suave {
+  background: var(--papel);
+  border: 1px solid var(--raya);
+  color: var(--terracota);
+}
+
+.panel .boton.de-texto {
+  padding-inline: 12px;
+  color: var(--terracota-honda);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.panel .boton.peligro {
+  color: #8d1f12;
+}
+
+.panel .redondo {
+  display: grid;
+  place-items: center;
+  inline-size: 64px;
+  block-size: 64px;
+  border-radius: 50%;
+  background: var(--arena);
+  border: 2px solid var(--terracota);
+  color: var(--terracota);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.panel .redondo.pequeno {
+  inline-size: 44px;
+  block-size: 44px;
+  border: 0;
+}
+
+.panel .redondo:disabled {
+  opacity: 0.3;
+}
+
+.panel :where(.boton, .redondo, .tarjeta, .ficha):active:not(:disabled) {
+  scale: 0.97;
+}
+
+/* ── Carta ──────────────────────────────────────────────────────────────── */
+
+.panel .secciones {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  margin: -6px calc(-1 * var(--lado)) 14px;
+  background: var(--arena);
+  border-block-end: 1px solid var(--raya);
+}
+
+.panel .secciones ul {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* El hueco de los lados ya lo ponen los propios botones. */
+  padding: 10px calc(var(--lado) - 12px);
+}
+
+.panel .secciones button {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  inline-size: 88px;
+  font-size: 13px;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--tinta-suave);
+}
+
+.panel .retrato {
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  flex: none;
+  inline-size: 58px;
+  block-size: 58px;
+  padding: 3px;
+  border-radius: 50%;
+  border: 2px solid var(--raya);
+  color: var(--terracota);
+}
+
+.panel .retrato img {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.panel .secciones button[aria-current] {
+  color: var(--terracota);
+  font-weight: 600;
+}
+
+.panel .secciones button[aria-current] .retrato {
+  border: 3px solid var(--terracota);
+  padding: 2px;
+}
+
+.panel .platos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(136px, 22%)), 1fr));
+  gap: 12px;
+  margin-block-start: 14px;
+}
+
+.panel .platos > li {
+  display: grid;
+}
+
+.panel .tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--papel);
+  box-shadow: 0 0 0 1px var(--raya), 0 14px 30px -22px rgb(116 48 26 / 0.45);
+}
+
+.panel .marco {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--arena-honda);
+}
+
+.panel .marco img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.panel .sin-foto {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  block-size: 100%;
+  color: var(--terracota);
+  font-size: 15px;
+}
+
+.panel .cartel,
+.panel .duda {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  background: rgb(92 38 20 / 0.55);
+  color: var(--papel);
+  font-weight: 600;
+}
+
+.panel .duda {
+  background: rgb(92 38 20 / 0.35);
+  color: var(--ambar-claro);
+  font: 400 52px/1 var(--titulo);
+}
+
+.panel .tarjeta .nombre {
+  padding: 10px 12px 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.panel .precios {
+  display: grid;
+  gap: 6px;
+  margin-block-start: auto;
+  padding: 8px 12px 12px;
+}
+
+.panel .precios > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 8px;
+}
+
+.panel .precios small {
+  color: var(--tinta-suave);
+  font-size: 14px;
+}
+
+.panel .precio {
+  justify-self: start;
+  padding: 6px 13px;
+  border-radius: 99px;
+  background: var(--terracota);
+  color: var(--ambar-claro);
+  font-size: 17px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.panel .tarjeta[data-escondido] img {
+  filter: grayscale(1);
+}
+
+.panel .tarjeta[data-escondido] :is(.nombre, .precio) {
+  opacity: 0.55;
+}
+
+/* Lo que está sin publicar va siempre en ámbar, como la franja de Publicar. */
+.panel .tarjeta[data-cambiado] {
+  box-shadow: 0 0 0 3px var(--ambar);
+}
+
+.panel .pendiente {
+  padding: 5px 10px;
+  background: var(--ambar);
+  color: var(--terracota-honda);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.panel .tarjeta .pendiente {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  border-radius: 99px;
+}
+
+.panel .tarjeta.nueva {
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 168px;
+  padding: 12px;
+  border: 2px dashed var(--terracota);
+  background: none;
+  box-shadow: none;
+  color: var(--terracota);
+  font-weight: 600;
+  text-align: center;
+}
+
+.panel .siguiente,
+.panel .atajo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  inline-size: 100%;
+  min-block-size: 72px;
+  margin-block-start: 20px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: var(--arena-honda);
+  color: var(--terracota);
+}
+
+.panel :is(.siguiente, .atajo) > span:not(.retrato) {
+  flex: 1;
+  color: var(--tinta-suave);
+  font-size: 15px;
+}
+
+.panel :is(.siguiente, .atajo) b {
+  display: block;
+  color: var(--terracota);
+  font-size: 18px;
+}
+
+/* ── La hoja que sube ───────────────────────────────────────────────────── */
+
+.panel .hoja {
+  position: fixed;
+  inset: auto 0 0;
+  inline-size: 100%;
+  max-inline-size: 560px;
+  max-block-size: 94dvh;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--papel);
+  color: inherit;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  translate: 0 100%;
+  transition:
+    translate 300ms var(--suave),
+    opacity 200ms,
+    overlay 300ms allow-discrete,
+    display 300ms allow-discrete;
+}
+
+.panel .hoja[open] {
+  display: flex;
+  flex-direction: column;
+  translate: 0 0;
+}
+
+@starting-style {
+  .panel .hoja[open] {
+    translate: 0 100%;
+  }
+}
+
+.panel .hoja[data-cerrando] {
+  translate: 0 100%;
+}
+
+.panel .hoja::backdrop {
+  background: rgb(23 20 15 / 0.55);
+  overscroll-behavior: contain;
+  transition: opacity 250ms;
+}
+
+@starting-style {
+  .panel .hoja[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.panel .hoja[data-cerrando]::backdrop {
+  opacity: 0;
+}
+
+@media (min-width: 700px) and (min-height: 640px) {
+  .panel .hoja {
+    inset-block: 0;
+    margin-block: auto;
+    block-size: fit-content;
+    border-radius: 22px;
+    translate: 0 40px;
+    opacity: 0;
+  }
+
+  .panel .hoja[open] {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .panel .hoja[open] {
+      translate: 0 40px;
+      opacity: 0;
+    }
+  }
+
+  .panel .hoja[data-cerrando] {
+    translate: 0 40px;
+    opacity: 0;
+  }
+}
+
+.panel .hoja-cabeza {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 14px 10px;
+  padding-inline: 20px 14px;
+}
+
+.panel .hoja-cabeza h2 {
+  flex: 1;
+  min-inline-size: 0;
+  color: var(--terracota);
+  font: 400 25px/1.15 var(--titulo);
+  overflow-wrap: anywhere;
+}
+
+.panel .hoja-cuerpo {
+  display: grid;
+  container-type: inline-size;
+  grid-template-columns: minmax(0, 1fr);
+  /* Que nada se encoja para caber: si es largo, se baja. */
+  grid-auto-rows: max-content;
+  gap: 18px;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 20px max(24px, env(safe-area-inset-bottom, 0px));
+}
+
+/* ── Foto ───────────────────────────────────────────────────────────────── */
+
+.panel .foto {
+  display: grid;
+  gap: 10px;
+}
+
+.panel .marco.grande {
+  inline-size: min(100%, 40dvh);
+  margin-inline: auto;
+  border-radius: 6px;
+}
+
+.panel .marco.grande[data-centrando] {
+  outline: 3px solid var(--ambar);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.panel .pista {
+  position: absolute;
+  inset: auto 8px 8px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  background: rgb(23 20 15 / 0.72);
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.panel .foto-botones {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+}
+
+.panel .foto-botones .boton {
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  background: var(--arena);
+  font-size: 15px;
+}
+
+.panel .boton:has(:focus-visible) {
+  outline: 3px solid var(--dorado);
+  outline-offset: 2px;
+}
+
+.panel .boton[aria-pressed='true'] {
+  background: var(--ambar);
+  color: var(--terracota-honda);
+}
+
+/* ── Precio y horas: − valor + ──────────────────────────────────────────── */
+
+/* El − siempre a la izquierda y el + a la derecha, también en árabe: así el
+   botón está en el mismo sitio en los dos idiomas. */
+.panel .masmenos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  direction: ltr;
+}
+
+.panel[dir='rtl'] .valor.texto {
+  direction: rtl;
+}
+
+@container (max-width: 290px) {
+  .panel .masmenos {
+    gap: 8px;
+  }
+}
+
+/* Los precios se leen igual en los dos idiomas: «4,50 €». */
+.panel .precio {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.panel .precios-grandes {
+  display: grid;
+  gap: 14px;
+}
+
+.panel .precios-grandes h3 {
+  margin-block-end: 6px;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Mide siempre lo mismo, para que − y + no se muevan al pulsarlos seguido. */
+.panel .pildora {
+  display: grid;
+  grid-auto-flow: column;
+  align-items: baseline;
+  align-content: center;
+  justify-content: center;
+  gap: 0.18em;
+  inline-size: min(220px, 100cqi - 152px);
+  block-size: 88px;
+  padding-block-end: 6px;
+  border-radius: 99px;
+  background: var(--terracota);
+  color: var(--ambar-claro);
+  /* Lo más grande que quepa entre los dos botones, según las cifras que tenga. */
+  --tope: 60px;
+  font: 400 clamp(28px, calc((100cqi - 184px) / (var(--cifras) * 0.5 + 0.95)), var(--tope)) / 1 var(--titulo);
+  cursor: text;
+}
+
+.panel .precios-grandes > div + div .pildora,
+.panel .precios-grandes > div:has(+ div) .pildora {
+  --tope: 44px;
+  block-size: 72px;
+}
+
+.panel .hueco {
+  display: inline-grid;
+}
+
+.panel .hueco::after {
+  content: attr(data-texto);
+  grid-area: 1 / 1;
+  visibility: hidden;
+  white-space: pre;
+}
+
+.panel .pildora input {
+  grid-area: 1 / 1;
+  /* Ancho cero para que mande el texto escondido, y luego se estira hasta llenarlo. */
+  inline-size: 0;
+  min-inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: center;
+  outline: 0;
+}
+
+.panel .pildora input::placeholder {
+  color: inherit;
+  opacity: 0.45;
+}
+
+.panel .pildora:focus-within {
+  outline: 4px solid var(--ambar);
+  outline-offset: 2px;
+}
+
+.panel .antes {
+  margin-block-start: 6px;
+  color: var(--tinta-suave);
+  font-size: 15px;
+  text-align: center;
+}
+
+.panel .horas {
+  display: grid;
+  gap: 14px;
+}
+
+.panel .hora {
+  display: grid;
+  gap: 8px;
+}
+
+.panel .hora-nombre {
+  font-weight: 600;
+  text-align: center;
+}
+
+.panel .valor {
+  min-inline-size: 150px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--terracota);
+  color: var(--ambar-claro);
+  font: 400 36px/1.1 var(--titulo);
+  text-align: center;
+  text-align-last: center;
+  appearance: none;
+}
+
+.panel .valor option {
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 17px/1.4 system-ui, sans-serif;
+}
+
+.panel .valor.texto {
+  inline-size: min(220px, 100cqi - 152px);
+  padding-inline: 8px;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.panel .valor small {
+  display: block;
+  font: 400 14px/1.2 var(--texto);
+}
+
+/* ── Elegir ─────────────────────────────────────────────────────────────── */
+
+.panel :is(.elegir, .fichas) legend {
+  margin-block-end: 8px;
+  font-weight: 600;
+}
+
+.panel .elegir > div {
+  display: grid;
+  gap: 8px;
+}
+
+.panel .elegir[data-en-fila] > div {
+  grid-template-columns: 1fr 1fr;
+}
+
+.panel .elegir label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-block-size: 56px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: var(--arena);
+  border: 2px solid transparent;
+}
+
+.panel .elegir input {
+  appearance: none;
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+  border: 2px solid var(--dorado);
+  border-radius: 50%;
+  outline: 0;
+}
+
+.panel .elegir small {
+  margin-inline-start: 8px;
+  color: var(--tinta-suave);
+  font-size: 15px;
+}
+
+.panel .elegir label:has(:checked) {
+  border-color: var(--terracota);
+}
+
+.panel .elegir input:checked {
+  border: 7px solid var(--terracota);
+}
+
+.panel .elegir label:has(:focus-visible) {
+  outline: 3px solid var(--dorado);
+  outline-offset: 2px;
+}
+
+.panel .fichas > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.panel .ficha {
+  min-inline-size: 46px;
+  min-block-size: 46px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  background: var(--arena);
+  border: 1px solid var(--raya);
+  font-size: 16px;
+}
+
+.panel .ficha[aria-pressed='true'] {
+  background: var(--terracota);
+  border-color: var(--terracota);
+  color: var(--ambar-claro);
+  font-weight: 600;
+}
+
+.panel .de-dias > div {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.panel .de-dias .ficha {
+  min-inline-size: 0;
+  padding: 0;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ── Escribir ───────────────────────────────────────────────────────────── */
+
+.panel .campo {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  cursor: default;
+}
+
+.panel :is(.campo > input, .campo > textarea, .con-arroba) {
+  inline-size: 100%;
+  min-block-size: 54px;
+  padding: 12px 14px;
+  border: 2px solid var(--dorado);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.panel .campo > textarea {
+  resize: none;
+  field-sizing: content;
+}
+
+.panel .con-arroba {
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--tinta-suave);
+}
+
+.panel .con-arroba input {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--tinta);
+}
+
+.panel .con-arroba:focus-within {
+  outline: 3px solid var(--ambar);
+}
+
+.panel .con-arroba:has([aria-invalid]) {
+  border-color: #8d1f12;
+}
+
+.panel ::placeholder {
+  color: #8a806c;
+  opacity: 1;
+}
+
+.panel .mas-cosas {
+  border-block-start: 1px solid var(--raya);
+}
+
+.panel .mas-cosas > div {
+  display: grid;
+  gap: 18px;
+  padding-block-start: 4px;
+}
+
+.panel .mas-cosas summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 56px;
+  color: var(--terracota);
+  font-weight: 600;
+  list-style: none;
+}
+
+.panel .mas-cosas summary::-webkit-details-marker {
+  display: none;
+}
+
+.panel .mas-cosas summary svg {
+  transition: rotate 200ms;
+}
+
+.panel .mas-cosas[open] summary svg {
+  rotate: 90deg;
+}
+
+.panel[dir='rtl'] .mas-cosas[open] summary svg {
+  rotate: -90deg;
+}
+
+/* ── Horario ────────────────────────────────────────────────────────────── */
+
+.panel :is(.semana, .lista-redes, .proximos ul, .cambios) {
+  display: grid;
+  margin-block-start: 14px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--papel);
+  box-shadow: 0 0 0 1px var(--raya);
+}
+
+.panel :is(.semana, .lista-redes, .proximos ul, .cambios) > li + li {
+  border-block-start: 1px solid var(--raya);
+}
+
+.panel .semana button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  inline-size: 100%;
+  min-block-size: 68px;
+  padding: 10px 16px 12px;
+}
+
+.panel .semana b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+
+.panel .semana small {
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--arena-honda);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.panel .semana small.pendiente {
+  background: var(--ambar);
+}
+
+.panel .semana span {
+  font-variant-numeric: tabular-nums;
+}
+
+.panel .semana button > i {
+  position: relative;
+  grid-column: 1 / -1;
+  block-size: 6px;
+  border-radius: 9px;
+  background: var(--arena-honda);
+}
+
+.panel .semana i i {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 9px;
+  background: var(--terracota);
+}
+
+.panel .semana [data-cerrado] > span {
+  color: #8d1f12;
+  font-weight: 600;
+}
+
+.panel :is(.semana, .lista-redes, .proximos) [data-cambiado] {
+  box-shadow: inset 6px 0 var(--ambar);
+}
+
+.panel[dir='rtl'] :is(.semana, .lista-redes, .proximos) [data-cambiado] {
+  box-shadow: inset -6px 0 var(--ambar);
+}
+
+/* ── Días cerrados ──────────────────────────────────────────────────────── */
+
+.panel .calendario {
+  margin-block-start: 14px;
+  padding: 10px 10px 14px;
+  border-radius: 6px;
+  background: var(--papel);
+  box-shadow: 0 0 0 1px var(--raya);
+}
+
+.panel .calendario header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel :is(.calendario, .proximos) h2 {
+  color: var(--terracota);
+  font: 400 23px/1.2 var(--titulo);
+}
+
+.panel .letras,
+.panel .fechas {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 4px;
+  max-inline-size: 520px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.panel .letras {
+  padding-block: 8px 4px;
+  color: var(--tinta-suave);
+  font-size: 14px;
+}
+
+.panel .fechas button {
+  position: relative;
+  min-block-size: 46px;
+  margin-inline: 2px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.panel .fechas :disabled {
+  opacity: 0.35;
+}
+
+.panel .fechas [data-tipo='siempre-cerrado'] {
+  color: var(--tinta-suave);
+  text-decoration: line-through;
+}
+
+.panel .fechas [data-tipo='cerrado'] {
+  background: var(--terracota);
+  color: var(--ambar-claro);
+  font-weight: 600;
+}
+
+.panel .fechas [data-tipo='distinto'] {
+  background: var(--ambar);
+  color: var(--terracota-honda);
+  font-weight: 600;
+}
+
+/* Varios días seguidos se ven como una sola tira. */
+.panel .fechas [data-sigue] {
+  margin-inline-start: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.panel .fechas button:has(+ [data-sigue]) {
+  margin-inline-end: 0;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.panel .fechas [data-hoy] {
+  box-shadow: inset 0 0 0 2px var(--dorado);
+}
+
+.panel .leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  padding-block-start: 12px;
+  color: var(--tinta-suave);
+  font-size: 14px;
+}
+
+.panel .leyenda li::before {
+  content: '';
+  display: inline-block;
+  inline-size: 14px;
+  block-size: 14px;
+  margin-inline-end: 6px;
+  border-radius: 4px;
+  vertical-align: -2px;
+}
+
+.panel .leyenda [data-tipo='cerrado']::before {
+  background: var(--terracota);
+}
+
+.panel .leyenda [data-tipo='distinto']::before {
+  background: var(--ambar);
+}
+
+.panel .leyenda [data-tipo='siempre-cerrado']::before {
+  background: linear-gradient(var(--tinta-suave)) 0 50% / 100% 2px no-repeat;
+}
+
+.panel .proximos {
+  margin-block-start: 26px;
+}
+
+.panel .proximos button {
+  display: grid;
+  gap: 2px;
+  inline-size: 100%;
+  min-block-size: 64px;
+  padding: 10px 16px;
+}
+
+.panel .proximos span {
+  color: var(--tinta-suave);
+}
+
+/* ── Redes ──────────────────────────────────────────────────────────────── */
+
+.panel .app {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 52px;
+  block-size: 52px;
+  border-radius: 13px;
+  background: #000;
+  color: #fff;
+}
+
+.panel .app svg {
+  inline-size: 60%;
+  block-size: 60%;
+}
+
+.panel .app[data-red='instagram'] {
+  background: radial-gradient(circle at 28% 105%, #fdf497 0 6%, #fd5949 45%, #d6249f 62%, #285aeb 95%);
+}
+
+.panel .app[data-red='tiktok'] svg {
+  filter: drop-shadow(-1px -0.7px 0 #25f4ee) drop-shadow(1px 0.7px 0 #fe2c55);
+}
+
+.panel .app[data-red='facebook'] {
+  background: #1877f2;
+}
+
+.panel .lista-redes button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  inline-size: 100%;
+  min-block-size: 84px;
+  padding: 12px 16px;
+}
+
+.panel .lista-redes button > span:not(.app) {
+  flex: 1;
+  min-inline-size: 0;
+  color: var(--tinta-suave);
+  overflow-wrap: anywhere;
+}
+
+/* En un móvil estrecho, «@RestauranteAmbar» en una sola línea. */
+.panel .lista-redes bdi {
+  font-size: clamp(13px, 3.9vw, 16px);
+}
+
+.panel .lista-redes b {
+  display: block;
+  color: var(--tinta);
+  font-size: 18px;
+}
+
+.panel .lista-redes button:not([data-puesta]) .app {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.panel .lista-redes em {
+  padding: 8px 13px;
+  border-radius: 99px;
+  border: 1px solid var(--terracota);
+  color: var(--terracota);
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.panel .titulo-red {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.panel .titulo-red .app {
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 10px;
+}
+
+.panel .comprobar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--arena);
+  color: var(--terracota);
+  text-decoration: none;
+}
+
+.panel .comprobar span {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.panel .comprobar small {
+  display: block;
+  color: var(--tinta-suave);
+  font-size: 15px;
+}
+
+/* ── Publicar ───────────────────────────────────────────────────────────── */
+
+.panel .franja {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 16px;
+  padding: 10px var(--lado);
+  background: var(--ambar);
+  color: var(--terracota-honda);
+}
+
+.panel > div > .franja,
+.panel > div > .aviso {
+  animation: entra 300ms var(--suave);
+}
+
+@keyframes entra {
+  from {
+    translate: 0 100%;
+  }
+}
+
+.panel .franja .resumen {
+  flex: 1 1 130px;
+  max-inline-size: 420px;
+  min-block-size: 48px;
+  text-decoration: underline;
+  text-decoration-color: rgb(92 38 20 / 0.45);
+  text-underline-offset: 3px;
+}
+
+.panel .franja .error {
+  flex: 1 0 100%;
+  color: #6d130a;
+}
+
+.panel .franja .error button {
+  text-decoration: underline;
+}
+
+.panel .franja.en-hoja {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 10px 16px max(10px, env(safe-area-inset-bottom, 0px));
+  transition: background-color 200ms;
+}
+
+.panel .franja.en-hoja .error {
+  grid-column: 1 / -1;
+}
+
+.panel .franja.en-hoja .boton {
+  padding-inline: 24px;
+}
+
+.panel .franja.en-hoja .de-texto {
+  justify-self: start;
+  justify-content: start;
+  min-inline-size: 80px;
+  padding-inline: 4px;
+  font-size: 16px;
+}
+
+.panel .franja[data-apagada] {
+  background: var(--arena);
+}
+
+.panel .aviso {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px var(--lado);
+  overflow: hidden;
+  background: var(--arena-honda);
+}
+
+.panel .aviso-icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 50%;
+  background: var(--terracota);
+  color: var(--ambar-claro);
+}
+
+.panel .aviso p {
+  flex: 1;
+}
+
+.panel .aviso-botones {
+  display: flex;
+  align-items: center;
+}
+
+.panel .aviso .redondo {
+  background: none;
+  color: inherit;
+}
+
+.panel .aviso[data-fase='hecho'] {
+  background: var(--verde);
+  color: #fff;
+}
+
+.panel .aviso[data-fase='hecho'] .aviso-icono {
+  background: #fff;
+  color: var(--verde);
+}
+
+.panel .aviso[data-fase='hecho'] .boton {
+  color: #fff;
+}
+
+/* Avanza al ritmo de lo que suele tardar la web y se frena al final. */
+.panel .avance {
+  position: absolute;
+  inset: auto 0 0;
+  block-size: 4px;
+  background: var(--terracota);
+  transform-origin: 0 50%;
+  animation: avanza 60s cubic-bezier(0.1, 0.7, 0.3, 1) forwards;
+}
+
+.panel[dir='rtl'] .avance {
+  transform-origin: 100% 50%;
+}
+
+@keyframes avanza {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.95);
+  }
+}
+
+.panel .cambios > li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 12px;
+  padding-inline: 16px 12px;
+}
+
+.panel .cambios {
+  margin-block-start: 0;
+}
+
+.panel .cambios div {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.panel .cambios p {
+  color: var(--tinta-suave);
+  overflow-wrap: anywhere;
+}
+
+.panel .cambios del {
+  text-decoration: line-through;
+}
+
+.panel .cambios ins {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.panel .cambios .boton {
+  font-size: 15px;
+  padding-inline: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel .hoja,
+  .panel .hoja[data-cerrando] {
+    translate: 0 0;
+    opacity: 0;
+    transition-duration: 120ms;
+  }
+
+  .panel .hoja[open]:not([data-cerrando]) {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .panel .hoja[open] {
+      translate: 0 0;
+      opacity: 0;
+    }
+  }
+
+  .panel > div > :is(.franja, .aviso) {
+    animation: none;
+  }
+}
+
+/* Sale encima de la barra de Sanity, en el modo avanzado (fuera de .panel). */
+.volver-al-panel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  inline-size: 100%;
+  min-block-size: 52px;
+  padding: max(6px, env(safe-area-inset-top, 0px)) 14px 6px;
+  border: 0;
+  background: #74301a;
+  color: #f2c77a;
+  font: 600 17px/1.2 'Ambar Texto', system-ui, sans-serif;
+  cursor: pointer;
+}

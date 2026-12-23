@@ -1,23 +1,58 @@
-# Panel de Ambar (Sanity)
+# Panel de Ambar
 
-Desde el panel, el dueño cambia desde el móvil:
+El dueño lo abre en el móvil, en español o en árabe marroquí, y cambia:
 
-- el horario de la semana;
-- los festivos, las vacaciones o los días con otro horario;
-- la carta: secciones y platos, con su precio, foto, alérgenos y la opción de ocultarlos.
+- **Carta**: el precio, la foto, el nombre, la descripción y los alérgenos de
+  cada plato; también puede esconder un plato, añadirlo o borrarlo.
+- **Horario**: a qué hora abre y cierra cada día de la semana.
+- **Días cerrados**: festivos, vacaciones o días con otro horario.
+- **Redes**: su cuenta de Instagram, TikTok, Facebook y X. Las que deja vacías
+  no salen en la web.
 
-Al publicar un cambio, la web se vuelve a compilar sola en uno o dos minutos.
+Nada cambia en la web hasta que pulsa *Publicar*. Después, la web se actualiza
+sola en medio minuto y el panel avisa cuando ya está.
 
 Las estrellas y las reseñas no están en el panel: salen en directo de Google
 (función `api/resenas.js`).
+
+## Verlo sin cuenta
+
+```
+cd studio
+npm install
+npm run prueba
+```
+
+Abre http://localhost:3334. Es el mismo panel, con la carta de verdad, pero
+publica solo en la memoria del navegador: se puede tocar todo sin miedo.
 
 ## Cómo funciona
 
 1. El panel guarda los datos en Sanity, en el proyecto que indica `proyecto.json`.
 2. Al compilar la web (`npm run build`), `scripts/cms.mjs` los lee y escribe
    `src/data/local.json` y `src/data/menu.json`. Si alguna foto es nueva, la
-   baja y la procesa.
+   baja y la procesa. También escribe `publicado.json`, con la fecha de lo
+   último que lleva la web: así sabe el panel que el cambio ya está.
 3. Si Sanity no responde, la web se compila con lo que ya hay en `src/data/`.
+
+El panel (`panel/`) es una pantalla propia dentro de Sanity. El editor de
+Sanity sigue detrás, en *Modo avanzado*, al final de cada pantalla: ahí se
+cambian los nombres de las secciones o las traducciones.
+
+| Qué | Archivo |
+|---|---|
+| Pantallas | `panel/Carta.tsx`, `Horario.tsx`, `Dias.tsx` y `Redes.tsx` |
+| Ventanas, botones «− valor +» y avisos | `panel/piezas.tsx` |
+| Qué ha cambiado y qué se manda a Sanity | `panel/cambios.ts` |
+| Guardar a medias, publicar y deshacer | `panel/tienda.ts` |
+| Textos en árabe | `panel/textos.ar.ts` |
+| Colores y tamaños | `panel/panel.css` |
+
+**Cambiar un texto.** El castellano se escribe en la pantalla, dentro de
+`t('…')`, y su árabe en `textos.ar.ts`. Si falta la traducción, no compila.
+
+**Añadir otra red social.** Se pone en la lista de `src/lib/redes.js` y se
+dibuja su icono en `src/components/Icons.jsx` y en `panel/Iconos.tsx`.
 
 ## Puesta en marcha (una vez)
 
@@ -58,6 +93,8 @@ Las estrellas y las reseñas no están en el panel: salen en directo de Google
      - Método: POST.
 
 ## Probarlo en este ordenador
+
+Esto ya es el panel de verdad: lo que publiques sale en la web.
 
 1. En `studio/`, ejecuta `npm run dev` y abre http://localhost:3333. Cambia un
    precio y pulsa *Publicar*.

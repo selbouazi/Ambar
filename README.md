@@ -1,9 +1,9 @@
 # Restaurante Halal Ambar · web
 
 Web pública del Restaurante Halal Ambar (Ctra. de Valls, 70, El Vendrell).
-React + Vite + Tailwind CSS 4. El horario y la carta se cambian desde un panel
-de Sanity (`studio/`) y las reseñas llegan en directo de Google por una función
-de Vercel (`api/resenas.js`).
+React + Vite + Tailwind CSS 4. El horario, la carta y las redes sociales se
+cambian desde un panel hecho para el móvil (`studio/`, sobre Sanity) y las
+reseñas llegan en directo de Google por una función de Vercel (`api/resenas.js`).
 
 ## Puesta en marcha
 
@@ -20,14 +20,15 @@ No hay `npm run lint`: el proyecto no tiene ESLint configurado.
 
 | Qué | Archivo |
 |---|---|
-| Horario, festivos y carta | Panel de Sanity: ver `studio/LEEME.md` |
-| Dirección, teléfono, servicios, enlaces y reseñas de reserva | `src/data/site.ts` |
+| Horario, festivos, carta y redes sociales | El panel: ver `studio/LEEME.md` |
+| Dirección, teléfono, servicios y reseñas de reserva | `src/data/site.ts` |
+| Qué redes sociales puede haber y cómo es su enlace | `src/lib/redes.js` |
 | Nota de Google de reserva | `src/data/google.json` |
 | Textos, FAQ y metadatos SEO | `src/data/copy.ts` |
 | Fotos y textos alternativos | `src/data/photo-specs.json` |
 | Fotos publicadas | `public/photos/` |
 | Metadatos estáticos y JSON-LD inicial | `index.html` |
-| Dominio público (`SITE_URL`) | `src/components/Seo.jsx` |
+| Dominio público (`SITE_URL`) | `src/data/direccion.ts` |
 
 Al compilar, `scripts/cms.mjs` escribe lo publicado en el panel en
 `src/data/menu.json` y `src/data/local.json`. Mientras `studio/proyecto.json` no

@@ -3,11 +3,12 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Panel de Ambar (Sanity Studio): horario, festivos y carta.",
+  "description": "Panel de Ambar (Sanity Studio): carta, horario, festivos y redes sociales.",
   "scripts": {
     "dev": "sanity dev",
     "build": "sanity build",
     "deploy": "sanity deploy",
+    "prueba": "vite --config panel/demo/vite.config.ts",
     "cargar": "sanity dataset import carga/ambar.ndjson production --missing"
   },
   "dependencies": {
