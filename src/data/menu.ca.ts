@@ -5,17 +5,27 @@
  */
 import { menu, starDishes, type MenuCategory, type MenuItem } from './menu'
 
-const CATEGORIAS: Record<string, Partial<Pick<MenuCategory, 'name' | 'intro' | 'note' | 'menuExtra'>>> = {
-  entrantes: { name: 'Entrants' },
-  platos: { name: 'Plats' },
-  'platos-combinados': { name: 'Plats combinats', note: 'Amb amanida i patates fregides.' },
-  tacos: { name: 'Tacos', menuExtra: 'Menú: beguda + patates, +2 €' },
-  hamburguesas: { name: 'Hamburgueses', menuExtra: 'Menú: beguda + patates, +2 €' },
-  bocadillos: { name: 'Entrepans', menuExtra: 'Menú: beguda + patates, +2 €' },
-  pizzas: { name: 'Pizzes', note: 'Ingredients: gambes i tonyina, pollastre, carn picada o 4 formatges.' },
-  pescado: { name: 'Peix i marisc' },
-  batidos: { name: 'Batuts' },
-  bebidas: { name: 'Begudes' },
+/**
+ * Textos de las categorías, por su original en castellano, igual que los
+ * platos. Si en el panel cambia el texto en castellano y no se escribe la
+ * traducción, sale en castellano: mejor eso que una traducción que ya no dice
+ * lo mismo (un precio viejo, por ejemplo).
+ */
+const CATEGORIAS: Record<string, string> = {
+  Entrantes: 'Entrants',
+  Platos: 'Plats',
+  'Platos combinados': 'Plats combinats',
+  'Con ensalada y patatas fritas.': 'Amb amanida i patates fregides.',
+  Tacos: 'Tacos',
+  Hamburguesas: 'Hamburgueses',
+  Bocadillos: 'Entrepans',
+  'Menú: bebida + patatas, +2 €': 'Menú: beguda + patates, +2 €',
+  Pizzas: 'Pizzes',
+  'Ingredientes: gambas y atún, pollo, carne picada o 4 quesos.':
+    'Ingredients: gambes i tonyina, pollastre, carn picada o 4 formatges.',
+  'Pescado y marisco': 'Peix i marisc',
+  Batidos: 'Batuts',
+  Bebidas: 'Begudes',
 }
 
 const TEXTOS: Record<string, string> = {
@@ -78,18 +88,31 @@ const TEXTOS: Record<string, string> = {
 
 const tr = (texto?: string) => (texto ? (TEXTOS[texto] ?? texto) : texto)
 
+// Primero la traducción escrita en el panel; si no hay, la de esta lista.
 const traducirPlato = (item: MenuItem): MenuItem => ({
   ...item,
-  name: tr(item.name) as string,
-  description: tr(item.description),
+  name: item.nameCa || (tr(item.name) as string),
+  description: item.descriptionCa || tr(item.description),
   variants: item.variants?.map((v) => ({ ...v, label: tr(v.label) as string })),
 })
 
-export const menuCa: MenuCategory[] = menu.map((categoria) => ({
-  ...categoria,
-  ...CATEGORIAS[categoria.id],
-  items: categoria.items.map(traducirPlato),
-}))
+export const menuCa: MenuCategory[] = menu.map((categoria) => {
+  // Cada texto: el del panel; si no, el de la lista; y si tampoco, el castellano.
+  const texto = (campo: 'name' | 'intro' | 'note' | 'menuExtra') => {
+    const original = categoria[campo]
+    if (!original) return undefined
+    const delPanel = (categoria as unknown as Record<string, string | undefined>)[`${campo}Ca`]
+    return delPanel || CATEGORIAS[original] || original
+  }
+  return {
+    ...categoria,
+    name: texto('name') as string,
+    intro: texto('intro'),
+    note: texto('note'),
+    menuExtra: texto('menuExtra'),
+    items: categoria.items.map(traducirPlato),
+  }
+})
 
 const DESTACADOS: Record<string, { name: string; detail: string; priceLabel?: string }> = {
   Tajín: { name: 'Tagine', detail: 'De pollastre o de carn, a foc lent i servit al seu recipient de fang.' },

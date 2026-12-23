@@ -1,7 +1,9 @@
 # Restaurante Halal Ambar · web
 
 Web pública del Restaurante Halal Ambar (Ctra. de Valls, 70, El Vendrell).
-React + Vite + Tailwind CSS 4, sin backend.
+React + Vite + Tailwind CSS 4. El horario y la carta se cambian desde un panel
+de Sanity (`studio/`) y las reseñas llegan en directo de Google por una función
+de Vercel (`api/resenas.js`).
 
 ## Puesta en marcha
 
@@ -18,16 +20,20 @@ No hay `npm run lint`: el proyecto no tiene ESLint configurado.
 
 | Qué | Archivo |
 |---|---|
-| Dirección, teléfono, horario, servicios, reseñas, enlaces | `src/data/site.ts` |
-| Carta completa | `src/data/menu.json` |
+| Horario, festivos y carta | Panel de Sanity: ver `studio/LEEME.md` |
+| Dirección, teléfono, servicios, enlaces y reseñas de reserva | `src/data/site.ts` |
+| Nota de Google de reserva | `src/data/google.json` |
 | Textos, FAQ y metadatos SEO | `src/data/copy.ts` |
 | Fotos y textos alternativos | `src/data/photo-specs.json` |
 | Fotos publicadas | `public/photos/` |
 | Metadatos estáticos y JSON-LD inicial | `index.html` |
 | Dominio público (`SITE_URL`) | `src/components/Seo.jsx` |
 
-La carta se edita en `menu.json`; `menu.ts` solo añade tipos y utilidades de
-formato. Los precios son números en euros (`7`, `1.5`) o `pricePending` cuando
+Al compilar, `scripts/cms.mjs` escribe lo publicado en el panel en
+`src/data/menu.json` y `src/data/local.json`. Mientras `studio/proyecto.json` no
+tenga `projectId`, la web usa esos dos archivos tal como están y se editan a mano.
+
+`menu.ts` solo añade tipos y utilidades de formato. Los precios son números en euros (`7`, `1.5`) o `pricePending` cuando
 falta el dato.
 
 ## Fotos

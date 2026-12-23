@@ -27,3 +27,7 @@ docs/qa/
 # Configuracion local de Claude (skills de diseño)
 .claude/
 .hallmark/
+
+# Panel (Sanity): carga inicial con rutas de este ordenador y archivos de trabajo
+studio/carga/
+studio/.sanity/

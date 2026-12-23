@@ -5,11 +5,12 @@
  * debe revisarla antes de darla por buena. No añade datos: dice lo mismo que
  * la versión en castellano.
  */
-import { site } from './site'
+import { site, notaGoogle } from './site'
+import { resumenHorario } from '../lib/resumen-horario'
 import { menuItemCount } from './menu'
 import type { copy as CopyEs } from './copy'
 
-export const hoursSummaryCa = 'De dimarts a diumenge, de 12.30 a 24.00 h. Dilluns tancat.'
+export const hoursSummaryCa = resumenHorario(site.hours, 'ca')
 
 export const copyCa: typeof CopyEs = {
   nav: {
@@ -42,7 +43,8 @@ export const copyCa: typeof CopyEs = {
 
   resenas: {
     title: 'Qui hi ve, hi torna',
-    description: `Opinions reals de la fitxa de Google. ${site.rating.score.toString().replace('.', ',')} sobre 5 amb ${site.rating.count} ressenyes.`,
+    description: (nota: string = notaGoogle(), total: number = site.rating.count) =>
+      `Opinions reals de la fitxa de Google. ${nota} sobre 5 amb ${total} ressenyes.`,
   },
 
   familias: {
@@ -93,7 +95,7 @@ export const copyCa: typeof CopyEs = {
 
   info: {
     lead: 'Tot el que és pràctic per a la teva visita: horari, com arribar-hi, on aparcar i què pots demanar. Si tens cap dubte, truca’ns.',
-    horarioDesc: 'De dimarts a diumenge, de 12.30 a 24.00 h. Els dilluns tanquem.',
+    horarioDesc: hoursSummaryCa,
     horarioNote: 'L’horari pot canviar els festius. Truca’ns si vens de lluny.',
     couscousTitle: 'Cuscús, només els divendres',
     couscousText: 'Es prepara aquell dia i se serveix mentre en quedi.',
@@ -182,7 +184,7 @@ export const copyCa: typeof CopyEs = {
       {
         question: 'Quin és l’horari?',
         answer:
-          'De dimarts a diumenge, de 12.30 a 24.00 h. Els dilluns tanquem. Els festius pot canviar; truca’ns al 666 05 55 26.',
+          `${hoursSummaryCa} Els festius pot canviar; truca’ns al 666 05 55 26.`,
       },
     ],
   },
@@ -191,6 +193,8 @@ export const copyCa: typeof CopyEs = {
     lead: 'Ressenyes publicades a la fitxa de Google del restaurant. Les mostrem tal com són, en castellà, amb fragments quan el text és llarg.',
     footnote:
       'Ressenyes de Google, fragments. La web no verifica les ressenyes. Les pots llegir totes a la fitxa del restaurant.',
+    footnoteLive:
+      'Ressenyes de Google Maps, tal com les van escriure. La web no verifica les ressenyes. Les pots llegir totes a la fitxa del restaurant.',
     highlightsTitle: 'El que més es repeteix',
     closingTitle: 'Vine a comprovar-ho',
     closingText: 'Truca per reservar o demana per emportar.',
@@ -215,7 +219,7 @@ export const copyCa: typeof CopyEs = {
     home: {
       title: 'Restaurant Halal Ambar · Cuina marroquina halal al Vendrell',
       description:
-        'Restaurant halal al Vendrell: tagine, brasa, peix, cuscús els divendres i plats combinats. 4,9 sobre 5 amb 154 ressenyes a Google.',
+        `Restaurant halal al Vendrell: tagine, brasa, peix, cuscús els divendres i plats combinats. ${notaGoogle()} sobre 5 amb ${site.rating.count} ressenyes a Google.`,
     },
     carta: {
       title: 'La carta · Restaurant Halal Ambar, el Vendrell',
@@ -230,7 +234,7 @@ export const copyCa: typeof CopyEs = {
     resenas: {
       title: 'Ressenyes · Restaurant Halal Ambar, el Vendrell',
       description:
-        'Opinions de clients d’Ambar al Vendrell: 4,9 sobre 5 amb 154 ressenyes a Google. Cuina marroquina halal, tagine i cuscús dels divendres.',
+        `Opinions de clients d’Ambar al Vendrell: ${notaGoogle()} sobre 5 amb ${site.rating.count} ressenyes a Google. Cuina marroquina halal, tagine i cuscús dels divendres.`,
     },
     notFound: {
       title: 'Pàgina no trobada · Restaurant Halal Ambar',

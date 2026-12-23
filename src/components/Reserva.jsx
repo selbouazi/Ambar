@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useState } from 'react'
 import Icon from './Icons'
 import { site, telHref } from '../data/site'
-import { WEEK } from '../lib/hours'
+import { addDays, getMadridNow, scheduleFor, toMinutes } from '../lib/hours'
 import { useLang, useT } from '../i18n'
 
 const formatoDia = (lang) =>
@@ -13,27 +13,33 @@ const formatoDia = (lang) =>
     month: 'long',
   })
 
-/** Los próximos 10 días en que abre el local (lunes cerrado), según site.ts. */
+/** Los próximos 10 días en que abre el local, con el horario de la semana y los festivos del panel. */
 function proximosDias(lang, hoy = new Date()) {
   const formato = formatoDia(lang)
+  const ahora = getMadridNow(hoy)
   const dias = []
-  for (let i = 0; dias.length < 10 && i < 21; i++) {
-    const fecha = new Date(hoy.getTime() + i * 86_400_000)
-    const indice = (fecha.getDay() + 6) % 7
-    const horario = site.hours.find((d) => d.key === WEEK[indice])
-    if (!horario || horario.closed || !horario.confirmed) continue
-    const texto = formato.format(fecha)
+  for (let i = 0; dias.length < 10 && i < 30; i++) {
+    const valor = addDays(ahora.ymd, i)
+    const plan = scheduleFor(valor)
+    if (plan.closed) continue
+    // Hoy, solo si aún queda alguna hora para reservar.
+    if (i === 0 && horas(plan, ahora.minutes).length === 0) continue
+    const texto = formato.format(new Date(`${valor}T12:00:00Z`))
     const [hoyTxt, mananaTxt] = { ca: ['Avui,', 'Demà,'], ar: ['اليوم،', 'غدًا،'] }[lang] ?? ['Hoy,', 'Mañana,']
     const etiqueta = i === 0 ? `${hoyTxt} ${texto}` : i === 1 ? `${mananaTxt} ${texto}` : texto
-    dias.push({ valor: fecha.toISOString().slice(0, 10), texto, etiqueta })
+    dias.push({ valor, texto, etiqueta, plan, hoy: i === 0 })
   }
   return dias
 }
 
-/** Horas de reserva cada media hora, desde la apertura hasta una hora antes del cierre. */
-function horas() {
+/** Horas de reserva cada media hora, desde la apertura hasta una hora antes del cierre (hoy, solo las que quedan). */
+function horas(plan, desdeMinuto = -1) {
   const lista = []
-  for (let m = 12 * 60 + 30; m <= 23 * 60; m += 30) {
+  const abre = toMinutes(plan?.opens)
+  const cierra = toMinutes(plan?.closes)
+  if (abre === null || cierra === null) return lista
+  for (let m = abre; m <= cierra - 60; m += 30) {
+    if (m <= desdeMinuto) continue
     lista.push(`${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`)
   }
   return lista
@@ -63,7 +69,19 @@ export default function Reserva({ className = '' }) {
   const [dias, setDias] = useState([])
   useEffect(() => setDias(proximosDias(lang)), [lang])
   const [mensaje, setMensaje] = useState('')
-  const listaHoras = useMemo(horas, [])
+  const [dia, setDia] = useState('')
+  const [hora, setHora] = useState('21:00')
+  // Las horas dependen del día elegido: festivos y horarios especiales incluidos.
+  const listaHoras = useMemo(() => {
+    const elegido = dias.find((d) => d.valor === dia) ?? dias.find((d) => !d.hoy) ?? dias[0]
+    if (!elegido) return horas({ opens: '12:30', closes: '24:00' })
+    return horas(elegido.plan, elegido.hoy && elegido.valor === dia ? getMadridNow().minutes : -1)
+  }, [dias, dia])
+  useEffect(() => {
+    if (listaHoras.length && !listaHoras.includes(hora)) {
+      setHora(listaHoras.includes('21:00') ? '21:00' : listaHoras[listaHoras.length - 1])
+    }
+  }, [listaHoras, hora])
 
   function enviar(event) {
     event.preventDefault()
@@ -121,7 +139,7 @@ export default function Reserva({ className = '' }) {
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <label className="block text-[14px] text-ink-soft sm:col-span-2">
             {t('Día', 'Dia')}
-            <select name="dia" required className={campo} defaultValue="">
+            <select name="dia" required className={campo} value={dia} onChange={(event) => setDia(event.target.value)}>
               <option value="" disabled>
                 {t('Elige un día', 'Tria un dia')}
               </option>
@@ -134,7 +152,7 @@ export default function Reserva({ className = '' }) {
           </label>
           <label className="block text-[14px] text-ink-soft">
             {t('Hora', 'Hora')}
-            <select name="hora" required className={campo} defaultValue="21:00">
+            <select name="hora" required className={campo} value={hora} onChange={(event) => setHora(event.target.value)}>
               {listaHoras.map((h) => (
                 <option key={h} value={h}>
                   {h}

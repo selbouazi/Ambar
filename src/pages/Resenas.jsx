@@ -7,6 +7,7 @@ import CTAButton from '../components/CTAButton'
 import { StarMotif, StarPattern } from '../components/Ornament'
 import { site, mapsHref, telHref } from '../data/site'
 import { useCopy, usePath, useSiteText, useT } from '../i18n'
+import { formatoNota, useGoogle } from '../lib/google'
 
 const n = site
 
@@ -21,7 +22,8 @@ function Stars({ className = 'h-4 w-4' }) {
 }
 
 export default function Resenas() {
-  const [first, ...rest] = n.reviews
+  const google = useGoogle()
+  const [first, ...rest] = google.reviews
   const copy = useCopy()
   const t = useT()
   const path = usePath()
@@ -59,19 +61,22 @@ export default function Resenas() {
               <div className="border border-cream-50/20 p-6">
                 <div className="flex items-end gap-4">
                   <p className="tnum font-display text-7xl leading-none text-amber-300">
-                    {n.rating.score.toString().replace('.', ',')}
+                    {formatoNota(google.rating)}
                   </p>
                   <div className="pb-2">
                     <Stars />
                     <p className="mt-1.5 text-[14px] text-cream-100">
-                      {n.rating.count} {t('reseñas en Google', 'ressenyes a Google')}
+                      {google.count} {t('reseñas en Google', 'ressenyes a Google')}
                     </p>
                   </div>
                 </div>
-                <p className="mt-2 text-[13px] text-cream-100">{t('Datos de', 'Dades de')} {dateLabel}</p>
+                {/* Con los datos en directo de Google no hace falta la fecha. */}
+                <p className={`mt-2 text-[13px] text-cream-100 ${google.live ? 'invisible' : ''}`}>
+                  {t('Datos de', 'Dades de')} {dateLabel}
+                </p>
                 <div className="mt-5 border-t border-cream-50/20 pt-4">
                   <a
-                    href={mapsHref}
+                    href={google.reviewsUri || mapsHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="gold-underline inline-flex min-h-11 items-center gap-2 text-[14px] font-semibold text-amber-300"
@@ -92,19 +97,19 @@ export default function Resenas() {
         <div className="relative mx-auto max-w-[86rem] px-5 sm:px-8 lg:px-12">
           <div className="grid gap-4 sm:grid-cols-2 lg:gap-5">
             <Reveal className="sm:col-span-2">
-              <ReviewCard review={first} featured tone="amber" />
+              <ReviewCard review={first} featured tone="amber" link={google.reviewsUri} />
             </Reveal>
 
             {rest.map((review, i) => (
               <Reveal key={review.id} delay={60 + i * 40}>
-                <ReviewCard review={review} className="h-full" />
+                <ReviewCard review={review} className="h-full" link={google.reviewsUri} />
               </Reveal>
             ))}
           </div>
 
           <Reveal delay={120}>
             <p className="mt-10 max-w-2xl text-[14px] leading-relaxed text-cream-200">
-              {copy.resenasPage.footnote}
+              {google.live ? copy.resenasPage.footnoteLive : copy.resenasPage.footnote}
             </p>
           </Reveal>
         </div>

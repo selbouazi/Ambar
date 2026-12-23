@@ -7,6 +7,7 @@ import { menu as menuEs, starDishes as starDishesEs } from './data/menu'
 import { menuCa, starDishesCa } from './data/menu.ca'
 import { menuAr, starDishesAr } from './data/menu.ar'
 import { hoursSummary as hoursSummaryEs, site } from './data/site'
+import { mesYAno } from './lib/resumen-horario'
 
 /**
  * Idiomas de la web. El idioma lo decide la ruta: castellano en `/`, catalán
@@ -80,7 +81,7 @@ export const altFor = (spec, lang) => ({ ca: spec?.altCa, ar: spec?.altAr })[lan
 /** Textos de site.ts que cambian con el idioma (los datos no cambian). */
 const SITE_CA = {
   hoursSummary: hoursSummaryCa,
-  dateLabel: 'novembre de 2026',
+  dateLabel: mesYAno(site.rating.date, 'ca'),
   parkingNote: 'Aparcament gratuït al carrer. A l’hora punta pot costar trobar plaça.',
   familyFacts: [
     'Local tranquil i climatitzat, amb música suau.',
@@ -103,7 +104,7 @@ const SITE_CA = {
 
 const SITE_AR = {
   hoursSummary: hoursSummaryAr,
-  dateLabel: 'نوفمبر 2026',
+  dateLabel: mesYAno(site.rating.date, 'ar'),
   parkingNote: 'موقف مجاني في الشارع. قد يصعب إيجاد مكان في ساعات الذروة.',
   familyFacts: [
     'مكان هادئ ومكيّف، مع موسيقى خافتة.',

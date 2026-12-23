@@ -2,6 +2,7 @@ import Reveal from './Reveal'
 import Photo from './Photo'
 import { StarMotif, StarPattern } from './Ornament'
 import { formatPrice, priceOf } from '../data/menu'
+import { textoAlergenos } from '../data/alergenos'
 import { hasPhoto } from '../data/photos'
 import { platosAr } from '../data/ui.ar'
 import { useLang, useT } from '../i18n'
@@ -63,6 +64,14 @@ function SinFoto({ index }) {
   )
 }
 
+/** «Alérgenos: gluten, lácteos.», solo si el plato los tiene puestos en el panel. */
+function Alergenos({ lista }) {
+  const lang = useLang()
+  const texto = textoAlergenos(lista, lang)
+  if (!texto) return null
+  return <p className="text-[13px] leading-snug text-ink-soft">{texto}</p>
+}
+
 function DishCard({ item, index }) {
   const t = useT()
   const conFoto = item.photo && hasPhoto(item.photo)
@@ -95,6 +104,7 @@ function DishCard({ item, index }) {
         <h3 className="text-[16px] font-semibold leading-snug text-ink sm:text-[17px]">{item.name}</h3>
         <Tags tags={item.tags} />
         {item.description && <p className="text-[14px] leading-relaxed text-ink-mute">{item.description}</p>}
+        <Alergenos lista={item.allergens} />
         {item.variants?.length ? (
           <ul className="mt-auto space-y-1.5 pt-1">
             {item.variants.map((variant) => (

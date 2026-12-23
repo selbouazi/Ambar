@@ -12,6 +12,7 @@ import { CouscousNotice, LiveStatus } from '../components/Hours'
 import { site, mapsHref, telHref, instagramHref, tiktokHref } from '../data/site'
 import { formatPrice, priceOf } from '../data/menu'
 import { useCopy, useMenu, usePath, useSiteText, useT } from '../i18n'
+import { formatoNota, useGoogle } from '../lib/google'
 
 const n = site
 
@@ -59,6 +60,7 @@ function Sello({ className = '' }) {
  */
 function Hero() {
   const { copy, t, path } = useI18n()
+  const google = useGoogle()
   return (
     <section className="relative overflow-clip bg-terra-800 pb-16 pt-24 text-cream-50 sm:pb-20 sm:pt-24 lg:pb-20 lg:pt-28">
       {/* El comedor de Ambar de fondo, con un velo terracota que deja leer el texto. */}
@@ -99,10 +101,10 @@ function Hero() {
               <StarMotif className="mt-1 h-4 w-4 shrink-0 text-amber-400" filled />
               <p className="text-[15px] leading-snug text-cream-50">
                 <span className="tnum font-medium">
-                  {n.rating.score.toString().replace('.', ',')} {t('sobre 5', 'sobre 5')}
+                  {formatoNota(google.rating)} {t('sobre 5', 'sobre 5')}
                 </span>
                 <span className="block text-[14px] text-cream-200">
-                  {n.rating.count} {t('reseñas en Google', 'ressenyes a Google')}
+                  {google.count} {t('reseñas en Google', 'ressenyes a Google')}
                 </span>
               </p>
             </div>
@@ -297,11 +299,12 @@ function ElLocal() {
   )
 }
 
-const resenaPortada = n.reviews.find((r) => r.id === 'ayoub') ?? n.reviews[0]
-const otrasResenas = n.reviews.filter((r) => r !== resenaPortada).slice(0, 2)
-
 function Resenas() {
   const { copy, t, path } = useI18n()
+  const google = useGoogle()
+  // Con datos de Google, en el orden de Google; con la copia, la de Ayoub delante, como siempre.
+  const resenaPortada = google.reviews.find((r) => r.id === 'ayoub') ?? google.reviews[0]
+  const otrasResenas = google.reviews.filter((r) => r !== resenaPortada).slice(0, 2)
   return (
     <section className="relative bg-terra-900 pb-20 text-cream-50 sm:pb-24 lg:pb-32">
       <span aria-hidden="true" className="borde-arcos absolute inset-x-0 -top-[21px] text-terra-900" />
@@ -314,7 +317,7 @@ function Resenas() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="flex items-end gap-5 lg:col-span-4">
             <p className="tnum font-display text-[clamp(5rem,9vw,7.5rem)] leading-[0.8] text-amber-300">
-              {n.rating.score.toString().replace('.', ',')}
+              {formatoNota(google.rating)}
             </p>
             <p className="whitespace-nowrap pb-1 text-[14px] leading-snug text-cream-200">
               <span aria-hidden="true" className="mb-1.5 flex gap-1 text-amber-400">
@@ -324,14 +327,14 @@ function Resenas() {
               </span>
               {t('sobre 5 en Google', 'sobre 5 a Google')}
               <br />
-              {n.rating.count} {t('reseñas', 'ressenyes')}
+              {google.count} {t('reseñas', 'ressenyes')}
             </p>
           </div>
           <SectionHeading
             className="lg:col-span-5"
             tone="dark"
             title={copy.resenas.title}
-            description={copy.resenas.description}
+            description={copy.resenas.description(formatoNota(google.rating), google.count)}
           />
           <div className="lg:col-span-3 lg:justify-self-end">
             <CTAButton to={path('/resenas')} variant="amber" icon="arrow">
@@ -342,10 +345,10 @@ function Resenas() {
         {/* La destacada a todo el ancho y las otras dos debajo, para que ninguna quede medio vacía. */}
         <div className="sube mt-12 grid gap-4 sm:grid-cols-2 lg:gap-5">
           <div className="sm:col-span-2">
-            <ReviewCard review={resenaPortada} featured />
+            <ReviewCard review={resenaPortada} featured link={google.reviewsUri} />
           </div>
           {otrasResenas.map((review) => (
-            <ReviewCard key={review.id} review={review} />
+            <ReviewCard key={review.id} review={review} link={google.reviewsUri} />
           ))}
         </div>
       </div>

@@ -1,7 +1,8 @@
 import { site } from '../data/site'
 import { useLang, useSiteText, useT } from '../i18n'
 import { useEffect, useState } from 'react'
-import { getMadridNow, getOpenState, prettyTime, WEEK } from '../lib/hours'
+import { getMadridNow, getOpenState, prettyTime, upcomingSpecialDays, WEEK } from '../lib/hours'
+import { textoDiaEspecial } from '../lib/resumen-horario'
 
 /** Recalcula el estado cada minuto (hora de Madrid). */
 function useOpenState() {
@@ -16,10 +17,20 @@ function useOpenState() {
   return state
 }
 
-/** Estado en vivo («Abierto ahora…») y, debajo, el horario resumido. */
+/** Festivos y días especiales del panel en el próximo mes, ya en frases. */
+function useSpecialDays() {
+  // Depende del día de hoy: solo en el navegador.
+  const lang = useLang()
+  const [lineas, setLineas] = useState([])
+  useEffect(() => setLineas(upcomingSpecialDays().map((dia) => textoDiaEspecial(dia, lang))), [lang])
+  return lineas
+}
+
+/** Estado en vivo («Abierto ahora…») y, debajo, el horario resumido y los festivos que vienen. */
 export function LiveStatus({ className = '', showDetail = false, tone = 'dark' }) {
   const light = tone === 'light'
   const state = useOpenState()
+  const especiales = useSpecialDays()
   const t = useT()
   const { hoursSummary } = useSiteText()
   const dot = state?.open ? 'bg-open' : light ? 'bg-gold-700' : 'bg-gold-500'
@@ -41,6 +52,13 @@ export function LiveStatus({ className = '', showDetail = false, tone = 'dark' }
       <p className={`mt-1 ps-[18px] text-[14px] ${light ? 'text-ink-mute' : 'text-cream-200'}`}>
         {hoursSummary}
       </p>
+      {especiales.length > 0 && (
+        <ul className={`mt-2 space-y-1 ps-[18px] text-[14px] font-semibold ${light ? 'text-gold-700' : 'text-amber-300'}`}>
+          {especiales.map((linea) => (
+            <li key={linea}>{linea}</li>
+          ))}
+        </ul>
+      )}
       {showDetail && (
         <p className={`mt-1.5 text-[14px] ${light ? 'text-ink-mute' : 'text-cream-200'}`}>
           {t(
