@@ -22,7 +22,7 @@ y el panel con el que el dueño la cambia desde el móvil.
 
 ## Qué hace
 
-<img align="right" src="docs/demo.webp" width="270" alt="Un recorrido por la web en el móvil: la portada, la carta, el buscador y la versión en árabe">
+<img align="right" src="docs/demo.webp" width="32%" alt="Un recorrido por la web en el móvil: la portada, la carta, el buscador y la versión en árabe">
 
 **La carta, con foto en cada plato.** Diez secciones, más de cincuenta platos y un buscador al que le dan igual los acentos, las mayúsculas y las distintas formas de escribir una letra en árabe.
 
@@ -75,15 +75,7 @@ Cómo se monta desde cero está en [`studio/README.md`](studio/README.md).
 
 ## Cómo está hecha
 
-```mermaid
-%%{init: {"flowchart": {"rankSpacing": 18, "nodeSpacing": 50, "padding": 8, "wrappingWidth": 320}}}%%
-flowchart TB
-    panel["El dueño publica en su panel, en Sanity"] --> build["npm run build trae la carta y el horario"]
-    build --> web["Cloudflare sirve el HTML y las fotos"]
-    google["Reseñas de Google"] --> worker["Un Worker las trae a /api/resenas"]
-    web --> cliente(["Quien visita la web"])
-    worker --> cliente
-```
+<img src="docs/esquema.webp" width="100%" alt="El camino de los datos: el dueño publica en el panel, npm run build escribe cada página y Cloudflare la sirve. Las reseñas llegan de Google a través de un Worker.">
 
 | Decisión | Por qué |
 | --- | --- |
