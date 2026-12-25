@@ -1,13 +1,13 @@
 import { createContext, useContext } from 'react'
 import { copy as copyEs } from './data/copy'
-import { copyCa, hoursSummaryCa } from './data/copy.ca'
-import { copyAr, hoursSummaryAr } from './data/copy.ar'
+import { copyCa } from './data/copy.ca'
+import { copyAr } from './data/copy.ar'
 import { uiAr } from './data/ui.ar'
-import { menu as menuEs, starDishes as starDishesEs } from './data/menu'
-import { menuCa, starDishesCa } from './data/menu.ca'
-import { menuAr, starDishesAr } from './data/menu.ar'
-import { hoursSummary as hoursSummaryEs, site } from './data/site'
-import { mesYAno } from './lib/resumen-horario'
+import { menu as menuEs } from './data/menu'
+import { menuCa } from './data/menu.ca'
+import { menuAr } from './data/menu.ar'
+import { site } from './data/site'
+import { mayus, mesYAno, nombreDia, resumenHorario, WEEK } from './lib/resumen-horario'
 
 /**
  * Idiomas de la web. El idioma lo decide la ruta: castellano en `/`, catalán
@@ -47,6 +47,11 @@ export function localizePath(path, lang) {
   return `/${lang}${path}`
 }
 
+export function usePath() {
+  const lang = useLang()
+  return (path) => localizePath(path, lang)
+}
+
 /**
  * `t('Llamar', 'Trucar')`: el texto del idioma de la página. El árabe se busca
  * por el original en castellano en `data/ui.ar.ts`.
@@ -59,81 +64,29 @@ export function useT() {
   }
 }
 
-export function usePath() {
-  const lang = useLang()
-  return (path) => localizePath(path, lang)
-}
-
 const COPY = { es: copyEs, ca: copyCa, ar: copyAr }
 const MENU = { es: menuEs, ca: menuCa, ar: menuAr }
-const STAR_DISHES = { es: starDishesEs, ca: starDishesCa, ar: starDishesAr }
 
-export const copyFor = (lang) => COPY[lang] ?? copyEs
+export const copyFor = (lang) => COPY[lang]
 export const useCopy = () => copyFor(useLang())
 
-export const menuFor = (lang) => MENU[lang] ?? menuEs
+export const menuFor = (lang) => MENU[lang]
 export const useMenu = () => menuFor(useLang())
-export const useStarDishes = () => STAR_DISHES[useLang()] ?? starDishesEs
 
 /** Texto alternativo de una foto de photo-specs.json. */
 export const altFor = (spec, lang) => ({ ca: spec?.altCa, ar: spec?.altAr })[lang] ?? spec?.alt
 
-/** Textos de site.ts que cambian con el idioma (los datos no cambian). */
-const SITE_CA = {
-  hoursSummary: hoursSummaryCa,
-  dateLabel: mesYAno(site.rating.date, 'ca'),
-  parkingNote: 'Aparcament gratuït al carrer. A l’hora punta pot costar trobar plaça.',
-  familyFacts: [
-    'Local tranquil i climatitzat, amb música suau.',
-    'Ideal per a famílies i grups; hi ha menú infantil.',
-    'Terrassa, servei a taula i servei de barra.',
-    'Wi-Fi gratuït i pagament amb targeta o mòbil (NFC).',
-    'Accés, lavabo i aparcament adaptats.',
-    'Dinars i sopars.',
-  ],
-  dayLabels: {
-    monday: 'Dilluns',
-    tuesday: 'Dimarts',
-    wednesday: 'Dimecres',
-    thursday: 'Dijous',
-    friday: 'Divendres',
-    saturday: 'Dissabte',
-    sunday: 'Diumenge',
-  },
-}
-
-const SITE_AR = {
-  hoursSummary: hoursSummaryAr,
-  dateLabel: mesYAno(site.rating.date, 'ar'),
-  parkingNote: 'موقف مجاني في الشارع. قد يصعب إيجاد مكان في ساعات الذروة.',
-  familyFacts: [
-    'مكان هادئ ومكيّف، مع موسيقى خافتة.',
-    'مثالي للعائلات والمجموعات؛ لدينا قائمة للأطفال.',
-    'تراس، وخدمة على الطاولة وعند البار.',
-    'واي فاي مجاني والدفع بالبطاقة أو بالهاتف (NFC).',
-    'المدخل ودورة المياه وموقف السيارات مهيّأة.',
-    'وجبات غداء وعشاء.',
-  ],
-  dayLabels: {
-    monday: 'الاثنين',
-    tuesday: 'الثلاثاء',
-    wednesday: 'الأربعاء',
-    thursday: 'الخميس',
-    friday: 'الجمعة',
-    saturday: 'السبت',
-    sunday: 'الأحد',
-  },
-}
-
-export function useSiteText() {
-  const lang = useLang()
-  if (lang === 'ca') return SITE_CA
-  if (lang === 'ar') return SITE_AR
-  return {
-    hoursSummary: hoursSummaryEs,
-    dateLabel: site.rating.dateLabel,
-    parkingNote: site.parking.note,
-    familyFacts: site.familyFacts,
-    dayLabels: Object.fromEntries(site.hours.map((d) => [d.key, d.label])),
-  }
-}
+/** Textos que se escriben solos a partir de los datos de site.ts. */
+const SITE_TEXT = Object.fromEntries(
+  LANGS.map((lang) => [
+    lang,
+    {
+      /** «Martes a domingo, de 12:30 a 24:00. Lunes cerrado.» */
+      hoursSummary: resumenHorario(site.hours, lang),
+      /** Mes de la nota de Google guardada: «noviembre de 2026». */
+      dateLabel: mesYAno(site.rating.date, lang),
+      dayLabels: Object.fromEntries(WEEK.map((key) => [key, mayus(nombreDia(key, lang))])),
+    },
+  ]),
+)
+export const useSiteText = () => SITE_TEXT[useLang()]

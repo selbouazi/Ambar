@@ -1,87 +1,35 @@
-import { site, type DayKey, type SpecialDay } from '../data/site'
-import { LOCALE_FECHAS } from './resumen-horario'
-
-/** Días en el orden de la semana española (lunes primero). */
-export const WEEK: DayKey[] = [
-  'monday',
-  'tuesday',
-  'wednesday',
-  'thursday',
-  'friday',
-  'saturday',
-  'sunday',
-]
-
-const WEEKDAY_TO_KEY: Record<string, DayKey> = {
-  Mon: 'monday',
-  Tue: 'tuesday',
-  Wed: 'wednesday',
-  Thu: 'thursday',
-  Fri: 'friday',
-  Sat: 'saturday',
-  Sun: 'sunday',
-}
+/**
+ * El horario en vivo, siempre con la hora de Madrid: qué abre cada día, si
+ * está abierto ahora mismo y qué festivos vienen.
+ */
+import { site } from '../data/site'
+import { fechaCorta, nombreDia, WEEK, type DayKey, type Lang, type SpecialDay } from './resumen-horario'
 
 export interface MadridNow {
-  dayKey: DayKey
-  minutes: number
-  dayLabel: string
   /** Fecha de hoy en Madrid, AAAA-MM-DD. */
   ymd: string
+  dayKey: DayKey
+  /** Minutos desde medianoche. */
+  minutes: number
 }
 
-const DAY_NAMES_CA: Record<DayKey, string> = {
-  monday: 'dilluns',
-  tuesday: 'dimarts',
-  wednesday: 'dimecres',
-  thursday: 'dijous',
-  friday: 'divendres',
-  saturday: 'dissabte',
-  sunday: 'diumenge',
-}
-
-const DAY_NAMES_AR: Record<DayKey, string> = {
-  monday: 'الاثنين',
-  tuesday: 'الثلاثاء',
-  wednesday: 'الأربعاء',
-  thursday: 'الخميس',
-  friday: 'الجمعة',
-  saturday: 'السبت',
-  sunday: 'الأحد',
-}
-
-const DAY_NAMES: Record<DayKey, string> = {
-  monday: 'lunes',
-  tuesday: 'martes',
-  wednesday: 'miércoles',
-  thursday: 'jueves',
-  friday: 'viernes',
-  saturday: 'sábado',
-  sunday: 'domingo',
-}
-
-/** Hora actual en Europe/Madrid, independiente de la zona del visitante. */
+/** Hora actual en Madrid, sea cual sea la zona horaria del visitante. */
 export function getMadridNow(date: Date = new Date()): MadridNow {
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: site.timezone,
+  const partes = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Madrid',
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
-    weekday: 'short',
     hour: '2-digit',
     minute: '2-digit',
     hour12: false,
   }).formatToParts(date)
-  const get = (type: string) => parts.find((p) => p.type === type)?.value
+  const valor = (type: string) => partes.find((parte) => parte.type === type)?.value ?? '0'
 
-  const weekday = get('weekday') ?? 'Mon'
-  const rawHour = Number(get('hour') ?? '0')
-  const minute = Number(get('minute') ?? '0')
-  const hour = rawHour === 24 ? 0 : rawHour
-  const dayKey = WEEKDAY_TO_KEY[weekday] ?? 'monday'
-  const ymd = `${get('year')}-${get('month')}-${get('day')}`
-
-  return { dayKey, minutes: hour * 60 + minute, dayLabel: DAY_NAMES[dayKey], ymd }
+  const ymd = `${valor('year')}-${valor('month')}-${valor('day')}`
+  // Algunos navegadores escriben la medianoche como «24».
+  const hora = Number(valor('hour')) % 24
+  return { ymd, dayKey: dayKeyOf(ymd), minutes: hora * 60 + Number(valor('minute')) }
 }
 
 /** «2026-12-25» + n días, sin líos con el horario de verano. */
@@ -120,13 +68,9 @@ export interface DayPlan {
 /** Lo que abre un día concreto: primero los días especiales del panel, luego el horario de la semana. */
 export function scheduleFor(ymd: string): DayPlan {
   const special = site.specialDays.find((s) => s.from <= ymd && ymd <= s.to)
-  if (special) {
-    if (special.closed || !special.opens || !special.closes) return { closed: true, special }
-    return { closed: false, opens: special.opens, closes: special.closes, special }
-  }
-  const day = site.hours.find((d) => d.key === dayKeyOf(ymd))
-  if (!day || day.closed || !day.confirmed || !day.opens || !day.closes) return { closed: true }
-  return { closed: false, opens: day.opens, closes: day.closes }
+  const plan = special ?? site.hours.find((d) => d.key === dayKeyOf(ymd))
+  if (!plan || plan.closed || !plan.opens || !plan.closes) return { closed: true, special }
+  return { closed: false, opens: plan.opens, closes: plan.closes, special }
 }
 
 /** Días especiales de hoy en adelante, hasta dentro de `days` días. */
@@ -136,80 +80,79 @@ export function upcomingSpecialDays(date: Date = new Date(), days = 30): Special
   return site.specialDays.filter((s) => s.to >= today && s.from <= end).sort((a, b) => a.from.localeCompare(b.from))
 }
 
+interface Frases {
+  abierto: (hora: string) => string
+  abreHoy: (hora: string) => string
+  cerrado: string
+  cerradoHoy: (motivo: string) => string
+  /** «Cerrado, abre mañana a las 12:30». */
+  abre: (cerrado: string, cuando: string, hora: string) => string
+  manana: string
+  /** «el martes», «el 7 de enero». */
+  elDia: (dia: string) => string
+}
+
+const FRASES: Record<Lang, Frases> = {
+  es: {
+    abierto: (hora) => `Abierto ahora, cierra a las ${hora}`,
+    abreHoy: (hora) => `Cerrado, abre hoy a las ${hora}`,
+    cerrado: 'Cerrado',
+    cerradoHoy: (motivo) => `Cerrado hoy (${motivo})`,
+    abre: (cerrado, cuando, hora) => `${cerrado}, abre ${cuando} a las ${hora}`,
+    manana: 'mañana',
+    elDia: (dia) => `el ${dia}`,
+  },
+  ca: {
+    abierto: (hora) => `Obert ara, tanca a les ${hora}`,
+    abreHoy: (hora) => `Tancat, obre avui a les ${hora}`,
+    cerrado: 'Tancat',
+    cerradoHoy: (motivo) => `Tancat avui (${motivo})`,
+    abre: (cerrado, cuando, hora) => `${cerrado}, obre ${cuando} a les ${hora}`,
+    manana: 'demà',
+    elDia: (dia) => `el ${dia}`,
+  },
+  ar: {
+    abierto: (hora) => `مفتوح الآن، نغلق في ${hora}`,
+    abreHoy: (hora) => `مغلق، نفتح اليوم في ${hora}`,
+    cerrado: 'مغلق',
+    cerradoHoy: (motivo) => `مغلق اليوم (${motivo})`,
+    abre: (cerrado, cuando, hora) => `${cerrado}، نفتح ${cuando} في ${hora}`,
+    manana: 'غدًا',
+    elDia: (dia) => `يوم ${dia}`,
+  },
+}
+
 export interface OpenState {
   open: boolean
   /** Texto corto: «Abierto ahora, cierra a las 24:00». */
   label: string
 }
 
-/** «el 7 de enero» / «el 7 de gener» / «7 يناير». */
-function fechaCorta(ymd: string, lang: 'es' | 'ca' | 'ar'): string {
-  return new Intl.DateTimeFormat(LOCALE_FECHAS[lang], { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(
-    new Date(`${ymd}T12:00:00Z`),
-  )
-}
-
-/**
- * Estado en vivo según el horario de site.ts y los días especiales del panel.
- * Devuelve null si el horario no está confirmado: entonces la web no anuncia
- * «abierto ahora».
- */
-export function getOpenState(date: Date = new Date(), lang: 'es' | 'ca' | 'ar' = 'es'): OpenState | null {
-  const ca = lang === 'ca'
-  const ar = lang === 'ar'
-  if (!site.scheduleConfirmed) return null
+/** Si está abierto y, si no, cuándo abre. null si no abre en los próximos 90 días. */
+export function getOpenState(date: Date = new Date(), lang: Lang = 'es'): OpenState | null {
+  const frases = FRASES[lang]
   const now = getMadridNow(date)
   const today = scheduleFor(now.ymd)
   const opens = toMinutes(today.opens)
   const closes = toMinutes(today.closes)
 
-  if (!today.closed && opens !== null && closes !== null) {
-    if (now.minutes >= opens && now.minutes < closes) {
-      return { open: true, label: ar
-          ? `مفتوح الآن، نغلق في ${prettyTime(today.closes)}`
-          : ca
-          ? `Obert ara, tanca a les ${prettyTime(today.closes)}`
-          : `Abierto ahora, cierra a las ${prettyTime(today.closes)}` }
-    }
-    if (now.minutes < opens) {
-      return { open: false, label: ar
-          ? `مغلق، نفتح اليوم في ${prettyTime(today.opens)}`
-          : ca
-          ? `Tancat, obre avui a les ${prettyTime(today.opens)}`
-          : `Cerrado, abre hoy a las ${prettyTime(today.opens)}` }
-    }
+  if (opens !== null && closes !== null) {
+    if (now.minutes < opens) return { open: false, label: frases.abreHoy(prettyTime(today.opens)) }
+    if (now.minutes < closes) return { open: true, label: frases.abierto(prettyTime(today.closes)) }
   }
 
   // Si hoy cierra por un festivo del panel, se dice el motivo.
-  const special = today.special
-  const motivo = special && today.closed ? special.reason?.[lang] || special.reason?.es : undefined
-  const cerrado = motivo
-    ? ar
-      ? `مغلق اليوم (${motivo})`
-      : ca
-      ? `Tancat avui (${motivo})`
-      : `Cerrado hoy (${motivo})`
-    : ar
-    ? 'مغلق'
-    : ca
-    ? 'Tancat'
-    : 'Cerrado'
+  const motivo = today.closed ? today.special?.reason?.[lang] || today.special?.reason?.es : undefined
+  const cerrado = motivo ? frases.cerradoHoy(motivo) : frases.cerrado
 
-  for (let step = 1; step <= 90; step++) {
-    const ymd = addDays(now.ymd, step)
+  for (let dias = 1; dias <= 90; dias++) {
+    const ymd = addDays(now.ymd, dias)
     const plan = scheduleFor(ymd)
-    if (plan.closed || !plan.opens) continue
-    const key = dayKeyOf(ymd)
-    if (ar) {
-      const mata = step === 1 ? 'غدًا' : step < 7 ? `يوم ${DAY_NAMES_AR[key]}` : `يوم ${fechaCorta(ymd, 'ar')}`
-      return { open: false, label: `${cerrado}، نفتح ${mata} في ${prettyTime(plan.opens)}` }
-    }
-    if (ca) {
-      const quan = step === 1 ? 'demà' : step < 7 ? `el ${DAY_NAMES_CA[key]}` : `el ${fechaCorta(ymd, 'ca')}`
-      return { open: false, label: `${cerrado}, obre ${quan} a les ${prettyTime(plan.opens)}` }
-    }
-    const when = step === 1 ? 'mañana' : step < 7 ? `el ${DAY_NAMES[key]}` : `el ${fechaCorta(ymd, 'es')}`
-    return { open: false, label: `${cerrado}, abre ${when} a las ${prettyTime(plan.opens)}` }
+    if (plan.closed) continue
+    // Mañana, el día de la semana o, si falta más de una semana, la fecha.
+    const cuando =
+      dias === 1 ? frases.manana : frases.elDia(dias < 7 ? nombreDia(dayKeyOf(ymd), lang) : fechaCorta(ymd, lang))
+    return { open: false, label: frases.abre(cerrado, cuando, prettyTime(plan.opens)) }
   }
   return null
 }

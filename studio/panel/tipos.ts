@@ -51,7 +51,6 @@ export interface Plato {
   consultar?: boolean
   descripcion?: string
   foto?: Foto
-  fotoPorConfirmar?: boolean
   etiquetas?: string[]
   alergenos?: string[]
   oculto?: boolean
@@ -88,4 +87,5 @@ export interface Contenido {
 }
 
 /** Identificador para un plato o un día nuevo. */
-export const claveNueva = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, '0')).join('')
+export const claveNueva = () =>
+  Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, '0')).join('')

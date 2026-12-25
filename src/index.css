@@ -1,47 +1,35 @@
-/* Hallmark · shape: regrouped to 5 sections (hero, la carta, el local, reseñas, visita y reserva) plus the footer · genre: editorial · theme: brand · redesign: full, second pass after the owner found the dark version ugly · job: book
- * paper: sand #f4e6cc with #fbf2e2 cards, terracotta #74301a bands (carta, page heads, footer) under the brand octagram · accent: amber #e8a93f on terracotta, gold-700 on sand · display: Gloock · body: Inter (found in the project) · hero: split, name and actions left, the tajine large on the right (first on mobile) · nav: kept, light · footer: kept, a mast, light · signature: the house dishes as large real photos with menu prices under them
- * axes: warm/display-serif/colour · posture: sand and terracotta bands, dishes in Moroccan arches, prices in terracotta pills · contrast: pass · fold: pass · v3.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, three real dish photos only (tajín de pollo, marisco, batidos); the rest of the carta waits for the owner's photos */
-/* Hallmark · tokens: the project's own @theme block below; scaffold tokens.css/base.css not imported, they would replace the brand */
-/* Hallmark · dropped onClick={close} · the gallery closes with a <form method="dialog"> button, Esc and a click outside */
-/* Hallmark · dropped the Instagram reels section and the map from the home · the owner found the page long; Instagram stays as a link, the map on /el-local */
-/* Hallmark · kept links /, /carta, /carta#platos, /el-local#horario, /resenas, the nav and footer links and the dish links · now written as path('/carta') or {item.to} so the /ca version points to /ca/carta; checked in the rendered page */
-/* Hallmark · dropped clock · the live open/closed status replaces it, with the same hours */
-/* Hallmark · dropped headings "Cuscús, los viernes", "Para venir en familia, sin prisa", "Lo último, en Instagram" and "Antes de venir" · merged into la carta and visita; the hero h1 keeps "Ambar" with a hidden suffix */
-/* Hallmark · dropped image hero-interior · the page leads with the food */
-/* Hallmark · waive 80 · the octagram star-texture at 9% behind terracotta bands · it is the brand's own pattern from the printed menu, a texture and not an illustration */
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* ── Tipografías propias ──────────────────────────────────────────────────
-   Se sirven desde el mismo dominio: sin peticiones a Google, sin cookies de
-   terceros. Anton (display) e Inter (texto) son fuentes OFL. */
+   Se sirven desde el mismo dominio: sin peticiones a Google ni cookies de
+   terceros. Gloock (titulares) e Inter (texto) tienen licencia OFL. */
 
 @font-face {
-  font-family: "Gloock";
-  src: url("/fonts/gloock-latin.woff2") format("woff2");
+  font-family: 'Gloock';
+  src: url('/fonts/gloock-latin.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: "Inter";
-  src: url("/fonts/inter-normal.woff2") format("woff2");
+  font-family: 'Inter';
+  src: url('/fonts/inter-normal.woff2') format('woff2');
   font-weight: 400 600;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* Georgia ajustada a las medidas de Gloock: el cambio de fuente no mueve nada. */
 @font-face {
-  font-family: "Gloock Fallback";
-  src: local("Georgia");
+  font-family: 'Gloock Fallback';
+  src: local('Georgia');
   size-adjust: 104%;
   ascent-override: 92%;
   descent-override: 24%;
@@ -49,16 +37,13 @@
 }
 
 @theme {
-  /* Dos familias: Gloock (serifa de alto contraste) para titulares, Inter
-     para el texto. Fallback serif con métricas parecidas. */
-  --font-display: "Gloock", "Gloock Fallback", Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Gloock, serifa de mucho contraste, para los titulares; Inter para el texto. */
+  --font-display: 'Gloock', 'Gloock Fallback', Georgia, serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   /* Negros cálidos, no neutros. */
   --color-night-950: #100f0c;
-  --color-night-900: #17150f;
   --color-night-800: #211e17;
-  --color-night-700: #2c281f;
 
   /* Dorado extraído del logotipo (rango #a07028–#e8c870). */
   --color-gold-800: #6a4b1b;
@@ -74,7 +59,6 @@
   --color-cream-50: #f4e6cc;
   --color-cream-100: #ead4ae;
   --color-cream-200: #c8bca8;
-  --color-cream-300: #a99d88;
 
   /* Terracota: las bandas de color (carta, cabeceras, pie). Ámbar encima,
      para precios y acciones: 4,9:1 sobre terra-800. */
@@ -98,10 +82,6 @@
   --color-ink: #17140f;
   --color-ink-soft: #454033;
   --color-ink-mute: #5f5748;
-
-  /* Verde hoja apagado: solo decoración vegetal. */
-  --color-leaf: #5b7a4a;
-  --color-leaf-soft: #78946a;
 
   /* Estado en vivo. */
   --color-open: #9ac7a0;
@@ -229,8 +209,8 @@ dd {
 /* Gloock e Inter no tienen letras árabes: cada sistema pone la suya. Las cifras
    y el nombre de la casa siguen en las fuentes de la marca. */
 :root:lang(ar) {
-  --font-display: "Gloock", "Noto Naskh Arabic", "Geeza Pro", "Times New Roman", serif;
-  --font-sans: "Inter", "Segoe UI", "Geeza Pro", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-display: 'Gloock', 'Noto Naskh Arabic', 'Geeza Pro', 'Times New Roman', serif;
+  --font-sans: 'Inter', 'Segoe UI', 'Geeza Pro', 'Noto Sans Arabic', system-ui, sans-serif;
 }
 
 /* El árabe va ligado: el espaciado entre letras lo rompe. Y sube y baja más
@@ -290,45 +270,6 @@ svg {
   border-bottom: 1px dotted color-mix(in srgb, var(--color-gold-600) 44%, transparent);
 }
 
-.menu-row:hover .menu-leader,
-.menu-row:focus-within .menu-leader {
-  border-color: var(--color-gold-500);
-}
-
-/* ── Velo cálido sobre fotografía ──────────────────────────────────────── */
-
-.photo-scrim {
-  background:
-    linear-gradient(
-      to top,
-      color-mix(in srgb, var(--color-night-950) 97%, transparent) 0%,
-      color-mix(in srgb, var(--color-night-950) 72%, transparent) 46%,
-      color-mix(in srgb, var(--color-night-950) 26%, transparent) 100%
-    ),
-    linear-gradient(
-      105deg,
-      color-mix(in srgb, var(--color-night-950) 66%, transparent) 0%,
-      color-mix(in srgb, var(--color-night-950) 4%, transparent) 68%
-    );
-}
-
-/* Trama de estrella octogonal, muy tenue, como la carta. */
-.star-texture {
-  color: var(--color-gold-500);
-  opacity: 0.045;
-}
-
-/* Sobre terracota la estrella se ve más: es la trama de la carta impresa. */
-.star-texture-terra {
-  color: var(--color-amber-300);
-  opacity: 0.09;
-}
-
-/* Arco marroquí para las fotos de platos. */
-.arco {
-  border-radius: 999px 999px 4px 4px;
-}
-
 /* ── Accesibilidad: movimiento reducido ───────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
@@ -359,6 +300,17 @@ dialog::backdrop {
 }
 
 /* ── Motivos de la casa ─────────────────────────────────────────────────── */
+
+/* La trama de estrellas de la carta impresa, sobre terracota. */
+.star-texture-terra {
+  color: var(--color-amber-300);
+  opacity: 0.09;
+}
+
+/* Arco marroquí para las fotos de platos. */
+.arco {
+  border-radius: 999px 999px 4px 4px;
+}
 
 /* Fila de arcos marroquíes en el color del texto: remata el borde de una franja. */
 .borde-arcos {

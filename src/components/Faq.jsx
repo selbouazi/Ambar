@@ -1,20 +1,17 @@
 import { useId, useState } from 'react'
 import Icon from './Icons'
 
-/**
- * Acordeón accesible. Solo responde con datos confirmados del restaurante:
- * no se añaden servicios ni horarios que no estén en src/data/site.ts.
- */
-export default function Faq({ items, className = '' }) {
+/** Preguntas frecuentes en acordeón. La primera sale abierta. */
+export default function Faq({ items }) {
   const [openIndex, setOpenIndex] = useState(0)
-  const baseId = useId().replace(/[^a-zA-Z0-9]/g, '')
+  const baseId = useId()
 
   return (
-    <div className={`divide-y divide-ink/12 border-y border-ink/12 ${className}`}>
+    <div className="divide-y divide-ink/12 border-y border-ink/12">
       {items.map((item, index) => {
         const isOpen = openIndex === index
-        const buttonId = `faq-${baseId}-${index}-boton`
-        const panelId = `faq-${baseId}-${index}-panel`
+        const buttonId = `${baseId}-boton-${index}`
+        const panelId = `${baseId}-panel-${index}`
 
         return (
           <div key={item.question}>
@@ -27,9 +24,7 @@ export default function Faq({ items, className = '' }) {
                 onClick={() => setOpenIndex(isOpen ? null : index)}
                 className="flex w-full items-center justify-between gap-6 py-5 text-start"
               >
-                <span className="text-[17px] font-medium leading-snug text-ink sm:text-[18px]">
-                  {item.question}
-                </span>
+                <span className="text-[17px] font-medium leading-snug text-ink sm:text-[18px]">{item.question}</span>
                 <span
                   className={`grid h-9 w-9 shrink-0 place-items-center border ${
                     isOpen ? 'border-gold-700 bg-gold-700 text-cream-50' : 'border-ink/25 text-ink-soft'
@@ -41,13 +36,7 @@ export default function Faq({ items, className = '' }) {
               </button>
             </h3>
 
-            <div
-              id={panelId}
-              role="region"
-              aria-labelledby={buttonId}
-              hidden={!isOpen}
-              className="pb-6 pe-12"
-            >
+            <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!isOpen} className="pb-6 pe-12">
               <p className="max-w-2xl text-[16px] leading-relaxed text-ink-soft">{item.answer}</p>
             </div>
           </div>

@@ -21,7 +21,10 @@ function PanelEnSanity() {
       pantalla={esPantalla(pantalla) ? pantalla : 'carta'}
       onPantalla={(p) => router.navigate({ pantalla: p })}
       extras={[
-        { texto: 'Modo avanzado', accion: () => router.navigateUrl({ path: `${basePath.replace(/\/$/, '')}/structure` }) },
+        {
+          texto: 'Modo avanzado',
+          accion: () => router.navigateUrl({ path: `${basePath.replace(/\/$/, '')}/structure` }),
+        },
         { texto: 'Cerrar sesión', accion: () => void auth.logout?.() },
       ]}
     />
@@ -44,7 +47,13 @@ export function Barra(props: NavbarProps) {
   const { t, lang, dir } = HABLA[idiomaGuardado()]
   return (
     <>
-      <button type="button" className="volver-al-panel" lang={lang} dir={dir} onClick={() => router.navigate({ tool: NOMBRE })}>
+      <button
+        type="button"
+        className="volver-al-panel"
+        lang={lang}
+        dir={dir}
+        onClick={() => router.navigate({ tool: NOMBRE })}
+      >
         <Icono de="atras" />
         {t('Volver al panel')}
       </button>

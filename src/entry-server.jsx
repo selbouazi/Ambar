@@ -19,7 +19,8 @@ export function render(url) {
   return { html, head }
 }
 
-export { buildRestaurantJsonLd, buildMenuJsonLd, buildFaqJsonLd } from './components/Seo'
-export { SITE_URL, site } from './data/site'
-export { copy } from './data/copy'
+// Lo que necesita scripts/prerender.mjs para escribir la cabecera de cada página.
+export { SITE_URL } from './data/direccion'
+export { site } from './data/site'
 export { copyFor, dirOf, LANGS, localizePath, OG_LOCALE } from './i18n'
+export { buildFaqJsonLd, buildMenuJsonLd, buildRestaurantJsonLd, OG_IMAGE } from './lib/jsonld'

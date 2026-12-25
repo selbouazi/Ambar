@@ -42,7 +42,7 @@ export const CONSULTA = `{
     nombreCa, nombreAr, introCa, introAr, notaCa, notaAr, extraMenuCa, extraMenuAr,
     platos[]{
       nombre, precio, variantes[]{ etiqueta, precio }, consultar, descripcion,
-      fotoPorConfirmar, etiquetas, alergenos, oculto,
+      etiquetas, alergenos, oculto,
       nombreCa, nombreAr, descripcionCa, descripcionAr,
       foto{ hotspot{ x, y }, crop{ top, bottom, left, right },
         "asset": asset->{ url, sha1hash, "ancho": metadata.dimensions.width, "alto": metadata.dimensions.height } }
@@ -61,8 +61,20 @@ const DIAS = {
 }
 const ETIQUETAS = new Set(['solo-viernes', 'menu-2', 'por-persona'])
 const ALERGENOS = new Set([
-  'gluten', 'crustaceos', 'huevo', 'pescado', 'cacahuetes', 'soja', 'lacteos',
-  'frutos-cascara', 'apio', 'mostaza', 'sesamo', 'sulfitos', 'altramuces', 'moluscos',
+  'gluten',
+  'crustaceos',
+  'huevo',
+  'pescado',
+  'cacahuetes',
+  'soja',
+  'lacteos',
+  'frutos-cascara',
+  'apio',
+  'mostaza',
+  'sesamo',
+  'sulfitos',
+  'altramuces',
+  'moluscos',
 ])
 
 /** Texto sin espacios de más, o nada. */
@@ -135,10 +147,7 @@ function aPlato(p, fotoDe) {
   const etiquetas = [...(p.consultar ? ['a-consultar'] : []), ...(p.etiquetas ?? []).filter((e) => ETIQUETAS.has(e))]
   poner(item, 'tags', [...new Set(etiquetas)])
   const foto = fotoDe(p.foto, p)
-  if (foto) {
-    item.photo = foto
-    poner(item, 'photoPending', Boolean(p.fotoPorConfirmar))
-  }
+  if (foto) item.photo = foto
   poner(item, 'allergens', [...new Set((p.alergenos ?? []).filter((a) => ALERGENOS.has(a)))])
   poner(item, 'hidden', Boolean(p.oculto))
   poner(item, 'nameCa', texto(p.nombreCa))
@@ -163,10 +172,14 @@ export function aCarta(categorias, fotoDe) {
       poner(categoria, 'note', texto(c.nota))
       poner(categoria, 'menuExtra', texto(c.extraMenu))
       for (const [campo, clave] of [
-        ['nombreCa', 'nameCa'], ['nombreAr', 'nameAr'],
-        ['introCa', 'introCa'], ['introAr', 'introAr'],
-        ['notaCa', 'noteCa'], ['notaAr', 'noteAr'],
-        ['extraMenuCa', 'menuExtraCa'], ['extraMenuAr', 'menuExtraAr'],
+        ['nombreCa', 'nameCa'],
+        ['nombreAr', 'nameAr'],
+        ['introCa', 'introCa'],
+        ['introAr', 'introAr'],
+        ['notaCa', 'noteCa'],
+        ['notaAr', 'noteAr'],
+        ['extraMenuCa', 'menuExtraCa'],
+        ['extraMenuAr', 'menuExtraAr'],
       ]) {
         poner(categoria, clave, texto(c[campo]))
       }
@@ -225,7 +238,6 @@ export function procesar(datos, { specs, manifest, hoy }) {
         file: clave,
         alt: nombre,
         ratio: '4/3',
-        section: `Carta, ${nombre} (foto subida al panel)`,
         position: 'center',
         sizes: '96px',
         altCa: texto(plato.nombreCa) ?? nombre,
@@ -263,12 +275,15 @@ function escribirJson(archivo, datos) {
 
 async function consultar(projectId, dataset) {
   const token = process.env.SANITY_READ_TOKEN
-  const respuesta = await fetch(`https://${projectId}.api.sanity.io/${API}/data/query/${dataset}?perspective=published`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) },
-    body: JSON.stringify({ query: CONSULTA }),
-    signal: AbortSignal.timeout(20_000),
-  })
+  const respuesta = await fetch(
+    `https://${projectId}.api.sanity.io/${API}/data/query/${dataset}?perspective=published`,
+    {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) },
+      body: JSON.stringify({ query: CONSULTA }),
+      signal: AbortSignal.timeout(20_000),
+    },
+  )
   if (!respuesta.ok) throw new Error(`Sanity respondió ${respuesta.status}: ${(await respuesta.text()).slice(0, 200)}`)
   return (await respuesta.json()).result
 }
@@ -300,7 +315,9 @@ async function main() {
   if (resultado.categorias.length) {
     const platos = resultado.categorias.reduce((total, c) => total + c.items.length, 0)
     const cambio = escribirJson(archivos.menu, { ...leerJson(archivos.menu), categories: resultado.categorias })
-    console.log(`· Panel: carta con ${resultado.categorias.length} secciones y ${platos} platos${cambio ? '' : ' (sin cambios)'}.`)
+    console.log(
+      `· Panel: carta con ${resultado.categorias.length} secciones y ${platos} platos${cambio ? '' : ' (sin cambios)'}.`,
+    )
   } else {
     console.warn('· Panel: la carta está vacía; se deja la de src/data/menu.json.')
   }
@@ -308,7 +325,9 @@ async function main() {
   if (resultado.local) {
     const { _comment, redes } = leerJson(archivos.local)
     const cambio = escribirJson(archivos.local, { _comment, ...resultado.local, redes: resultado.redes ?? redes })
-    console.log(`· Panel: horario, ${resultado.local.specialDays.length} días especiales y redes${cambio ? '' : ' (sin cambios)'}.`)
+    console.log(
+      `· Panel: horario, ${resultado.local.specialDays.length} días especiales y redes${cambio ? '' : ' (sin cambios)'}.`,
+    )
   } else {
     console.warn('· Panel: aún no hay horario; se deja el de src/data/local.json.')
   }
@@ -342,7 +361,8 @@ async function main() {
   if (cambiosFotos || fichasCambiadas) {
     execFileSync(process.execPath, [ruta('scripts', 'photos.mjs')], { cwd: ROOT, stdio: 'inherit' })
   }
-  if (datos?.actualizado) writeFileSync(ruta('public', 'publicado.json'), `${JSON.stringify({ hasta: datos.actualizado })}\n`)
+  if (datos?.actualizado)
+    writeFileSync(ruta('public', 'publicado.json'), `${JSON.stringify({ hasta: datos.actualizado })}\n`)
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

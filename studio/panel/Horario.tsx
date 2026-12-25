@@ -24,14 +24,29 @@ export function Horario({ onDia, onDias }: { onDia: (d: DiaId) => void; onDias: 
           const cambiado = tocado(`horario:${id}`)
           return (
             <li key={id}>
-              <button type="button" data-hoy={id === deHoy || undefined} data-cerrado={cerrado || undefined} data-cambiado={cambiado || undefined} onClick={() => onDia(id)}>
+              <button
+                type="button"
+                data-hoy={id === deHoy || undefined}
+                data-cerrado={cerrado || undefined}
+                data-cambiado={cambiado || undefined}
+                onClick={() => onDia(id)}
+              >
                 <b>
                   {t(nombre)}
                   {id === deHoy && <small>{t('hoy')}</small>}
                   {cambiado && <small className="pendiente">{t('Sin publicar')}</small>}
                 </b>
                 <span>{horasDe(h)}</span>
-                <i aria-hidden="true">{!cerrado && <i style={{ insetInlineStart: `${enRaya(h!.abre!)}%`, insetInlineEnd: `${100 - enRaya(h!.cierra!)}%` }} />}</i>
+                <i aria-hidden="true">
+                  {!cerrado && (
+                    <i
+                      style={{
+                        insetInlineStart: `${enRaya(h!.abre!)}%`,
+                        insetInlineEnd: `${100 - enRaya(h!.cierra!)}%`,
+                      }}
+                    />
+                  )}
+                </i>
               </button>
             </li>
           )
@@ -96,15 +111,31 @@ export function HojaDia({ dia, onCerrar }: { dia: DiaId; onCerrar: () => void })
       />
       {!cerrado && (
         <div className="horas">
-          <Hora etiqueta={t('Abre')} valor={abre} hasta={cierra} onCambiar={(v) => poner({ cerrado: false, abre: v, cierra })} />
-          <Hora etiqueta={t('Cierra')} valor={cierra} desde={abre} onCambiar={(v) => poner({ cerrado: false, abre, cierra: v })} />
+          <Hora
+            etiqueta={t('Abre')}
+            valor={abre}
+            hasta={cierra}
+            onCambiar={(v) => poner({ cerrado: false, abre: v, cierra })}
+          />
+          <Hora
+            etiqueta={t('Cierra')}
+            valor={cierra}
+            desde={abre}
+            onCambiar={(v) => poner({ cerrado: false, abre, cierra: v })}
+          />
         </div>
       )}
       <fieldset className="fichas de-dias">
         <legend>{t('Poner lo mismo en otros días')}</legend>
         <div>
           {DIAS.map((d) => (
-            <Ficha key={d.id} etiqueta={t(d.nombre)} encendida={d.id === dia || tambien.has(d.id)} fija={d.id === dia} onCambiar={() => juntar(d.id)}>
+            <Ficha
+              key={d.id}
+              etiqueta={t(d.nombre)}
+              encendida={d.id === dia || tambien.has(d.id)}
+              fija={d.id === dia}
+              onCambiar={() => juntar(d.id)}
+            >
               {letraDe(d)}
             </Ficha>
           ))}

@@ -34,7 +34,7 @@ export const AR = {
   Publicado: 'تم النشر',
   'Publicado.': 'تم النشر.',
   'Deshecho.': 'تم التراجع.',
-  'La web se está actualizando, tarda medio minuto.': 'جاري تحديث الموقع، حوالي نصف دقيقة.',
+  'La web se está actualizando, tarda un minuto más o menos.': 'جاري تحديث الموقع، حوالي دقيقة.',
   'La web está como antes.': 'الموقع رجع كما كان.',
   'Ya está en la web.': 'تم نشر التغييرات فالموقع.',
   ', pero la web tarda más de lo normal. Mírala dentro de un rato.': '، ولكن الموقع تأخر فالتحديث. راجعه بعد قليل.',
@@ -47,16 +47,20 @@ export const AR = {
   // Si algo falla
   'Se ha cerrado la sesión. Tus cambios siguen guardados.': 'تم تسجيل الخروج من الحساب. التغييرات ديالك محفوظة.',
   'Volver a entrar': 'تسجيل الدخول',
-  'Esta cuenta no puede publicar. Entra con el correo del restaurante.': 'هاد الحساب ما عندوش صلاحية النشر. المرجو الدخول بالبريد الإلكتروني ديال المطعم.',
-  'No hay internet. Tus cambios siguen aquí: dale a Publicar cuando vuelva.': 'لا يوجد اتصال بالأنترنت. التغييرات ديالك محفوظة: عند عودة الاتصال، اضغط على «نشر».',
-  'No se ha podido publicar. Tus cambios siguen aquí: prueba otra vez.': 'لم يتم النشر. التغييرات ديالك محفوظة: حاول مرة أخرى.',
+  'Esta cuenta no puede publicar. Entra con el correo del restaurante.':
+    'هاد الحساب ما عندوش صلاحية النشر. المرجو الدخول بالبريد الإلكتروني ديال المطعم.',
+  'No hay internet. Tus cambios siguen aquí: dale a Publicar cuando vuelva.':
+    'لا يوجد اتصال بالأنترنت. التغييرات ديالك محفوظة: عند عودة الاتصال، اضغط على «نشر».',
+  'No se ha podido publicar. Tus cambios siguen aquí: prueba otra vez.':
+    'لم يتم النشر. التغييرات ديالك محفوظة: حاول مرة أخرى.',
   'Falta el nombre del plato.': 'المرجو كتابة اسم الطبق.',
   'Falta el precio de «{0}».': 'المرجو كتابة ثمن «{0}».',
   Arreglarlo: 'تصحيح',
 
   // Carta
   'Secciones de la carta': 'أقسام المنيو',
-  'Toca un plato para cambiarle el precio o la foto, o para esconderlo.': 'اضغط على أي طبق باش تغيّر الثمن أو الصورة، أو باش تخفيه.',
+  'Toca un plato para cambiarle el precio o la foto, o para esconderlo.':
+    'اضغط على أي طبق باش تغيّر الثمن أو الصورة، أو باش تخفيه.',
   'La carta está vacía.': 'المنيو فارغ.',
   'Añadir un plato': 'إضافة طبق',
   Siguiente: 'القسم التالي',
@@ -65,7 +69,6 @@ export const AR = {
   'Sin foto': 'بدون صورة',
   'Sin nombre': 'بدون اسم',
   Escondido: 'مخفي',
-  'Foto por confirmar': 'صورة فانتظار التأكيد',
 
   // Un plato
   'Plato nuevo': 'طبق جديد',
@@ -78,10 +81,12 @@ export const AR = {
   '{0}: 50 céntimos más': '{0}: زيادة 50 سنتيم',
   'Antes: {0}': 'الثمن السابق: {0}',
   'Toca el número para escribirlo': 'اضغط على الرقم لكتابة الثمن',
-  'Ahora en la web pone «Consultar». En cuanto pongas un precio, saldrá el precio.': 'حاليًا كيظهر فالموقع «Consultar». بمجرد ما تكتب الثمن، غادي يظهر فالموقع.',
+  'Ahora en la web pone «Consultar». En cuanto pongas un precio, saldrá el precio.':
+    'حاليًا كيظهر فالموقع «Consultar». بمجرد ما تكتب الثمن، غادي يظهر فالموقع.',
   '¿Sale en la carta?': 'واش كيظهر فالمنيو؟',
   'Sí, sale': 'نعم، ظاهر',
-  'Escóndelo si se ha acabado. No se borra: lo vuelves a sacar cuando quieras.': 'إذا سالا الطبق، يمكنك إخفاؤه. ما كيتحذفش: يمكنك إظهاره فأي وقت.',
+  'Escóndelo si se ha acabado. No se borra: lo vuelves a sacar cuando quieras.':
+    'إذا سالا الطبق، يمكنك إخفاؤه. ما كيتحذفش: يمكنك إظهاره فأي وقت.',
   'Nombre, descripción y alérgenos': 'الاسم والوصف ومسببات الحساسية',
   'Descripción y alérgenos': 'الوصف ومسببات الحساسية',
   Descripción: 'الوصف (بالإسبانية)',
@@ -99,7 +104,8 @@ export const AR = {
   Centrar: 'ضبط الصورة',
   'Ya está': 'تم',
   'Ese archivo no es una foto. Elige otro.': 'هاد الملف ماشي صورة. المرجو اختيار ملف آخر.',
-  'No se ha podido subir la foto. Mira si tienes internet y prueba otra vez.': 'لم يتم إرسال الصورة. تأكد من الاتصال بالأنترنت وحاول مرة أخرى.',
+  'No se ha podido subir la foto. Mira si tienes internet y prueba otra vez.':
+    'لم يتم إرسال الصورة. تأكد من الاتصال بالأنترنت وحاول مرة أخرى.',
 
   // Horario
   'El horario de cada semana. Toca un día para cambiarlo.': 'أوقات العمل ديال كل أسبوع. اضغط على أي يوم لتعديله.',
@@ -158,7 +164,8 @@ export const AR = {
   'Por ejemplo, reforma': 'مثلًا: Reforma',
 
   // Redes
-  'Salen abajo del todo en la web. Toca una para ponerla o para cambiar de cuenta.': 'كتظهر فأسفل الموقع. اضغط على أي شبكة باش تضيفها أو تغيّر الحساب.',
+  'Salen abajo del todo en la web. Toca una para ponerla o para cambiar de cuenta.':
+    'كتظهر فأسفل الموقع. اضغط على أي شبكة باش تضيفها أو تغيّر الحساب.',
   'No está en la web': 'غير ظاهرة فالموقع',
   Cambiar: 'تغيير',
   Poner: 'إضافة',
@@ -199,10 +206,24 @@ export const FALLOS_RED_AR = {
 }
 
 /** Los meses como se dicen en Marruecos (ماي, يوليوز, غشت…), no los de Oriente. */
-export const MESES_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ماي', 'يونيو', 'يوليوز', 'غشت', 'شتنبر', 'أكتوبر', 'نونبر', 'دجنبر']
+export const MESES_AR = [
+  'يناير',
+  'فبراير',
+  'مارس',
+  'أبريل',
+  'ماي',
+  'يونيو',
+  'يوليوز',
+  'غشت',
+  'شتنبر',
+  'أكتوبر',
+  'نونبر',
+  'دجنبر',
+]
 
 /** En árabe el plural cambia con el dos y otra vez a partir de once. */
-const contar = (n: number, uno: string, dos: string, pocos: string, muchos: string) => (n === 1 ? uno : n === 2 ? dos : n <= 10 ? pocos : muchos)
+const contar = (n: number, uno: string, dos: string, pocos: string, muchos: string) =>
+  n === 1 ? uno : n === 2 ? dos : n <= 10 ? pocos : muchos
 export const cambiosAr = (n: number) => contar(n, 'تغيير واحد', 'تغييران', `${n} تغييرات`, `${n} تغييرًا`)
 export const sinPublicarAr = (n: number) => contar(n, 'لم يُنشر بعد', 'لم يُنشرا بعد', 'لم تُنشر بعد', 'لم يُنشر بعد')
 export const diasAr = (n: number) => contar(n, 'يوم واحد', 'يومان', `${n} أيام`, `${n} يومًا`)

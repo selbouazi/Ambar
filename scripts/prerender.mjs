@@ -1,42 +1,46 @@
-// Genera el HTML de cada ruta al compilar: Google y los previsualizadores de
-// enlaces ven el contenido, el título y el canonical de cada página sin
-// ejecutar JavaScript. Adaptado de la plantilla prerender-idiomas.mjs.
-// Uso (lo llama `npm run build`): node scripts/prerender.mjs
+/**
+ * Genera el HTML de cada ruta al compilar: Google y los previsualizadores de
+ * enlaces ven el contenido, el título y el canonical de cada página sin
+ * ejecutar JavaScript. También escribe sitemap.xml y robots.txt.
+ *
+ * Lo llama `npm run build`, después de las dos compilaciones de Vite.
+ */
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const ssr = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
-const { render, SITE_URL, site, copyFor, dirOf, LANGS, localizePath, OG_LOCALE, buildRestaurantJsonLd, buildMenuJsonLd, buildFaqJsonLd } = ssr
+const {
+  render,
+  site,
+  SITE_URL,
+  OG_IMAGE,
+  OG_LOCALE,
+  LANGS,
+  copyFor,
+  dirOf,
+  localizePath,
+  buildRestaurantJsonLd,
+  buildMenuJsonLd,
+  buildFaqJsonLd,
+} = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href)
 
-const plantilla = readFileSync('dist/index.html', 'utf8')
-
-// [ruta, archivo, en el sitemap]. Castellano en la raíz, catalán en /ca y
-// árabe en /ar (las páginas legales, solo en castellano). Con cleanUrls, /ca sirve ca.html
-// y /ca/carta sirve ca/carta.html.
+/** Páginas que hay en los tres idiomas. Las legales y la 404, solo en castellano. */
+const PAGINAS = ['/', '/carta', '/el-local', '/resenas']
 const RUTAS = [
-  ['/', 'index.html', true],
-  ['/carta', 'carta.html', true],
-  ['/el-local', 'el-local.html', true],
-  ['/resenas', 'resenas.html', true],
-  ['/aviso-legal', 'aviso-legal.html', true],
-  ['/politica-de-cookies', 'politica-de-cookies.html', true],
-  ['/404', '404.html', false],
-  ['/ca', 'ca.html', true],
-  ['/ca/carta', 'ca/carta.html', true],
-  ['/ca/el-local', 'ca/el-local.html', true],
-  ['/ca/resenas', 'ca/resenas.html', true],
-  ['/ar', 'ar.html', true],
-  ['/ar/carta', 'ar/carta.html', true],
-  ['/ar/el-local', 'ar/el-local.html', true],
-  ['/ar/resenas', 'ar/resenas.html', true],
+  ...LANGS.flatMap((lang) => PAGINAS.map((pagina) => localizePath(pagina, lang))),
+  '/aviso-legal',
+  '/politica-de-cookies',
+  '/404',
 ]
+
+/** `/` → index.html, `/ca` → ca.html, `/ca/carta` → ca/carta.html. */
+const archivoDe = (ruta) => (ruta === '/' ? 'index.html' : `${ruta.slice(1)}.html`)
 
 /** Versiones de una página en cada idioma, para hreflang y el sitemap. */
 function alternos(head) {
   if (head.soloEs || head.basePath === '/404') return []
-  const url = (l) => `${SITE_URL}${localizePath(head.basePath, l)}`
-  return [...LANGS.map((l) => [l, url(l)]), ['x-default', url('es')]]
+  const url = (lang) => `${SITE_URL}${localizePath(head.basePath, lang)}`
+  return [...LANGS.map((lang) => [lang, url(lang)]), ['x-default', url('es')]]
 }
 
 /** Texto alternativo de la imagen para compartir. */
@@ -46,77 +50,80 @@ const OG_ALT = {
   ar: `${site.shortName}، مطعم حلال في El Vendrell`,
 }
 
-const idioma = (head) => (head.soloEs ? 'es' : head.lang)
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
-const ld = (id, data) =>
-  `<script type="application/ld+json" id="${id}">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
+const meta = (attr, clave, valor) => `<meta ${attr}="${clave}" content="${esc(valor)}" />`
+const jsonLd = (id, datos) =>
+  `<script type="application/ld+json" id="${id}">${JSON.stringify(datos).replace(/</g, '\\u003c')}</script>`
 
 function cabecera(head, ruta) {
+  const { title, description, lang } = head
   const url = ruta === '/404' ? null : `${SITE_URL}${ruta}`
-  const lang = idioma(head)
-  const copy = copyFor(lang)
-  const img = head.image
-  const lineas = [
-    `<title>${esc(head.title)}</title>`,
-    `<meta name="description" content="${esc(head.description)}" />`,
-    url ? `<link rel="canonical" href="${url}" />` : '<meta name="robots" content="noindex" />',
-    url && '<meta name="robots" content="index, follow" />',
+  return [
+    `<title>${esc(title)}</title>`,
+    meta('name', 'description', description),
+    url && `<link rel="canonical" href="${url}" />`,
+    meta('name', 'robots', url ? 'index, follow' : 'noindex'),
     ...alternos(head).map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="${href}" />`),
-    `<meta property="og:type" content="website" />`,
-    `<meta property="og:site_name" content="${esc(site.name)}" />`,
-    `<meta property="og:locale" content="${OG_LOCALE[lang]}" />`,
-    `<meta property="og:title" content="${esc(head.title)}" />`,
-    `<meta property="og:description" content="${esc(head.description)}" />`,
-    url && `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:image" content="${img}" />`,
-    `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="${esc(OG_ALT[lang])}" />`,
-    `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${esc(head.title)}" />`,
-    `<meta name="twitter:description" content="${esc(head.description)}" />`,
-    `<meta name="twitter:image" content="${img}" />`,
-    ld('jsonld-restaurant', buildRestaurantJsonLd()),
-    head.withMenuJsonLd && ld('jsonld-menu', buildMenuJsonLd(lang)),
-    head.withFaqJsonLd && ld('jsonld-faq', buildFaqJsonLd(copy.info.faq)),
+    meta('property', 'og:type', 'website'),
+    meta('property', 'og:site_name', site.name),
+    meta('property', 'og:locale', OG_LOCALE[lang]),
+    meta('property', 'og:title', title),
+    meta('property', 'og:description', description),
+    url && meta('property', 'og:url', url),
+    meta('property', 'og:image', OG_IMAGE),
+    meta('property', 'og:image:width', '1200'),
+    meta('property', 'og:image:height', '630'),
+    meta('property', 'og:image:alt', OG_ALT[lang]),
+    meta('name', 'twitter:card', 'summary_large_image'),
+    meta('name', 'twitter:title', title),
+    meta('name', 'twitter:description', description),
+    meta('name', 'twitter:image', OG_IMAGE),
+    jsonLd('jsonld-restaurant', buildRestaurantJsonLd()),
+    head.withMenuJsonLd && jsonLd('jsonld-menu', buildMenuJsonLd(lang)),
+    head.withFaqJsonLd && jsonLd('jsonld-faq', buildFaqJsonLd(copyFor(lang).info.faq)),
   ]
-  return lineas.filter(Boolean).join('\n    ')
+    .filter(Boolean)
+    .join('\n    ')
 }
 
-const MARCA_INICIO = '<!-- cabecera:inicio -->'
-const MARCA_FIN = '<!-- cabecera:fin -->'
-const [antes, resto] = plantilla.split(MARCA_INICIO)
-if (!resto) throw new Error('index.html no tiene la marca <!-- cabecera:inicio -->')
-const despues = resto.split(MARCA_FIN)[1]
-if (despues === undefined) throw new Error('index.html no tiene la marca <!-- cabecera:fin -->')
-if (!plantilla.includes('<div id="root"></div>')) throw new Error('index.html no tiene <div id="root"></div>')
+const plantilla = readFileSync('dist/index.html', 'utf8')
+const HUECO_CABECERA = /<!-- cabecera:inicio -->[\s\S]*<!-- cabecera:fin -->/
+const HUECO_PAGINA = '<div id="root"></div>'
+if (!HUECO_CABECERA.test(plantilla)) throw new Error('index.html no tiene las marcas cabecera:inicio y cabecera:fin')
+if (!plantilla.includes(HUECO_PAGINA)) throw new Error(`index.html no tiene ${HUECO_PAGINA}`)
 
-const cabeceras = new Map()
-for (const [ruta, archivo] of RUTAS) {
-  const { html, head } = render(ruta)
-  cabeceras.set(ruta, head)
+const paginas = RUTAS.map((ruta) => ({ ruta, ...render(ruta) }))
+
+for (const { ruta, html, head } of paginas) {
   if (!head.title) throw new Error(`La ruta ${ruta} no ha dejado datos de cabecera (falta <Seo>)`)
-  const lang = idioma(head)
-  const pagina = `${antes}${cabecera(head, ruta)}${despues}`
-    .replace('<html lang="es">', `<html lang="${lang}" dir="${dirOf(lang)}">`)
-    .replace('<div id="root"></div>', `<div id="root">${html}</div>`)
-  const destino = resolve('dist', archivo)
+  const pagina = plantilla
+    .replace(HUECO_CABECERA, () => cabecera(head, ruta))
+    .replace('<html lang="es">', `<html lang="${head.lang}" dir="${dirOf(head.lang)}">`)
+    .replace(HUECO_PAGINA, () => `<div id="root">${html}</div>`)
+  const destino = resolve('dist', archivoDe(ruta))
   mkdirSync(dirname(destino), { recursive: true })
   writeFileSync(destino, pagina)
 }
 
 const hoy = new Date().toISOString().slice(0, 10)
-const urls = RUTAS.filter(([, , mapa]) => mapa)
-  .map(([ruta]) => {
-    const enlaces = alternos(cabeceras.get(ruta))
-      .map(([l, href]) => `\n    <xhtml:link rel="alternate" hreflang="${l}" href="${href}" />`)
-      .join('')
-    return `  <url>\n    <loc>${SITE_URL}${ruta}</loc>\n    <lastmod>${hoy}</lastmod>${enlaces}\n  </url>`
-  })
-  .join('\n')
+const urls = paginas
+  .filter(({ ruta }) => ruta !== '/404')
+  .map(({ ruta, head }) =>
+    [
+      '  <url>',
+      `    <loc>${SITE_URL}${ruta}</loc>`,
+      `    <lastmod>${hoy}</lastmod>`,
+      ...alternos(head).map(([l, href]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${href}" />`),
+      '  </url>',
+    ].join('\n'),
+  )
 writeFileSync(
   'dist/sitemap.xml',
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join('\n')}
+</urlset>
+`,
 )
 // /api/ fuera: que los buscadores no gasten consultas a Google al leer la web.
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)

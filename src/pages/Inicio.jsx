@@ -7,36 +7,19 @@ import ReviewCard from '../components/ReviewCard'
 import Gallery from '../components/Gallery'
 import Icon from '../components/Icons'
 import Reserva from '../components/Reserva'
-import { StarMotif, HalalSeal, StarPattern } from '../components/Ornament'
+import { CincoEstrellas, HalalSeal, StarMotif, StarPattern } from '../components/Ornament'
 import { CouscousNotice, LiveStatus } from '../components/Hours'
 import { site, mapsHref, telHref } from '../data/site'
-import { formatPrice, priceOf } from '../data/menu'
-import { useCopy, useMenu, usePath, useSiteText, useT } from '../i18n'
+import { precioCorto } from '../data/menu'
+import { useCopy, useMenu, usePath, useT } from '../i18n'
 import { formatoNota, useGoogle } from '../lib/google'
 
-const n = site
-
-/** Textos y utilidades de idioma que usan todas las secciones. */
-function useI18n() {
-  return { copy: useCopy(), t: useT(), path: usePath(), siteText: useSiteText() }
-}
-
-/** Precio corto para las tarjetas: con variantes, «desde» el más barato. */
-function precioCorto(item, t) {
-  if (item.variants?.length) {
-    const minimo = Math.min(...item.variants.map((v) => v.price))
-    return `${t('desde', 'des de')} ${formatPrice(minimo)}`
-  }
-  return t(priceOf(item))
-}
+/** Textos y enlaces en el idioma de la página, que usan todas las secciones. */
+const useI18n = () => ({ copy: useCopy(), t: useT(), path: usePath() })
 
 /** Sello redondo con el texto alrededor de la estrella. Gira con el scroll. */
 function Sello({ className = '' }) {
-  const { t } = useI18n()
-  const texto = t(
-    'Cocina marroquí · Halal · El Vendrell ·',
-    'Cuina marroquina · Halal · el Vendrell ·',
-  )
+  const t = useT()
   return (
     <div aria-hidden="true" className={`grid place-items-center rounded-full bg-amber-400 text-terra-900 ${className}`}>
       <svg viewBox="0 0 120 120" className="sello-gira col-start-1 row-start-1 h-full w-full">
@@ -45,7 +28,7 @@ function Sello({ className = '' }) {
         </defs>
         <text className="fill-current text-[12px] font-semibold">
           <textPath href="#sello-circulo" textLength="272" lengthAdjust="spacing">
-            {texto}
+            {t('Cocina marroquí · Halal · El Vendrell ·', 'Cuina marroquina · Halal · el Vendrell ·')}
           </textPath>
         </text>
       </svg>
@@ -55,17 +38,26 @@ function Sello({ className = '' }) {
 }
 
 /**
- * Portada en terracota: el nombre en grande, el tajín de la casa en un arco
- * marroquí y dos platos más servidos alrededor, como en la mesa.
+ * Portada: el nombre en grande, el tajín de la casa en un arco marroquí y dos
+ * platos más servidos alrededor, como en la mesa.
  */
-function Hero() {
+function Portada() {
   const { copy, t, path } = useI18n()
   const google = useGoogle()
   return (
     <section className="relative overflow-clip bg-terra-800 pb-16 pt-24 text-cream-50 sm:pb-20 sm:pt-24 lg:pb-20 lg:pt-28">
-      {/* El comedor de Ambar de fondo, con un velo terracota que deja leer el texto. */}
+      {/* El comedor de fondo, con un velo terracota que deja leer el texto. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <Photo photoKey="heroInterior" alt="" ratio="h-full" sizes="100vw" eager segundoPlano fondo="bg-terra-800" className="h-full w-full" />
+        <Photo
+          photoKey="heroInterior"
+          alt=""
+          ratio="h-full"
+          sizes="100vw"
+          eager
+          segundoPlano
+          fondo="bg-terra-800"
+          className="h-full w-full"
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-terra-900/90 via-terra-900/80 to-terra-900/90 lg:bg-gradient-to-r rtl:lg:bg-gradient-to-l lg:from-terra-900/92 lg:via-terra-900/70 lg:to-terra-900/25" />
       </div>
       <StarPattern className="pointer-events-none absolute inset-0 h-full w-full star-texture-terra" tile={150} />
@@ -77,9 +69,7 @@ function Hero() {
           </p>
           <h1 className="latino mt-5 font-display text-[clamp(4.6rem,13vw,10rem)] leading-[0.86] tracking-[-0.025em] text-cream-50">
             Ambar
-            <span className="sr-only">
-              {t(', restaurante halal en El Vendrell', ', restaurant halal al Vendrell')}
-            </span>
+            <span className="sr-only">{t(', restaurante halal en El Vendrell', ', restaurant halal al Vendrell')}</span>
           </h1>
           <div aria-hidden="true" className="mt-6 flex max-w-md items-center gap-3 text-amber-400">
             <StarMotif className="h-4 w-4" filled />
@@ -144,7 +134,10 @@ function Hero() {
             <Sello className="absolute top-1 left-[2%] sm:-top-3 h-[24%] w-[24%] sm:h-28 sm:w-28" />
           </div>
           <p className="mt-4 text-center text-[14px] text-cream-200">
-            {t('Tajín de carne con ciruelas, cuscús y té verde, en Ambar.', 'Tagine de carn amb prunes, cuscús i te verd, a Ambar.')}
+            {t(
+              'Tajín de carne con ciruelas, cuscús y té verde, en Ambar.',
+              'Tagine de carn amb prunes, cuscús i te verd, a Ambar.',
+            )}
           </p>
         </div>
       </div>
@@ -152,7 +145,7 @@ function Hero() {
   )
 }
 
-/** Cinta ámbar con lo que se come en Ambar. Decorativa: todo está en la carta. */
+/** Lo que se come en Ambar, en castellano y en catalán. */
 const CINTA = [
   ['Tajín', 'Tagine'],
   ['Cuscús los viernes', 'Cuscús els divendres'],
@@ -165,14 +158,15 @@ const CINTA = [
   ['100 % halal', '100 % halal'],
 ]
 
+/** Cinta ámbar que se desliza con el scroll. Decorativa: todo está en la carta. */
 function Cinta() {
-  const { t } = useI18n()
+  const t = useT()
   const fila = (clave) => (
     <span key={clave} className="flex shrink-0 items-center">
-      {CINTA.map((par) => (
-        <span key={par[0]} className="flex items-center">
+      {CINTA.map((nombre) => (
+        <span key={nombre[0]} className="flex items-center">
           <span className="whitespace-nowrap px-6 font-display text-[clamp(1.5rem,2.6vw,2.2rem)] leading-none">
-            {t(...par)}
+            {t(...nombre)}
           </span>
           <StarMotif className="h-5 w-5 shrink-0 text-terra-700" filled />
         </span>
@@ -186,32 +180,44 @@ function Cinta() {
   )
 }
 
-/** Tres puertas a la carta, cada una con su foto real y precios de la carta. */
+/** Tres puertas a la carta: su foto y tres platos, por sección y posición. */
 const PUERTAS = [
   {
     id: 'platos',
     foto: 'galeria05',
     titulo: ['Tajines y cuscús', 'Tagines i cuscús'],
-    platos: [['platos', 0], ['platos', 1], ['platos', 10]],
+    platos: [
+      ['platos', 0],
+      ['platos', 1],
+      ['platos', 10],
+    ],
   },
   {
     id: 'pescado',
     foto: 'marisco',
     titulo: ['Pescado y marisco', 'Peix i marisc'],
-    platos: [['pescado', 0], ['pescado', 4], ['pescado', 2]],
+    platos: [
+      ['pescado', 0],
+      ['pescado', 4],
+      ['pescado', 2],
+    ],
   },
   {
     id: 'batidos',
     foto: 'galeria06',
     titulo: ['Batidos y té', 'Batuts i te'],
-    platos: [['batidos', 0], ['batidos', 3], ['bebidas', 0]],
+    platos: [
+      ['batidos', 0],
+      ['batidos', 3],
+      ['bebidas', 0],
+    ],
   },
 ]
 
 function LaCarta() {
   const { copy, t, path } = useI18n()
   const menu = useMenu()
-  const plato = (cat, i) => menu.find((c) => c.id === cat)?.items[i]
+  const plato = ([seccion, i]) => menu.find((c) => c.id === seccion)?.items[i]
 
   return (
     <section className="bg-cream-50 py-20 sm:py-24 lg:py-32">
@@ -252,26 +258,28 @@ function LaCarta() {
                   />
                 </h3>
                 <ul className="mt-3">
-                  {puerta.platos.map(([cat, idx]) => {
-                    const item = plato(cat, idx)
-                    if (!item) return null
-                    return (
-                      <li key={item.name} className="flex items-center gap-3 border-t border-dashed border-terra-700/25 py-2.5">
+                  {puerta.platos
+                    .map(plato)
+                    .filter(Boolean)
+                    .map((item) => (
+                      <li
+                        key={item.name}
+                        className="flex items-center gap-3 border-t border-dashed border-terra-700/25 py-2.5"
+                      >
                         <span className="text-[16px] text-ink">{item.name}</span>
                         <span aria-hidden="true" className="menu-leader mb-1 min-w-4 flex-1 self-end" />
                         <span className="tnum shrink-0 rounded-full bg-terra-800 px-2.5 py-1 text-[14px] font-semibold leading-none text-amber-300">
                           {precioCorto(item, t)}
                         </span>
                       </li>
-                    )
-                  })}
+                    ))}
                 </ul>
               </Link>
             </li>
           ))}
         </ul>
 
-        <CouscousNotice tone="light" className="mt-10 max-w-xl text-[16px] leading-relaxed" />
+        <CouscousNotice className="mt-10 max-w-xl text-[16px] leading-relaxed" />
       </div>
     </section>
   )
@@ -279,7 +287,8 @@ function LaCarta() {
 
 /** La historia de la casa junto a sus fotos. */
 function ElLocal() {
-  const { copy, t } = useI18n()
+  const copy = useCopy()
+  const t = useT()
   return (
     <section className="bg-paper py-20 sm:py-24 lg:py-32">
       <div className="mx-auto grid max-w-[86rem] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12">
@@ -299,12 +308,13 @@ function ElLocal() {
   )
 }
 
+/** La nota de Google y tres reseñas. */
 function Resenas() {
   const { copy, t, path } = useI18n()
   const google = useGoogle()
-  // Con datos de Google, en el orden de Google; con la copia, la de Ayoub delante, como siempre.
-  const resenaPortada = google.reviews.find((r) => r.id === 'ayoub') ?? google.reviews[0]
-  const otrasResenas = google.reviews.filter((r) => r !== resenaPortada).slice(0, 2)
+  // Con las reseñas en directo, en el orden de Google. Con la copia, la de Ayoub delante.
+  const destacada = google.reviews.find((r) => r.id === 'ayoub') ?? google.reviews[0]
+  const otras = google.reviews.filter((r) => r !== destacada)
   return (
     <section className="relative bg-terra-900 pb-20 text-cream-50 sm:pb-24 lg:pb-32">
       <span aria-hidden="true" className="borde-arcos absolute inset-x-0 -top-[21px] text-terra-900" />
@@ -320,11 +330,7 @@ function Resenas() {
               {formatoNota(google.rating)}
             </p>
             <p className="whitespace-nowrap pb-1 text-[14px] leading-snug text-cream-200">
-              <span aria-hidden="true" className="mb-1.5 flex gap-1 text-amber-400">
-                {[0, 1, 2, 3, 4].map((k) => (
-                  <StarMotif key={k} className="h-4 w-4" filled />
-                ))}
-              </span>
+              <CincoEstrellas className="mb-1.5 gap-1 text-amber-400" />
               {t('sobre 5 en Google', 'sobre 5 a Google')}
               <br />
               {google.count} {t('reseñas', 'ressenyes')}
@@ -345,9 +351,9 @@ function Resenas() {
         {/* La destacada a todo el ancho y las otras dos debajo, para que ninguna quede medio vacía. */}
         <div className="sube mt-12 grid gap-4 sm:grid-cols-2 lg:gap-5">
           <div className="sm:col-span-2">
-            <ReviewCard review={resenaPortada} featured link={google.reviewsUri} />
+            <ReviewCard review={destacada} featured link={google.reviewsUri} />
           </div>
-          {otrasResenas.map((review) => (
+          {otras.map((review) => (
             <ReviewCard key={review.id} review={review} link={google.reviewsUri} />
           ))}
         </div>
@@ -356,9 +362,10 @@ function Resenas() {
   )
 }
 
-/** Cómo llegar y reservar en un solo sitio. */
+/** Cómo llegar y reservar, en un solo sitio. */
 function Visita() {
-  const { copy, t } = useI18n()
+  const copy = useCopy()
+  const t = useT()
   return (
     <section id="reservar" className="scroll-mt-20 bg-cream-100 py-20 sm:py-24 lg:py-28">
       <div
@@ -376,16 +383,16 @@ function Visita() {
             className="mt-8 inline-flex min-h-11 items-center gap-3 font-display text-[clamp(1.9rem,3.4vw,2.6rem)] leading-none text-ink hover:text-gold-700"
           >
             <Icon name="phone" className="h-6 w-6 text-gold-700" />
-            {n.phone.display}
+            {site.phone.display}
           </a>
 
           <dl className="mt-10 grid gap-6 border-t border-ink/12 pt-6 sm:grid-cols-2">
             <div>
               <dt className="text-[14px] font-semibold text-ink">{t('Dónde', 'On')}</dt>
               <dd className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">
-                {n.addressLines[0]}
+                {site.addressLines[0]}
                 <br />
-                {n.addressLines[1]}
+                {site.addressLines[1]}
               </dd>
               <dd>
                 <a
@@ -408,17 +415,17 @@ function Visita() {
           </dl>
 
           <p className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-[14px]">
-            {n.orders.deliveryUrl && (
+            {site.orders.delivery && (
               <a
-                href={n.orders.deliveryUrl}
+                href={site.orders.delivery.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="gold-underline inline-flex min-h-11 items-center font-semibold text-gold-700"
               >
-                {t('Pedir en', 'Demana a')} {n.orders.deliveryPlatform}
+                {t('Pedir en', 'Demana a')} {site.orders.delivery.platform}
               </a>
             )}
-            {n.redes.map((red) => (
+            {site.redes.map((red) => (
               <a
                 key={red.id}
                 href={red.enlace}
@@ -448,7 +455,7 @@ export default function Inicio() {
   return (
     <>
       <Seo title={copy.seo.home.title} description={copy.seo.home.description} path="/" />
-      <Hero />
+      <Portada />
       <Cinta />
       <LaCarta />
       <ElLocal />

@@ -16,7 +16,7 @@ export const CONSULTA = `{
 /** De cuándo es lo último que enseña la web pública (lo escribe scripts/cms.mjs al compilar). */
 export async function enLaWeb(): Promise<string | null> {
   const respuesta = await fetch(`${SITE_URL}/publicado.json?${Date.now()}`, { cache: 'no-store' })
-  return respuesta.ok ? ((await respuesta.json()) as { hasta?: string }).hasta ?? null : null
+  return respuesta.ok ? (((await respuesta.json()) as { hasta?: string }).hasta ?? null) : null
 }
 
 export function puenteSanity(cliente: SanityClient): Puente {
@@ -37,8 +37,14 @@ export function puenteSanity(cliente: SanityClient): Puente {
       // Si alguien dejó un borrador a medias en el modo avanzado, se le hace el
       // mismo cambio: si no, al publicarlo después volvería el precio de antes.
       const tocados = [...new Set(mutaciones.map((m) => m.patch.id))]
-      const borradores = new Set(await cliente.withConfig({ perspective: 'raw', useCdn: false }).fetch<string[]>('*[_id in $ids]._id', { ids: tocados.map((id) => `drafts.${id}`) }))
-      const tambien: Mutacion[] = mutaciones.filter((m) => borradores.has(`drafts.${m.patch.id}`)).map((m) => ({ patch: { ...m.patch, id: `drafts.${m.patch.id}` } }))
+      const borradores = new Set(
+        await cliente
+          .withConfig({ perspective: 'raw', useCdn: false })
+          .fetch<string[]>('*[_id in $ids]._id', { ids: tocados.map((id) => `drafts.${id}`) }),
+      )
+      const tambien: Mutacion[] = mutaciones
+        .filter((m) => borradores.has(`drafts.${m.patch.id}`))
+        .map((m) => ({ patch: { ...m.patch, id: `drafts.${m.patch.id}` } }))
       const crear = tocados.includes('local') ? [{ createIfNotExists: { _id: 'local', _type: 'local' } }] : []
       await cliente.request({
         method: 'POST',

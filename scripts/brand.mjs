@@ -1,115 +1,77 @@
 /**
- * Genera los recursos de marca a partir del logotipo original del titular.
+ * Hace todas las versiones del logotipo a partir de `scripts/logo.png`.
  *
  *   npm run brand
  *
- * - `public/brand/ambar-logo.png`: logotipo recortado y optimizado.
- * - `public/brand/ambar-logo-160.png` y `-320.png`: variantes para el nav,
- *   en png (respaldo) y en webp (lo que pide el navegador moderno: un 75 %
- *   menos de bytes).
+ * - `public/brand/`: a 160 y 320 px, en webp y en png de respaldo.
  * - `public/favicon.png`, `favicon.ico` y `apple-touch-icon.png`.
- * - `public/icon-192.png` y `icon-512.png` para el manifest.
+ * - `public/icon-192.png` e `icon-512.png`, para el manifiesto.
  */
 
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 
-const ROOT = process.cwd()
-const SRC = path.join(ROOT, 'src', 'assets', 'photos', 'raw', 'propietario-2026-11', 'favicoin.png')
-const BRAND_DIR = path.join(ROOT, 'public', 'brand')
+const LOGO = fileURLToPath(new URL('./logo.png', import.meta.url))
+const PUBLIC = path.join(process.cwd(), 'public')
 
-await mkdir(BRAND_DIR, { recursive: true })
+const TRANSPARENTE = { r: 0, g: 0, b: 0, alpha: 0 }
+const OSCURO = { r: 7, g: 7, b: 6, alpha: 1 }
 
-const trimmed = await sharp(SRC).rotate().trim({ threshold: 10 }).png().toBuffer()
-const meta = await sharp(trimmed).metadata()
-console.log(`· Logotipo: ${meta.width} × ${meta.height}`)
+async function guardar(archivo, datos) {
+  await writeFile(path.join(PUBLIC, archivo), datos)
+  console.log(`✓ public/${archivo} (${Math.round(datos.length / 1024)} KB)`)
+}
 
-const logo = await sharp(trimmed).png({ compressionLevel: 9 }).toBuffer()
-await writeFile(path.join(BRAND_DIR, 'ambar-logo.png'), logo)
+const logoA = (width) => sharp(LOGO).resize({ width, withoutEnlargement: true })
+
+/** El logotipo centrado en un cuadrado. `ratio` es lo que ocupa a lo ancho. */
+async function icono(size, ratio, background) {
+  const { data, info } = await logoA(Math.round(size * ratio))
+    .png()
+    .toBuffer({ resolveWithObject: true })
+  return sharp({ create: { width: size, height: size, channels: 4, background } })
+    .composite([{ input: data, left: Math.round((size - info.width) / 2), top: Math.round((size - info.height) / 2) }])
+    .png({ compressionLevel: 9 })
+    .toBuffer()
+}
+
+/** Un .ico con varios PNG dentro: cabecera, una ficha de 16 bytes por imagen y las imágenes. */
+function ico(imagenes) {
+  const cabecera = Buffer.alloc(6)
+  cabecera.writeUInt16LE(1, 2) // tipo: icono
+  cabecera.writeUInt16LE(imagenes.length, 4)
+
+  const fichas = Buffer.alloc(imagenes.length * 16)
+  let offset = cabecera.length + fichas.length
+  imagenes.forEach(({ size, datos }, i) => {
+    const ficha = fichas.subarray(i * 16, (i + 1) * 16)
+    ficha.writeUInt8(size, 0)
+    ficha.writeUInt8(size, 1)
+    ficha.writeUInt16LE(1, 4) // planos
+    ficha.writeUInt16LE(32, 6) // bits por píxel
+    ficha.writeUInt32LE(datos.length, 8)
+    ficha.writeUInt32LE(offset, 12)
+    offset += datos.length
+  })
+  return Buffer.concat([cabecera, fichas, ...imagenes.map(({ datos }) => datos)])
+}
+
+await mkdir(path.join(PUBLIC, 'brand'), { recursive: true })
 
 for (const width of [160, 320]) {
-  const variant = await sharp(trimmed)
-    .resize({ width, withoutEnlargement: true })
-    .png({ compressionLevel: 9 })
-    .toBuffer()
-  await writeFile(path.join(BRAND_DIR, `ambar-logo-${width}.png`), variant)
-  console.log(`✓ public/brand/ambar-logo-${width}.png (${Math.round(variant.length / 1024)} KB)`)
-
-  const webp = await sharp(trimmed)
-    .resize({ width, withoutEnlargement: true })
-    .webp({ quality: 84, alphaQuality: 90 })
-    .toBuffer()
-  await writeFile(path.join(BRAND_DIR, `ambar-logo-${width}.webp`), webp)
-  console.log(`✓ public/brand/ambar-logo-${width}.webp (${Math.round(webp.length / 1024)} KB)`)
+  await guardar(`brand/ambar-logo-${width}.png`, await logoA(width).png({ compressionLevel: 9 }).toBuffer())
+  await guardar(`brand/ambar-logo-${width}.webp`, await logoA(width).webp({ quality: 84, alphaQuality: 90 }).toBuffer())
 }
 
-/** Coloca el logotipo centrado dentro de un cuadrado. */
-async function squareIcon(size, ratio, background) {
-  const logoWidth = Math.round(size * ratio)
-  const resized = await sharp(trimmed)
-    .resize({ width: logoWidth, withoutEnlargement: true })
-    .png()
-    .toBuffer()
-  const resizedMeta = await sharp(resized).metadata()
-  const left = Math.round((size - resizedMeta.width) / 2)
-  const top = Math.round((size - resizedMeta.height) / 2)
+// El favicon es transparente para que se vea bien en pestañas claras y oscuras.
+await guardar('favicon.png', await icono(192, 0.9, TRANSPARENTE))
+await guardar(
+  'favicon.ico',
+  ico(await Promise.all([16, 32, 48].map(async (size) => ({ size, datos: await icono(size, 0.92, TRANSPARENTE) })))),
+)
 
-  return sharp({
-    create: {
-      width: size,
-      height: size,
-      channels: 4,
-      background: background === 'transparent' ? { r: 0, g: 0, b: 0, alpha: 0 } : background,
-    },
-  })
-    .composite([{ input: resized, left, top }])
-    .png({ compressionLevel: 9 })
-    .toBuffer()
-}
-
-/* Favicon: fondo transparente para que funcione en pestañas claras y oscuras. */
-const favicon = await squareIcon(192, 0.9, 'transparent')
-await writeFile(path.join(ROOT, 'public', 'favicon.png'), favicon)
-console.log(`✓ public/favicon.png (${Math.round(favicon.length / 1024)} KB)`)
-
-/* ICO con PNG incrustados: compatible con navegadores modernos y Windows. */
-const icoSizes = [16, 32, 48]
-const icoImages = []
-for (const size of icoSizes) {
-  icoImages.push(await squareIcon(size, 0.92, 'transparent'))
-}
-
-const header = Buffer.alloc(6)
-header.writeUInt16LE(0, 0)
-header.writeUInt16LE(1, 2)
-header.writeUInt16LE(icoImages.length, 4)
-
-const directory = Buffer.alloc(icoImages.length * 16)
-let offset = 6 + directory.length
-icoImages.forEach((image, i) => {
-  const entry = directory.subarray(i * 16, (i + 1) * 16)
-  const size = icoSizes[i]
-  entry.writeUInt8(size >= 256 ? 0 : size, 0)
-  entry.writeUInt8(size >= 256 ? 0 : size, 1)
-  entry.writeUInt8(0, 2)
-  entry.writeUInt8(0, 3)
-  entry.writeUInt16LE(1, 4)
-  entry.writeUInt16LE(32, 6)
-  entry.writeUInt32LE(image.length, 8)
-  entry.writeUInt32LE(offset, 12)
-  offset += image.length
-})
-await writeFile(path.join(ROOT, 'public', 'favicon.ico'), Buffer.concat([header, directory, ...icoImages]))
-console.log('✓ public/favicon.ico')
-
-/* Iconos de iOS y PWA: fondo oscuro y margen de seguridad. */
-const apple = await squareIcon(180, 0.8, { r: 7, g: 7, b: 6, alpha: 1 })
-await writeFile(path.join(ROOT, 'public', 'apple-touch-icon.png'), apple)
-console.log(`✓ public/apple-touch-icon.png (${Math.round(apple.length / 1024)} KB)`)
-
-for (const size of [192, 512]) {
-  const icon = await squareIcon(size, 0.72, { r: 7, g: 7, b: 6, alpha: 1 })
-  await writeFile(path.join(ROOT, 'public', `icon-${size}.png`), icon)
-  console.log(`✓ public/icon-${size}.png (${Math.round(icon.length / 1024)} KB)`)
-}
+// Los del móvil, sobre fondo oscuro y con margen: cada sistema recorta el icono a su manera.
+await guardar('apple-touch-icon.png', await icono(180, 0.8, OSCURO))
+for (const size of [192, 512]) await guardar(`icon-${size}.png`, await icono(size, 0.72, OSCURO))

@@ -42,8 +42,13 @@ export interface Estado {
 }
 
 const espera = (ms: number) => new Promise((listo) => setTimeout(listo, ms))
-const vacio = (v: unknown) => v === undefined || v === null || v === false || v === '' || (Array.isArray(v) && v.length === 0)
-const ultimaFecha = (c: Contenido) => [c.local, ...c.secciones].map((d) => d._updatedAt ?? '').sort().at(-1) ?? ''
+const vacio = (v: unknown) =>
+  v === undefined || v === null || v === false || v === '' || (Array.isArray(v) && v.length === 0)
+const ultimaFecha = (c: Contenido) =>
+  [c.local, ...c.secciones]
+    .map((d) => d._updatedAt ?? '')
+    .sort()
+    .at(-1) ?? ''
 
 export class Tienda {
   #estado: Estado = { fase: 'cargando', cambios: [], envio: { fase: 'nada' } }
@@ -121,14 +126,18 @@ export class Tienda {
     const nuevo = await this.puente.leer()
     this.#leido = Date.now()
     // Se miran después de leer: mientras tanto se puede haber tocado algo.
-    const previo = this.#estado.publicado && this.#estado.borrador ? { publicado: this.#estado.publicado, borrador: this.#estado.borrador } : this.#guardado()
+    const previo =
+      this.#estado.publicado && this.#estado.borrador
+        ? { publicado: this.#estado.publicado, borrador: this.#estado.borrador }
+        : this.#guardado()
     const borrador = previo ? fusionarContenido(previo.publicado, previo.borrador, nuevo) : nuevo
     this.#poner({ publicado: nuevo, borrador: structuredClone(borrador) })
   }
 
   /** Al volver al panel, por si alguien ha cambiado algo desde otro sitio. */
   refrescar() {
-    if (this.#estado.fase === 'listo' && this.#estado.envio.fase !== 'enviando' && Date.now() - this.#leido > 15_000) void this.cargar()
+    if (this.#estado.fase === 'listo' && this.#estado.envio.fase !== 'enviando' && Date.now() - this.#leido > 15_000)
+      void this.cargar()
   }
 
   // ── Tocar ────────────────────────────────────────────────────────────────
@@ -142,7 +151,8 @@ export class Tienda {
   }
 
   cambiarPlato(clave: string, receta: (plato: Plato) => void) {
-    const original = this.#estado.publicado?.secciones.flatMap((s) => s.platos ?? []).find((p) => p._key === clave) as Record<string, unknown> | undefined
+    const original = this.#estado.publicado?.secciones.flatMap((s) => s.platos ?? []).find((p) => p._key === clave) as
+      Record<string, unknown> | undefined
     this.cambiar((c) => {
       const plato = c.secciones.flatMap((s) => s.platos ?? []).find((p) => p._key === clave)
       if (!plato) return
@@ -168,7 +178,8 @@ export class Tienda {
 
   borrarPlato(clave: string) {
     this.cambiar((c) => {
-      for (const s of c.secciones) if (s.platos?.some((p) => p._key === clave)) s.platos = s.platos.filter((p) => p._key !== clave)
+      for (const s of c.secciones)
+        if (s.platos?.some((p) => p._key === clave)) s.platos = s.platos.filter((p) => p._key !== clave)
     })
   }
 
@@ -187,7 +198,6 @@ export class Tienda {
     if (!this.#locales.has(ref)) this.#locales.set(ref, URL.createObjectURL(foto))
     this.cambiarPlato(clave, (p) => {
       p.foto = { _type: 'image', asset: { _type: 'reference', _ref: ref } }
-      p.fotoPorConfirmar = false
     })
   }
 
@@ -222,7 +232,10 @@ export class Tienda {
       return false
     }
     // Sin la fecha de lo publicado no se puede asegurar que la web ya lo enseña.
-    const leido = await this.#releer().then(() => true, () => false)
+    const leido = await this.#releer().then(
+      () => true,
+      () => false,
+    )
     void this.#esperarWeb(leido ? ultimaFecha(this.#estado.publicado!) : '', deshecho)
     return true
   }
@@ -274,6 +287,7 @@ function motivoDelFallo(error: unknown): Motivo {
   if (codigo === 401) return 'sesion'
   if (codigo === 403) return 'cuenta'
   // Sin conexión no hay código: Chrome dice «Failed to fetch»; Safari, «Load failed»; Firefox, «NetworkError».
-  const sinRed = !codigo && /failed to fetch|load failed|networkerror|timed? ?out/i.test(String((error as Error | null)?.message))
+  const sinRed =
+    !codigo && /failed to fetch|load failed|networkerror|timed? ?out/i.test(String((error as Error | null)?.message))
   return sinRed || navigator.onLine === false ? 'internet' : 'otro'
 }

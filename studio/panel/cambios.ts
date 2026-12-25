@@ -12,13 +12,15 @@ type ConClave = Objeto & { _key: string }
 
 const esObjeto = (v: unknown): v is Objeto => typeof v === 'object' && v !== null && !Array.isArray(v)
 /** Listas de Sanity en las que cada elemento tiene su _key (platos, días…). */
-const esLista = (v: unknown): v is ConClave[] => Array.isArray(v) && v.length > 0 && v.every((x) => esObjeto(x) && typeof x._key === 'string')
+const esLista = (v: unknown): v is ConClave[] =>
+  Array.isArray(v) && v.length > 0 && v.every((x) => esObjeto(x) && typeof x._key === 'string')
 const esListaOVacia = (v: unknown): v is ConClave[] => esLista(v) || (Array.isArray(v) && v.length === 0)
 
 export function igual(a: unknown, b: unknown): boolean {
   if (Object.is(a, b)) return true
   if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((x, i) => igual(x, b[i]))
-  if (esObjeto(a) && esObjeto(b)) return [...new Set([...Object.keys(a), ...Object.keys(b)])].every((k) => igual(a[k], b[k]))
+  if (esObjeto(a) && esObjeto(b))
+    return [...new Set([...Object.keys(a), ...Object.keys(b)])].every((k) => igual(a[k], b[k]))
   return false
 }
 
@@ -60,7 +62,12 @@ export function mutaciones(id: string, antes: Objeto, ahora: Objeto): Mutacion[]
     const deA = new Map(a.map((x) => [x._key, x]))
     const siguen = b.filter((x) => deA.has(x._key)).map((x) => x._key)
     // Si han cambiado de orden, se manda la lista entera.
-    if (!igual(siguen, a.filter((x) => enB.has(x._key)).map((x) => x._key))) {
+    if (
+      !igual(
+        siguen,
+        a.filter((x) => enB.has(x._key)).map((x) => x._key),
+      )
+    ) {
       set[ruta] = b
       return
     }
@@ -68,7 +75,10 @@ export function mutaciones(id: string, antes: Objeto, ahora: Objeto): Mutacion[]
     b.forEach((y, i) => {
       const x = deA.get(y._key)
       if (x) comparar(x, y, `${ruta}[_key=="${y._key}"]`)
-      else insertar.push(i === 0 ? { before: `${ruta}[0]`, items: [y] } : { after: `${ruta}[_key=="${b[i - 1]._key}"]`, items: [y] })
+      else
+        insertar.push(
+          i === 0 ? { before: `${ruta}[0]`, items: [y] } : { after: `${ruta}[_key=="${b[i - 1]._key}"]`, items: [y] },
+        )
     })
   }
 
@@ -99,7 +109,9 @@ export function fusionar<T>(base: T, mio: T, suyo: T): T {
   if (esListaOVacia(mio) && esListaOVacia(suyo)) {
     const antes = new Map((esListaOVacia(base) ? base : []).map((x) => [x._key, x]))
     const mios = new Map(mio.map((x) => [x._key, x]))
-    const lista = suyo.filter((x) => mios.has(x._key) || !antes.has(x._key)).map((x) => (mios.has(x._key) ? fusionar(antes.get(x._key) ?? x, mios.get(x._key)!, x) : x))
+    const lista = suyo
+      .filter((x) => mios.has(x._key) || !antes.has(x._key))
+      .map((x) => (mios.has(x._key) ? fusionar(antes.get(x._key) ?? x, mios.get(x._key)!, x) : x))
     mio.forEach((x, i) => {
       if (antes.has(x._key) || lista.some((y) => y._key === x._key)) return
       const previo = i > 0 ? lista.findIndex((y) => y._key === mio[i - 1]._key) : -1
@@ -151,25 +163,46 @@ export interface Cambio {
 /** El precio de antes y el de ahora. En un plato con tamaños, solo los tamaños que cambian. */
 function detallesPrecio(a: Plato, b: Plato, { precioDe, idioma }: Habla): Detalle[] {
   const [de, en] = [a.variantes ?? [], b.variantes ?? []]
-  const mismosTamanos = !a.consultar && !b.consultar && en.length > 0 && de.length === en.length && en.every((v, i) => v._key === de[i]._key && v.etiqueta === de[i].etiqueta)
+  const mismosTamanos =
+    !a.consultar &&
+    !b.consultar &&
+    en.length > 0 &&
+    de.length === en.length &&
+    en.every((v, i) => v._key === de[i]._key && v.etiqueta === de[i].etiqueta)
   if (!mismosTamanos) return precioDe(a) === precioDe(b) ? [] : [{ antes: precioDe(a), ahora: precioDe(b) }]
   const precio = (n?: number) => (typeof n === 'number' ? euros(n) : '?')
-  return en.flatMap((v, i) => (v.precio === de[i].precio ? [] : [{ texto: rellenar('{0}: ', [v.etiqueta ?? ''], idioma), antes: precio(de[i].precio), ahora: precio(v.precio) }]))
+  return en.flatMap((v, i) =>
+    v.precio === de[i].precio
+      ? []
+      : [
+          {
+            texto: rellenar('{0}: ', [v.etiqueta ?? ''], idioma),
+            antes: precio(de[i].precio),
+            ahora: precio(v.precio),
+          },
+        ],
+  )
 }
 
 function detallesPlato(a: Plato, b: Plato, h: Habla): Detalle[] {
   const { t, coma, alergeno } = h
   const lista = detallesPrecio(a, b, h)
-  if (Boolean(a.oculto) !== Boolean(b.oculto)) lista.push({ texto: t(b.oculto ? 'Ya no sale en la carta' : 'Vuelve a salir en la carta') })
+  if (Boolean(a.oculto) !== Boolean(b.oculto))
+    lista.push({ texto: t(b.oculto ? 'Ya no sale en la carta' : 'Vuelve a salir en la carta') })
   if (a.foto?.asset?._ref !== b.foto?.asset?._ref) lista.push({ texto: t(b.foto ? 'Foto nueva' : 'Sin foto') })
   else if (!igual(a.foto, b.foto)) lista.push({ texto: t('Foto centrada de otra manera') })
   if ((a.nombre ?? '') !== (b.nombre ?? '')) lista.push({ antes: a.nombre, ahora: b.nombre })
-  if ((a.descripcion ?? '') !== (b.descripcion ?? '')) lista.push({ texto: t(b.descripcion ? 'Descripción nueva' : 'Sin descripción') })
-  if (!igual(a.alergenos ?? [], b.alergenos ?? [])) lista.push({ texto: b.alergenos?.length ? t('Alérgenos: {0}', b.alergenos.map(alergeno).join(coma)) : t('Sin alérgenos') })
+  if ((a.descripcion ?? '') !== (b.descripcion ?? ''))
+    lista.push({ texto: t(b.descripcion ? 'Descripción nueva' : 'Sin descripción') })
+  if (!igual(a.alergenos ?? [], b.alergenos ?? []))
+    lista.push({
+      texto: b.alergenos?.length ? t('Alérgenos: {0}', b.alergenos.map(alergeno).join(coma)) : t('Sin alérgenos'),
+    })
   return lista.length ? lista : [{ texto: t('Otros datos') }]
 }
 
-const motivo = (d: DiaEspecial, h: Habla) => (d.motivo ? `${h.horasDe(d, true)} (${h.motivoDe(d)})` : h.horasDe(d, true))
+const motivo = (d: DiaEspecial, h: Habla) =>
+  d.motivo ? `${h.horasDe(d, true)} (${h.motivoDe(d)})` : h.horasDe(d, true)
 /** Para comparar da igual el idioma. */
 const { horasDe, fechasDe } = HABLA.es
 
@@ -247,13 +280,21 @@ export function listarCambios(antes: Contenido, ahora: Contenido): Cambio[] {
       id: `dia:${d._key}`,
       pantalla: 'dias',
       titulo: (h) => h.fechasDe(d),
-      detalles: (h) => [a && fechasDe(a) === fechasDe(d) ? { antes: motivo(a, h), ahora: motivo(d, h) } : { texto: motivo(d, h) }],
+      detalles: (h) => [
+        a && fechasDe(a) === fechasDe(d) ? { antes: motivo(a, h), ahora: motivo(d, h) } : { texto: motivo(d, h) },
+      ],
       deshacer: (c) => poner(c, d._key, a),
     })
   }
   for (const a of antes.local.diasEspeciales ?? []) {
     if (enB.has(a._key)) continue
-    cambios.push({ id: `dia:${a._key}`, pantalla: 'dias', titulo: (h) => h.fechasDe(a), detalles: (h) => [{ texto: h.t('Se abre como siempre') }], deshacer: (c) => poner(c, a._key, a) })
+    cambios.push({
+      id: `dia:${a._key}`,
+      pantalla: 'dias',
+      titulo: (h) => h.fechasDe(a),
+      detalles: (h) => [{ texto: h.t('Se abre como siempre') }],
+      deshacer: (c) => poner(c, a._key, a),
+    })
   }
 
   for (const { id, nombre } of REDES) {
@@ -279,7 +320,10 @@ export function listarCambios(antes: Contenido, ahora: Contenido): Cambio[] {
 export function faltaAlgo(ahora: Contenido): { plato: Plato; motivo: 'nombre' | 'precio' } | null {
   for (const p of ahora.secciones.flatMap((s) => s.platos ?? [])) {
     if (!p.nombre?.trim()) return { plato: p, motivo: 'nombre' }
-    const conPrecio = typeof p.precio === 'number' || p.consultar || (p.variantes?.length && p.variantes.every((v) => typeof v.precio === 'number'))
+    const conPrecio =
+      typeof p.precio === 'number' ||
+      p.consultar ||
+      (p.variantes?.length && p.variantes.every((v) => typeof v.precio === 'number'))
     if (!conPrecio) return { plato: p, motivo: 'precio' }
   }
   return null

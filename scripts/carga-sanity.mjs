@@ -63,7 +63,15 @@ const documentos = [
     horario: Object.fromEntries(
       Object.entries(DIAS).map(([en, es]) => {
         const dia = local.hours[en] ?? { closed: true }
-        return [es, con({ _type: 'diaHorario', cerrado: Boolean(dia.closed), abre: dia.closed ? undefined : dia.opens, cierra: dia.closed ? undefined : dia.closes })]
+        return [
+          es,
+          con({
+            _type: 'diaHorario',
+            cerrado: Boolean(dia.closed),
+            abre: dia.closed ? undefined : dia.opens,
+            cierra: dia.closed ? undefined : dia.closes,
+          }),
+        ]
       }),
     ),
     diasEspeciales: (local.specialDays ?? []).map((d, i) =>
@@ -106,11 +114,15 @@ const documentos = [
           _type: 'plato',
           nombre: item.name,
           precio: typeof item.price === 'number' ? item.price : undefined,
-          variantes: item.variants?.map((v, k) => ({ _key: `v${k}`, _type: 'variante', etiqueta: v.label, precio: v.price })),
+          variantes: item.variants?.map((v, k) => ({
+            _key: `v${k}`,
+            _type: 'variante',
+            etiqueta: v.label,
+            precio: v.price,
+          })),
           consultar: Boolean(item.pricePending || item.tags?.includes('a-consultar')),
           descripcion: item.description,
           foto: foto(item),
-          fotoPorConfirmar: Boolean(item.photoPending),
           etiquetas: (item.tags ?? []).filter((t) => t !== 'a-consultar'),
           alergenos: item.allergens ?? [],
           oculto: Boolean(item.hidden),
@@ -128,4 +140,6 @@ mkdirSync(path.join(ROOT, 'studio', 'carga'), { recursive: true })
 const destino = path.join(ROOT, 'studio', 'carga', 'ambar.ndjson')
 writeFileSync(destino, `${documentos.map((d) => JSON.stringify(d)).join('\n')}\n`)
 const platos = menu.categories.reduce((total, c) => total + c.items.length, 0)
-console.log(`studio/carga/ambar.ndjson: horario, ${menu.categories.length} secciones, ${platos} platos y ${fotos} fotos.`)
+console.log(
+  `studio/carga/ambar.ndjson: horario, ${menu.categories.length} secciones, ${platos} platos y ${fotos} fotos.`,
+)

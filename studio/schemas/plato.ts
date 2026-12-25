@@ -94,14 +94,6 @@ export const plato = defineType({
       description: 'Después de subirla, toca el lápiz y marca el centro del plato para que no se corte.',
     }),
     defineField({
-      name: 'fotoPorConfirmar',
-      title: 'Foto por confirmar',
-      type: 'boolean',
-      description: 'Pone un «?» encima: para cuando la foto no es exactamente de este plato.',
-      initialValue: false,
-      hidden: ({ parent }) => !parent?.foto,
-    }),
-    defineField({
       name: 'etiquetas',
       title: 'Etiquetas',
       type: 'array',

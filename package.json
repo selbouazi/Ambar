@@ -2,21 +2,26 @@
   "name": "restaurante-halal-ambar",
   "private": true,
   "version": "1.0.0",
+  "description": "Web y panel de gestión del Restaurante Halal Ambar, en El Vendrell",
+  "homepage": "https://restauranteambarelvendrell.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/selbouazi/Ambar.git"
+  },
+  "author": "Soulaimane El Bouazi (https://github.com/selbouazi)",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "node scripts/cms.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "preview": "vite preview",
+    "preview": "wrangler dev --port 4173",
     "photos": "node scripts/photos.mjs",
     "cms": "node scripts/cms.mjs",
     "carga-sanity": "node scripts/carga-sanity.mjs",
-    "instagram": "node scripts/instagram.mjs",
     "brand": "node scripts/brand.mjs",
     "og": "node scripts/og.mjs",
     "qa": "node scripts/qa.mjs"
   },
   "dependencies": {
-    "framer-motion": "^13.1.0",
     "lenis": "^1.3.26",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -28,6 +33,7 @@
     "playwright": "^1.64.1",
     "sharp": "^0.35.5",
     "tailwindcss": "^4.0.0",
-    "vite": "^5.4.8"
+    "vite": "^5.4.8",
+    "wrangler": "4.177.0"
   }
 }

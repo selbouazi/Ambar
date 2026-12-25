@@ -1,31 +1,22 @@
 /**
- * Manifiesto de fotografías.
- *
- * Los originales están en `public/photos/`. `npm run photos` genera las
- * variantes avif/webp/jpg en `public/photos/gen/` y reescribe
- * `photo-manifest.json`. El componente <Photo> sirve la variante adecuada.
- *
- * Si una foto no existe, <Photo> dibuja un panel de marca con el nombre del
- * plato: la maquetación nunca deja una caja vacía.
+ * Las fotos de la web. Los originales están en `public/photos/`; `npm run
+ * photos` hace las variantes en avif, webp y jpg (`public/photos/gen/`) y las
+ * apunta en photo-manifest.json. El componente <Photo> sirve la que toca.
  */
-
 import manifest from './photo-manifest.json'
 import specData from './photo-specs.json'
 
-export type PhotoRatio = '16/9' | '4/5' | '4/3' | '3/2' | '1/1'
-
+/** Ficha de una foto: de qué archivo sale y cómo se enseña. */
 export interface PhotoSpec {
+  /** Nombre del original, sin extensión. */
   file: string
   alt: string
-  /** Texto alternativo en catalán (pendiente de revisión). */
   altCa?: string
-  /** Texto alternativo en árabe (pendiente de revisión). */
   altAr?: string
-  ratio: PhotoRatio
-  section: string
+  ratio: '16/9' | '4/5' | '4/3' | '3/2' | '1/1'
+  /** Encuadre, en CSS: «center 55%». */
   position?: string
   sizes?: string
-  priority?: boolean
 }
 
 export interface PhotoVariant {
@@ -38,32 +29,33 @@ export interface PhotoAsset {
   width: number
   height: number
   position?: string
-  formats: {
-    avif?: PhotoVariant[]
-    webp?: PhotoVariant[]
-    jpg?: PhotoVariant[]
-  }
+  formats: Record<'avif' | 'webp' | 'jpg', PhotoVariant[]>
+  /** Huella del original. */
+  hash: string
+  /** La foto a 16 px, en webp y base64: se ve desenfocada mientras llega la buena. */
+  mini: string
 }
 
 export const photoSpecs = specData as Record<string, PhotoSpec>
 
-export type PhotoKey = keyof typeof specData
+const { _comment, ...assets } = manifest as unknown as Record<string, PhotoAsset>
 
-const assets = manifest as unknown as Record<string, PhotoAsset>
-
-export function getPhoto(key: PhotoKey): PhotoAsset | undefined {
-  const spec = photoSpecs[key]
-  if (!spec) return undefined
-  const asset = assets[spec.file]
-  return asset && asset.formats?.webp?.length ? asset : undefined
+/**
+ * Cada variante lleva en su dirección la huella del original («?v=…»): el
+ * navegador enseña lo que tiene guardado (`public/_headers`), y así una foto
+ * cambiada con el mismo nombre sale nueva desde la primera visita.
+ */
+function conHuella(asset: PhotoAsset): PhotoAsset {
+  const v = asset.hash.slice(0, 8)
+  const marcar = (variantes: PhotoVariant[]) => variantes.map((foto) => ({ ...foto, src: `${foto.src}?v=${v}` }))
+  const { avif, webp, jpg } = asset.formats
+  return { ...asset, formats: { avif: marcar(avif), webp: marcar(webp), jpg: marcar(jpg) } }
 }
 
-export function hasPhoto(key: PhotoKey): boolean {
-  return Boolean(getPhoto(key))
+/** La foto lista para pintar, o undefined si no está. */
+export function getPhoto(key: string): PhotoAsset | undefined {
+  const asset = assets[photoSpecs[key]?.file]
+  return asset && conHuella(asset)
 }
 
-export function galleryPhotos(): PhotoKey[] {
-  return (Object.keys(photoSpecs) as PhotoKey[]).filter(
-    (key) => key.startsWith('galeria') && hasPhoto(key),
-  )
-}
+export const hasPhoto = (key: string): boolean => Boolean(getPhoto(key))

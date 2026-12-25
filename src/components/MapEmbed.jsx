@@ -5,9 +5,8 @@ import { site, mapsHref, directionsHref } from '../data/site'
 import { useT } from '../i18n'
 
 /**
- * Mapa de Google con carga diferida por interacción.
- * No se incrusta nada de Google hasta que el visitante pulsa «Cargar mapa»:
- * así no se instalan cookies de terceros en la primera visita.
+ * Mapa de Google que solo se carga si el visitante pulsa «Cargar mapa»: hasta
+ * entonces no se pide nada a Google, y por eso la web no necesita aviso de cookies.
  */
 export default function MapEmbed({ className = '' }) {
   const [loaded, setLoaded] = useState(false)
@@ -48,9 +47,7 @@ export default function MapEmbed({ className = '' }) {
                   {line}
                 </span>
               ))}
-              <span className="mt-1 block text-[13px] text-cream-200">
-                Plus Code {site.address.plusCode}
-              </span>
+              <span className="mt-1 block text-[13px] text-cream-200">Plus Code {site.address.plusCode}</span>
             </address>
           </div>
 
@@ -91,13 +88,5 @@ export default function MapEmbed({ className = '' }) {
         </div>
       )}
     </div>
-  )
-}
-
-export function MapsLink({ children, className = '' }) {
-  return (
-    <a href={mapsHref} target="_blank" rel="noopener noreferrer" className={className}>
-      {children}
-    </a>
   )
 }

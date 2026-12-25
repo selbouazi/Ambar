@@ -123,7 +123,12 @@ function PiePublicar({ cerrar, de }: { cerrar: () => void; de: string }) {
       <button type="button" className="boton de-texto" disabled={enviando} onClick={cerrar}>
         {t(listo ? 'Seguir cambiando' : 'Volver')}
       </button>
-      <button type="button" className="boton principal" disabled={!listo || enviando} onClick={() => void tienda.publicar().then((bien) => bien && cerrar())}>
+      <button
+        type="button"
+        className="boton principal"
+        disabled={!listo || enviando}
+        onClick={() => void tienda.publicar().then((bien) => bien && cerrar())}
+      >
         {t(enviando ? 'Publicando…' : listo && cambios.length > 1 ? 'Publicar todo' : 'Publicar')}
       </button>
     </footer>
@@ -194,7 +199,17 @@ const PASO = 0.5
 const redondear = (n: number) => Math.round(n * 100) / 100
 
 /** El precio, en la misma píldora que en la carta pero en grande. Se toca el número para escribirlo. */
-export function PrecioGrande({ etiqueta, valor, antes, onCambiar }: { etiqueta: string; valor?: number; antes?: number; onCambiar: (n: number) => void }) {
+export function PrecioGrande({
+  etiqueta,
+  valor,
+  antes,
+  onCambiar,
+}: {
+  etiqueta: string
+  valor?: number
+  antes?: number
+  onCambiar: (n: number) => void
+}) {
   const { t } = useHabla()
   const [escrito, setEscrito] = useState<string | null>(null)
   const texto = escrito ?? (typeof valor === 'number' ? cifra(valor) : '')
@@ -205,7 +220,13 @@ export function PrecioGrande({ etiqueta, valor, antes, onCambiar }: { etiqueta: 
   const cambiado = typeof antes === 'number' && antes !== valor
   return (
     <div className="precio-grande">
-      <MasMenos menos={t('{0}: 50 céntimos menos', etiqueta)} mas={t('{0}: 50 céntimos más', etiqueta)} onMenos={() => sumar(-PASO)} onMas={() => sumar(PASO)} sinMenos={!valor}>
+      <MasMenos
+        menos={t('{0}: 50 céntimos menos', etiqueta)}
+        mas={t('{0}: 50 céntimos más', etiqueta)}
+        onMenos={() => sumar(-PASO)}
+        onMas={() => sumar(PASO)}
+        sinMenos={!valor}
+      >
         <label className="pildora" style={{ '--cifras': Math.max(1, texto.length) } as CSSProperties}>
           <span className="solo-lector">{t('{0}, en euros', etiqueta)}</span>
           {/* El hueco mide lo mismo que lo escrito: así el € va siempre pegado. */}
@@ -241,7 +262,19 @@ export function PrecioGrande({ etiqueta, valor, antes, onCambiar }: { etiqueta: 
 const minutos = (h: string) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3))
 
 /** Una hora con «− +» de media en media hora. Tocando la hora sale la lista entera. */
-export function Hora({ etiqueta, valor, desde, hasta, onCambiar }: { etiqueta: string; valor: string; desde?: string; hasta?: string; onCambiar: (h: string) => void }) {
+export function Hora({
+  etiqueta,
+  valor,
+  desde,
+  hasta,
+  onCambiar,
+}: {
+  etiqueta: string
+  valor: string
+  desde?: string
+  hasta?: string
+  onCambiar: (h: string) => void
+}) {
   const { t } = useHabla()
   const vale = (h: string) => (!desde || h > desde) && (!hasta || h < hasta)
   const lista = [...new Set([...HORAS, valor])].filter((h) => h === valor || vale(h)).sort()
@@ -256,8 +289,20 @@ export function Hora({ etiqueta, valor, desde, hasta, onCambiar }: { etiqueta: s
       <span className="hora-nombre" aria-hidden="true">
         {etiqueta}
       </span>
-      <MasMenos menos={t('{0} media hora antes', etiqueta)} mas={t('{0} media hora después', etiqueta)} onMenos={() => mover(-30)} onMas={() => mover(30)} sinMenos={lista[0] === valor} sinMas={lista.at(-1) === valor}>
-        <select className="valor" aria-label={etiqueta} value={valor} onChange={(e) => onCambiar(e.currentTarget.value)}>
+      <MasMenos
+        menos={t('{0} media hora antes', etiqueta)}
+        mas={t('{0} media hora después', etiqueta)}
+        onMenos={() => mover(-30)}
+        onMas={() => mover(30)}
+        sinMenos={lista[0] === valor}
+        sinMas={lista.at(-1) === valor}
+      >
+        <select
+          className="valor"
+          aria-label={etiqueta}
+          value={valor}
+          onChange={(e) => onCambiar(e.currentTarget.value)}
+        >
           {lista.map((h) => (
             <option key={h}>{h}</option>
           ))}
@@ -276,7 +321,19 @@ interface Opcion<T extends string> {
 }
 
 /** Dos o tres opciones grandes, siempre a la vista. */
-export function Elegir<T extends string>({ titulo, opciones, valor, onElegir, enFila }: { titulo: string; opciones: Opcion<T>[]; valor: T; onElegir: (v: T) => void; enFila?: boolean }) {
+export function Elegir<T extends string>({
+  titulo,
+  opciones,
+  valor,
+  onElegir,
+  enFila,
+}: {
+  titulo: string
+  opciones: Opcion<T>[]
+  valor: T
+  onElegir: (v: T) => void
+  enFila?: boolean
+}) {
   const grupo = useId()
   return (
     <fieldset className="elegir" data-en-fila={enFila || undefined}>
@@ -297,15 +354,44 @@ export function Elegir<T extends string>({ titulo, opciones, valor, onElegir, en
 }
 
 /** Fichas que se encienden y se apagan: alérgenos, días, motivos. */
-export function Ficha({ encendida, fija, onCambiar, children, etiqueta }: { encendida: boolean; fija?: boolean; onCambiar: () => void; children: ReactNode; etiqueta?: string }) {
+export function Ficha({
+  encendida,
+  fija,
+  onCambiar,
+  children,
+  etiqueta,
+}: {
+  encendida: boolean
+  fija?: boolean
+  onCambiar: () => void
+  children: ReactNode
+  etiqueta?: string
+}) {
   return (
-    <button type="button" className="ficha" aria-pressed={encendida} aria-label={etiqueta} disabled={fija} onClick={onCambiar}>
+    <button
+      type="button"
+      className="ficha"
+      aria-pressed={encendida}
+      aria-label={etiqueta}
+      disabled={fija}
+      onClick={onCambiar}
+    >
       {children}
     </button>
   )
 }
 
-export function BotonConIcono({ icono, children, onClick, pulsado }: { icono: NombreIcono; children: ReactNode; onClick: () => void; pulsado?: boolean }) {
+export function BotonConIcono({
+  icono,
+  children,
+  onClick,
+  pulsado,
+}: {
+  icono: NombreIcono
+  children: ReactNode
+  onClick: () => void
+  pulsado?: boolean
+}) {
   return (
     <button type="button" className="boton suave" aria-pressed={pulsado} onClick={onClick}>
       <Icono de={icono} />
@@ -343,7 +429,8 @@ export function FranjaPublicar({ onVer, onPlato }: { onVer: () => void; onPlato:
           <p>
             {envio.fase === 'esperando' && (
               <>
-                <b>{t(envio.deshecho ? 'Deshecho.' : 'Publicado.')}</b> {t('La web se está actualizando, tarda medio minuto.')}
+                <b>{t(envio.deshecho ? 'Deshecho.' : 'Publicado.')}</b>{' '}
+                {t('La web se está actualizando, tarda un minuto más o menos.')}
               </>
             )}
             {envio.fase === 'hecho' && <b>{t(envio.deshecho ? 'La web está como antes.' : 'Ya está en la web.')}</b>}
@@ -361,7 +448,12 @@ export function FranjaPublicar({ onVer, onPlato }: { onVer: () => void; onPlato:
               </button>
             )}
             {envio.fase !== 'esperando' && (
-              <button type="button" className="redondo pequeno" aria-label={t('Cerrar el aviso')} onClick={() => tienda.cerrarAviso()}>
+              <button
+                type="button"
+                className="redondo pequeno"
+                aria-label={t('Cerrar el aviso')}
+                onClick={() => tienda.cerrarAviso()}
+              >
                 <Icono de="cerrar" />
               </button>
             )}

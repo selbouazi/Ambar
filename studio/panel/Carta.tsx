@@ -14,7 +14,15 @@ const encuadre = (p: Plato) => {
 
 // ── La carta, como la ve el cliente ────────────────────────────────────────
 
-export function Carta({ activa, onActiva, onPlato }: { activa?: string; onActiva: (id: string) => void; onPlato: (clave: string) => void }) {
+export function Carta({
+  activa,
+  onActiva,
+  onPlato,
+}: {
+  activa?: string
+  onActiva: (id: string) => void
+  onPlato: (clave: string) => void
+}) {
   const tienda = useTienda()
   const { t } = useHabla()
   const { borrador } = useContenido()
@@ -35,7 +43,12 @@ export function Carta({ activa, onActiva, onPlato }: { activa?: string; onActiva
         <ul>
           {secciones.map((s) => (
             <li key={s._id}>
-              <button type="button" ref={s === actual ? redonda : undefined} aria-current={s === actual || undefined} onClick={() => onActiva(s._id)}>
+              <button
+                type="button"
+                ref={s === actual ? redonda : undefined}
+                aria-current={s === actual || undefined}
+                onClick={() => onActiva(s._id)}
+              >
                 <Retrato seccion={s} />
                 <bdi>{s.nombre}</bdi>
               </button>
@@ -77,7 +90,11 @@ function Retrato({ seccion }: { seccion: Seccion }) {
   const tienda = useTienda()
   const plato = seccion.platos?.find((p) => p.foto && !p.oculto) ?? seccion.platos?.find((p) => p.foto)
   const url = tienda.urlFoto(plato?.foto, 160)
-  return <span className="retrato">{url && plato ? <img src={url} alt="" style={encuadre(plato)} /> : <Icono de="cubiertos" />}</span>
+  return (
+    <span className="retrato">
+      {url && plato ? <img src={url} alt="" style={encuadre(plato)} /> : <Icono de="cubiertos" />}
+    </span>
+  )
 }
 
 function Tarjeta({ plato, onAbrir }: { plato: Plato; onAbrir: () => void }) {
@@ -88,7 +105,13 @@ function Tarjeta({ plato, onAbrir }: { plato: Plato; onAbrir: () => void }) {
   const url = tienda.urlFoto(plato.foto, 480)
   return (
     <li>
-      <button type="button" className="tarjeta" data-cambiado={cambiado || undefined} data-escondido={plato.oculto || undefined} onClick={onAbrir}>
+      <button
+        type="button"
+        className="tarjeta"
+        data-cambiado={cambiado || undefined}
+        data-escondido={plato.oculto || undefined}
+        onClick={onAbrir}
+      >
         <span className="marco">
           {url ? (
             <img src={url} alt="" loading="lazy" style={encuadre(plato)} />
@@ -99,11 +122,6 @@ function Tarjeta({ plato, onAbrir }: { plato: Plato; onAbrir: () => void }) {
             </span>
           )}
           {plato.oculto && <span className="cartel">{t('Escondido')}</span>}
-          {!plato.oculto && plato.foto && plato.fotoPorConfirmar && (
-            <span className="duda" title={t('Foto por confirmar')}>
-              ?
-            </span>
-          )}
         </span>
         <span className="nombre">
           <bdi>{plato.nombre || t('Sin nombre')}</bdi>
@@ -158,7 +176,15 @@ export function HojaPlato({ clave, onCerrar }: { clave: string; onCerrar: () => 
   const nombre = (
     <label className="campo">
       {t('Nombre')}
-      <input type="text" dir="auto" value={plato.nombre ?? ''} autoComplete="off" enterKeyHint="done" placeholder={t('Por ejemplo, Taco de cordero')} onChange={(e) => escribir('nombre', e.target.value)} />
+      <input
+        type="text"
+        dir="auto"
+        value={plato.nombre ?? ''}
+        autoComplete="off"
+        enterKeyHint="done"
+        placeholder={t('Por ejemplo, Taco de cordero')}
+        onChange={(e) => escribir('nombre', e.target.value)}
+      />
     </label>
   )
 
@@ -190,7 +216,13 @@ export function HojaPlato({ clave, onCerrar }: { clave: string; onCerrar: () => 
               {!esNuevo && nombre}
               <label className="campo">
                 {t('Descripción')}
-                <textarea rows={2} dir="auto" value={plato.descripcion ?? ''} placeholder={t('Qué lleva, en una frase')} onChange={(e) => escribir('descripcion', e.target.value)} />
+                <textarea
+                  rows={2}
+                  dir="auto"
+                  value={plato.descripcion ?? ''}
+                  placeholder={t('Qué lleva, en una frase')}
+                  onChange={(e) => escribir('descripcion', e.target.value)}
+                />
               </label>
               <fieldset className="fichas">
                 <legend>{t('Alérgenos que lleva')}</legend>
@@ -198,7 +230,18 @@ export function HojaPlato({ clave, onCerrar }: { clave: string; onCerrar: () => 
                   {ALERGENOS.map(({ value }) => {
                     const lleva = plato.alergenos?.includes(value) ?? false
                     return (
-                      <Ficha key={value} encendida={lleva} onCambiar={() => cambiar((p) => void (p.alergenos = lleva ? p.alergenos?.filter((a) => a !== value) : [...(p.alergenos ?? []), value]))}>
+                      <Ficha
+                        key={value}
+                        encendida={lleva}
+                        onCambiar={() =>
+                          cambiar(
+                            (p) =>
+                              void (p.alergenos = lleva
+                                ? p.alergenos?.filter((a) => a !== value)
+                                : [...(p.alergenos ?? []), value]),
+                          )
+                        }
+                      >
                         {titulo(alergeno(value))}
                       </Ficha>
                     )
@@ -224,7 +267,15 @@ export function HojaPlato({ clave, onCerrar }: { clave: string; onCerrar: () => 
   )
 }
 
-function Precios({ plato, antes, onCambiar }: { plato: Plato; antes?: Plato; onCambiar: (receta: (p: Plato) => void) => void }) {
+function Precios({
+  plato,
+  antes,
+  onCambiar,
+}: {
+  plato: Plato
+  antes?: Plato
+  onCambiar: (receta: (p: Plato) => void) => void
+}) {
   const { t } = useHabla()
   if (plato.variantes?.length) {
     return (
@@ -265,7 +316,11 @@ function Precios({ plato, antes, onCambiar }: { plato: Plato; antes?: Plato; onC
             })
           }
         />
-        {plato.consultar && <p className="ayuda">{t('Ahora en la web pone «Consultar». En cuanto pongas un precio, saldrá el precio.')}</p>}
+        {plato.consultar && (
+          <p className="ayuda">
+            {t('Ahora en la web pone «Consultar». En cuanto pongas un precio, saldrá el precio.')}
+          </p>
+        )}
       </div>
     </div>
   )
@@ -322,7 +377,11 @@ function FotoDelPlato({ plato }: { plato: Plato }) {
     tienda.cambiarPlato(plato._key, (p) => {
       if (!p.foto) return
       const c = centroDe(p.foto)
-      p.foto = conCentro(p.foto, holgura.x > 1 ? limite(c.x - (dx / holgura.x) * 100) : c.x, holgura.y > 1 ? limite(c.y - (dy / holgura.y) * 100) : c.y)
+      p.foto = conCentro(
+        p.foto,
+        holgura.x > 1 ? limite(c.x - (dx / holgura.x) * 100) : c.x,
+        holgura.y > 1 ? limite(c.y - (dy / holgura.y) * 100) : c.y,
+      )
     })
   }
 
@@ -368,12 +427,25 @@ function FotoDelPlato({ plato }: { plato: Plato }) {
       </div>
       <div className="foto-botones">
         <label className="boton suave">
-          <input type="file" accept="image/*" capture="environment" className="solo-lector" disabled={Boolean(subiendo)} onChange={(e) => void elegida(e)} />
+          <input
+            type="file"
+            accept="image/*"
+            capture="environment"
+            className="solo-lector"
+            disabled={Boolean(subiendo)}
+            onChange={(e) => void elegida(e)}
+          />
           <Icono de="camara" />
           {t('Hacer foto')}
         </label>
         <label className="boton suave">
-          <input type="file" accept="image/*" className="solo-lector" disabled={Boolean(subiendo)} onChange={(e) => void elegida(e)} />
+          <input
+            type="file"
+            accept="image/*"
+            className="solo-lector"
+            disabled={Boolean(subiendo)}
+            onChange={(e) => void elegida(e)}
+          />
           <Icono de="galeria" />
           {t('Del móvil')}
         </label>

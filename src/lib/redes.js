@@ -43,7 +43,8 @@ export const REDES = [
 const RED = Object.fromEntries(REDES.map((red) => [red.id, red]))
 
 /** Páginas de Facebook sin nombre de usuario: se guarda su camino tal cual. */
-const FACEBOOK_SIN_NOMBRE = /^(profile\.php\?id=\d{5,20}|share\/[\w-]{4,40}|(p|people|pages)\/[\w.%-]{1,120}(\/\d{5,20})?)$/i
+const FACEBOOK_SIN_NOMBRE =
+  /^(profile\.php\?id=\d{5,20}|share\/[\w-]{4,40}|(p|people|pages)\/[\w.%-]{1,120}(\/\d{5,20})?)$/i
 
 /**
  * Lo que puede estar mal, con su texto para la web y para el modo avanzado. El
@@ -65,7 +66,9 @@ const esDe = (host, red) => red.dominios.some((d) => host === d || host.endsWith
 /** ¿Es un enlace? «ambar.es» puede ser un usuario; «instagram.com» o algo con barras, no. */
 function comoEnlace(texto) {
   const sinArroba = texto.replace(/^@/, '')
-  const conocida = REDES.some((red) => red.dominios.some((d) => new RegExp(`^([\\w-]+\\.)*${d.replace('.', '\\.')}(/|\\?|$)`, 'i').test(sinArroba)))
+  const conocida = REDES.some((red) =>
+    red.dominios.some((d) => new RegExp(`^([\\w-]+\\.)*${d.replace('.', '\\.')}(/|\\?|$)`, 'i').test(sinArroba)),
+  )
   if (!/^https?:\/\//i.test(texto) && !texto.includes('/') && !conocida) return null
   try {
     return new URL(/^https?:\/\//i.test(texto) ? texto : `https://${sinArroba}`)

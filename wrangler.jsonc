@@ -1,0 +1,18 @@
+{
+  // Cómo publica Cloudflare la web. `npm run build` la monta en dist/ y
+  // `npx wrangler deploy` la sube: lo hace Cloudflare solo con cada push a main
+  // y cada vez que se publica algo en el panel.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "web",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-12-17",
+  "send_metrics": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // /carta sirve carta.html, y /carta/ y /carta.html llevan a /carta.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"],
+  },
+}

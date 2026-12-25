@@ -1,4 +1,3 @@
-import Reveal from './Reveal'
 import Photo from './Photo'
 import { StarMotif, StarPattern } from './Ornament'
 import { formatPrice, priceOf } from '../data/menu'
@@ -7,16 +6,16 @@ import { hasPhoto } from '../data/photos'
 import { platosAr } from '../data/ui.ar'
 import { useLang, useT } from '../i18n'
 
-const TAG_LABEL = {
+/** Etiquetas que se enseñan. «a-consultar» no está: ya lo dice el precio. */
+const ETIQUETAS = {
   'solo-viernes': ['Solo viernes', 'Només divendres'],
   'menu-2': ['Menú +2 €', 'Menú +2 €'],
   'por-persona': ['Por persona', 'Per persona'],
-  'a-consultar': ['A consultar', 'A consultar'],
 }
 
-function Tags({ tags }) {
+function Tags({ tags = [] }) {
   const t = useT()
-  const visible = (tags || []).filter((tag) => tag !== 'a-consultar')
+  const visible = tags.filter((tag) => ETIQUETAS[tag])
   if (!visible.length) return null
   return (
     <span className="flex flex-wrap gap-1.5">
@@ -25,7 +24,7 @@ function Tags({ tags }) {
           key={tag}
           className="whitespace-nowrap rounded-full bg-amber-400 px-2.5 py-0.5 text-[12px] font-semibold text-terra-900"
         >
-          {TAG_LABEL[tag] ? t(...TAG_LABEL[tag]) : tag}
+          {t(...ETIQUETAS[tag])}
         </span>
       ))}
     </span>
@@ -55,8 +54,14 @@ const AZULEJOS = [
 function SinFoto({ index }) {
   const a = AZULEJOS[index % AZULEJOS.length]
   return (
-    <div aria-hidden="true" className={`relative flex aspect-[4/3] items-center justify-center overflow-hidden ${a.fondo}`}>
-      <StarPattern className={`pointer-events-none absolute inset-0 h-full w-full opacity-[0.16] ${a.trama}`} tile={a.tile} />
+    <div
+      aria-hidden="true"
+      className={`relative flex aspect-[4/3] items-center justify-center overflow-hidden ${a.fondo}`}
+    >
+      <StarPattern
+        className={`pointer-events-none absolute inset-0 h-full w-full opacity-[0.16] ${a.trama}`}
+        tile={a.tile}
+      />
       <span className={`relative grid h-20 w-20 place-items-center rounded-full border border-current ${a.estrella}`}>
         <StarMotif className="h-11 w-11" filled />
       </span>
@@ -78,25 +83,12 @@ function DishCard({ item, index }) {
   return (
     <li className="sube flex flex-col overflow-hidden rounded-[6px] border border-terra-700/15 bg-paper shadow-carta">
       {conFoto ? (
-        <div className="relative">
-          <Photo
-            photoKey={item.photo}
-            alt=""
-            ratio="4/3"
-            sizes="(min-width: 1024px) 18rem, (min-width: 640px) 30vw, 46vw"
-          />
-          {item.photoPending && (
-            <span className="absolute inset-0 grid place-items-center bg-terra-900/35">
-              <span
-                aria-hidden="true"
-                className="grid h-16 w-16 place-items-center rounded-full bg-amber-400 font-display text-[2.5rem] leading-none text-terra-900 sm:h-20 sm:w-20 sm:text-[3rem]"
-              >
-                ?
-              </span>
-              <span className="sr-only">{t('Foto por confirmar', 'Foto per confirmar')}</span>
-            </span>
-          )}
-        </div>
+        <Photo
+          photoKey={item.photo}
+          alt=""
+          ratio="4/3"
+          sizes="(min-width: 1024px) 18rem, (min-width: 640px) 30vw, 46vw"
+        />
       ) : (
         <SinFoto index={index} />
       )}
@@ -124,13 +116,14 @@ function DishCard({ item, index }) {
   )
 }
 
-/** Una categoría de la carta: cabecera con adorno y cada plato en su tarjeta, con foto y precio. */
-export default function MenuCategory({ category, headingId }) {
+/** Una sección de la carta: título con adorno y cada plato en su tarjeta, con foto y precio. */
+export default function MenuCategory({ category }) {
   const t = useT()
   const lang = useLang()
+  const headingId = `${category.id}-titulo`
   return (
     <section id={category.id} aria-labelledby={headingId} className="scroll-mt-40">
-      <Reveal>
+      <div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <StarMotif className="h-6 w-6 shrink-0 text-terra-700" filled />
           <h2
@@ -152,7 +145,7 @@ export default function MenuCategory({ category, headingId }) {
           <StarMotif className="h-3 w-3" />
           <span className="h-px flex-1 bg-terra-700/20" />
         </div>
-      </Reveal>
+      </div>
 
       {(category.intro || category.note || category.menuExtra) && (
         <div className="mt-5 flex flex-wrap items-center gap-3 text-[15px] leading-relaxed text-ink-soft">

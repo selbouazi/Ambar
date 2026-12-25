@@ -18,7 +18,8 @@ const MOTIVOS = [
 
 const finDe = (d: DiaEspecial) => (d.hasta && d.desde && d.hasta > d.desde ? d.hasta : d.desde) ?? ''
 /** El día especial que toca en una fecha, si lo hay. */
-const especialDe = (c: Contenido, ymd: string) => c.local.diasEspeciales?.find((d) => d.desde && d.desde <= ymd && ymd <= finDe(d))
+const especialDe = (c: Contenido, ymd: string) =>
+  c.local.diasEspeciales?.find((d) => d.desde && d.desde <= ymd && ymd <= finDe(d))
 const mesDe = (ymd: string) => `${ymd.slice(0, 7)}-01`
 const otroMes = (mes: string, n: number) => {
   const total = Number(mes.slice(0, 4)) * 12 + Number(mes.slice(5, 7)) - 1 + n
@@ -33,7 +34,9 @@ export function Dias({ onFecha }: { onFecha: (ymd: string) => void }) {
   const [primero, ultimo] = [mes, sumarDias(otroMes(mes, 1), -1)]
   const huecos = DIAS.findIndex((d) => d.id === diaDeLaSemana(primero))
   const fechas = Array.from({ length: diasEntre(primero, ultimo) + 1 }, (_, i) => sumarDias(primero, i))
-  const proximos = (borrador.local.diasEspeciales ?? []).filter((d) => d.desde && finDe(d) >= deHoy).sort((a, b) => a.desde!.localeCompare(b.desde!))
+  const proximos = (borrador.local.diasEspeciales ?? [])
+    .filter((d) => d.desde && finDe(d) >= deHoy)
+    .sort((a, b) => a.desde!.localeCompare(b.desde!))
   const hoyCerrado = (() => {
     const e = especialDe(borrador, deHoy)
     return e ? estaCerrado(e, true) : estaCerrado(borrador.local.horario?.[diaDeLaSemana(deHoy)])
@@ -44,11 +47,22 @@ export function Dias({ onFecha }: { onFecha: (ymd: string) => void }) {
       <p className="nota">{t('Toca un día para cerrarlo o para ponerle otro horario.')}</p>
       <section className="calendario" aria-label={t('Calendario')}>
         <header>
-          <button type="button" className="redondo pequeno" aria-label={t('Mes anterior')} disabled={mes <= mesDe(deHoy)} onClick={() => setMes(otroMes(mes, -1))}>
+          <button
+            type="button"
+            className="redondo pequeno"
+            aria-label={t('Mes anterior')}
+            disabled={mes <= mesDe(deHoy)}
+            onClick={() => setMes(otroMes(mes, -1))}
+          >
             <Icono de="atras" />
           </button>
           <h2 aria-live="polite">{nombreMes(mes)}</h2>
-          <button type="button" className="redondo pequeno" aria-label={t('Mes siguiente')} onClick={() => setMes(otroMes(mes, 1))}>
+          <button
+            type="button"
+            className="redondo pequeno"
+            aria-label={t('Mes siguiente')}
+            onClick={() => setMes(otroMes(mes, 1))}
+          >
             <Icono de="adelante" />
           </button>
         </header>
@@ -61,7 +75,13 @@ export function Dias({ onFecha }: { onFecha: (ymd: string) => void }) {
           {fechas.map((f, i) => {
             const e = especialDe(borrador, f)
             const semanal = borrador.local.horario?.[diaDeLaSemana(f)]
-            const tipo = e ? (estaCerrado(e, true) ? 'cerrado' : 'distinto') : estaCerrado(semanal) ? 'siempre-cerrado' : 'abierto'
+            const tipo = e
+              ? estaCerrado(e, true)
+                ? 'cerrado'
+                : 'distinto'
+              : estaCerrado(semanal)
+                ? 'siempre-cerrado'
+                : 'abierto'
             const dice = e ? `${horasDe(e, true)}${e.motivo ? coma + motivoDe(e) : ''}` : horasDe(semanal)
             return (
               <button
@@ -83,7 +103,9 @@ export function Dias({ onFecha }: { onFecha: (ymd: string) => void }) {
         <ul className="leyenda">
           <li data-tipo="cerrado">{t('Cerrado')}</li>
           <li data-tipo="distinto">{t('Otro horario')}</li>
-          {DIAS.some((d) => estaCerrado(borrador.local.horario?.[d.id])) && <li data-tipo="siempre-cerrado">{t('Cierra cada semana')}</li>}
+          {DIAS.some((d) => estaCerrado(borrador.local.horario?.[d.id])) && (
+            <li data-tipo="siempre-cerrado">{t('Cierra cada semana')}</li>
+          )}
         </ul>
       </section>
 
@@ -102,7 +124,11 @@ export function Dias({ onFecha }: { onFecha: (ymd: string) => void }) {
           <ul>
             {proximos.map((d) => (
               <li key={d._key}>
-                <button type="button" data-cambiado={tocado(`dia:${d._key}`) || undefined} onClick={() => onFecha(d.desde! < deHoy ? deHoy : d.desde!)}>
+                <button
+                  type="button"
+                  data-cambiado={tocado(`dia:${d._key}`) || undefined}
+                  onClick={() => onFecha(d.desde! < deHoy ? deHoy : d.desde!)}
+                >
                   <b>{fechasDe(d)}</b>
                   <span>
                     {horasDe(d, true)}
@@ -139,7 +165,10 @@ export function HojaFecha({ fecha, onCerrar }: { fecha: string; onCerrar: () => 
   const hasta = dia ? finDe(dia) : fecha
   const largo = diasEntre(desde, hasta) + 1
   // Unas vacaciones no pueden pisar el siguiente día especial.
-  const tope = (borrador.local.diasEspeciales ?? []).filter((d) => d._key !== clave && d.desde && d.desde > desde).map((d) => d.desde!).sort()[0]
+  const tope = (borrador.local.diasEspeciales ?? [])
+    .filter((d) => d._key !== clave && d.desde && d.desde > desde)
+    .map((d) => d.desde!)
+    .sort()[0]
 
   const cambiar = (receta: (d: DiaEspecial) => void) =>
     tienda.cambiar((c) => {
@@ -150,7 +179,8 @@ export function HojaFecha({ fecha, onCerrar }: { fecha: string; onCerrar: () => 
     })
 
   const elegir = (t: Tipo) => {
-    if (t === 'normal') tienda.cambiar((c) => void (c.local.diasEspeciales = c.local.diasEspeciales?.filter((d) => d._key !== clave)))
+    if (t === 'normal')
+      tienda.cambiar((c) => void (c.local.diasEspeciales = c.local.diasEspeciales?.filter((d) => d._key !== clave)))
     else if (t === 'cerrado') cambiar((d) => void (d.cerrado = true))
     else
       cambiar((d) => {
@@ -176,7 +206,11 @@ export function HojaFecha({ fecha, onCerrar }: { fecha: string; onCerrar: () => 
     })
 
   return (
-    <Hoja titulo={largo > 1 ? t('Desde el {0}', fechaCorta(desde)) : fechaLarga(desde)} onCerrar={onCerrar} de={`dia:${clave}`}>
+    <Hoja
+      titulo={largo > 1 ? t('Desde el {0}', fechaCorta(desde)) : fechaLarga(desde)}
+      onCerrar={onCerrar}
+      de={`dia:${clave}`}
+    >
       <Elegir
         titulo={t(largo > 1 ? '¿Qué pasa esos días?' : '¿Qué pasa ese día?')}
         opciones={[
@@ -189,15 +223,32 @@ export function HojaFecha({ fecha, onCerrar }: { fecha: string; onCerrar: () => 
       />
       {tipo === 'distinto' && dia && (
         <div className="horas">
-          <Hora etiqueta={t('Abre')} valor={dia.abre!} hasta={dia.cierra} onCambiar={(v) => cambiar((d) => void (d.abre = v))} />
-          <Hora etiqueta={t('Cierra')} valor={dia.cierra!} desde={dia.abre} onCambiar={(v) => cambiar((d) => void (d.cierra = v))} />
+          <Hora
+            etiqueta={t('Abre')}
+            valor={dia.abre!}
+            hasta={dia.cierra}
+            onCambiar={(v) => cambiar((d) => void (d.abre = v))}
+          />
+          <Hora
+            etiqueta={t('Cierra')}
+            valor={dia.cierra!}
+            desde={dia.abre}
+            onCambiar={(v) => cambiar((d) => void (d.cierra = v))}
+          />
         </div>
       )}
       {tipo !== 'normal' && (
         <>
           <div className="hora">
             <span className="hora-nombre">{t('¿Hasta qué día?')}</span>
-            <MasMenos menos={t('Un día menos')} mas={t('Un día más')} sinMenos={largo <= 1} sinMas={Boolean(tope && sumarDias(hasta, 1) >= tope)} onMenos={() => alargar(-1)} onMas={() => alargar(1)}>
+            <MasMenos
+              menos={t('Un día menos')}
+              mas={t('Un día más')}
+              sinMenos={largo <= 1}
+              sinMas={Boolean(tope && sumarDias(hasta, 1) >= tope)}
+              onMenos={() => alargar(-1)}
+              onMas={() => alargar(1)}
+            >
               <output className="valor texto">
                 {largo === 1 ? t('Solo ese día') : fechaCorta(hasta)}
                 {largo > 1 && <small>{dias(largo)}</small>}
@@ -236,7 +287,16 @@ export function HojaFecha({ fecha, onCerrar }: { fecha: string; onCerrar: () => 
           {otro && (
             <label className="campo">
               {t('Escribe el motivo')}
-              <input type="text" dir="auto" value={dia?.motivo ?? ''} autoComplete="off" enterKeyHint="done" maxLength={60} placeholder={t('Por ejemplo, reforma')} onChange={(e) => ponerMotivo({ motivo: e.target.value })} />
+              <input
+                type="text"
+                dir="auto"
+                value={dia?.motivo ?? ''}
+                autoComplete="off"
+                enterKeyHint="done"
+                maxLength={60}
+                placeholder={t('Por ejemplo, reforma')}
+                onChange={(e) => ponerMotivo({ motivo: e.target.value })}
+              />
             </label>
           )}
         </>

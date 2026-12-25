@@ -1,0 +1,12 @@
+# El panel lee este archivo desde su propia dirección para saber si la web ya
+# lleva lo último que se ha publicado.
+/publicado.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-store
+
+# Las fotos ya vistas salen al momento de lo guardado en el móvil, y por detrás
+# se comprueba que siguen igual. No poner «immutable» ni un max-age largo: esta
+# regla también se aplica a los 404, y una foto pedida justo mientras se publica
+# se quedaría sin salir en ese móvil.
+/photos/gen/*
+  Cache-Control: public, max-age=0, stale-while-revalidate=31536000

@@ -1,0 +1,9 @@
+dist
+dist-ssr
+public
+package-lock.json
+studio/package-lock.json
+studio/dist
+studio/.sanity
+src/data/*.json
+*.md

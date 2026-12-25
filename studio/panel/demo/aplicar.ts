@@ -6,7 +6,9 @@ type Objeto = Record<string, unknown>
 
 /** «platos[_key=="x"].precio» → ['platos', {clave:'x'}, 'precio'] */
 const partir = (ruta: string) =>
-  [...ruta.matchAll(/\[_key=="([^"]+)"\]|\[(\d+)\]|([^.[\]]+)/g)].map(([, clave, indice, campo]) => (clave ? { clave } : indice ? Number(indice) : campo))
+  [...ruta.matchAll(/\[_key=="([^"]+)"\]|\[(\d+)\]|([^.[\]]+)/g)].map(([, clave, indice, campo]) =>
+    clave ? { clave } : indice ? Number(indice) : campo,
+  )
 
 type Paso = ReturnType<typeof partir>[number]
 const lugar = (donde: unknown, paso: Paso): string | number =>
@@ -19,7 +21,9 @@ function llegar(doc: unknown, pasos: Paso[]): Objeto {
 export function mutate(contenido: Contenido, mutaciones: Mutacion[], fecha: string): Contenido {
   const nuevo = structuredClone(contenido)
   for (const { patch } of mutaciones) {
-    const doc = (patch.id === 'local' ? nuevo.local : nuevo.secciones.find((s) => s._id === patch.id)) as unknown as Objeto
+    const doc = (patch.id === 'local'
+      ? nuevo.local
+      : nuevo.secciones.find((s) => s._id === patch.id)) as unknown as Objeto
     for (const [ruta, valor] of Object.entries(patch.set ?? {})) {
       const pasos = partir(ruta)
       const donde = llegar(doc, pasos.slice(0, -1))
@@ -29,7 +33,11 @@ export function mutate(contenido: Contenido, mutaciones: Mutacion[], fecha: stri
       const ruta = patch.insert.after ?? patch.insert.before!
       const pasos = partir(ruta)
       const lista = llegar(doc, pasos.slice(0, -1)) as unknown as unknown[]
-      lista.splice(Number(lugar(lista, pasos.at(-1)!)) + (patch.insert.after ? 1 : 0), 0, ...structuredClone(patch.insert.items))
+      lista.splice(
+        Number(lugar(lista, pasos.at(-1)!)) + (patch.insert.after ? 1 : 0),
+        0,
+        ...structuredClone(patch.insert.items),
+      )
     }
     for (const ruta of patch.unset ?? []) {
       const pasos = partir(ruta)

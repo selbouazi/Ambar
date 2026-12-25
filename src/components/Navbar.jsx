@@ -12,7 +12,8 @@ const NAV = [
   { to: '/resenas', label: 'Reseñas', ca: 'Ressenyes' },
 ]
 
-/** Banderas en SVG: los emojis de bandera no se ven en Windows y la senyera no existe como emoji. */
+// Banderas en SVG: los emojis de bandera no se ven en Windows y la senyera no existe como emoji.
+
 function BanderaEs() {
   return (
     <svg viewBox="0 0 30 20" className="h-full w-full" aria-hidden="true">
@@ -33,7 +34,6 @@ function BanderaCa() {
   )
 }
 
-/** Marruecos, la cocina de la casa: campo rojo y estrella verde de cinco puntas. */
 function BanderaMa() {
   return (
     <svg viewBox="0 0 30 20" className="h-full w-full" aria-hidden="true">
@@ -56,21 +56,20 @@ const IDIOMAS = [
 ]
 
 /**
- * Cambio de idioma con banderas: España lleva al castellano, la senyera al
- * catalán y Marruecos al árabe. Cada una es un enlace normal a la misma página en ese idioma, con
- * hreflang y lang; la del idioma actual queda marcada con aria-current.
+ * Cambio de idioma. Cada bandera es un enlace normal a la misma página en ese
+ * idioma; desde las páginas legales, que solo están en castellano, lleva a la portada.
  */
-function LangSwitch({ className = '' }) {
+function LangSwitch() {
   const lang = useLang()
   const { pathname, hash } = useLocation()
   const base = stripLang(pathname)
   const soloEs = esSoloEs(base)
   return (
-    <div className={`flex items-center ${className}`}>
+    <div className="flex items-center">
       {IDIOMAS.map(({ code, Bandera, nombre, titulo }) => {
         const activo = lang === code
-        const destino = code !== 'es' && soloEs ? '/' : base
-        const href = localizePath(destino, code) + (code !== 'es' && soloEs ? '' : hash)
+        const sinTraducir = soloEs && code !== 'es'
+        const href = sinTraducir ? localizePath('/', code) : localizePath(base, code) + hash
         return (
           <Link
             key={code}
@@ -125,9 +124,9 @@ export default function Navbar() {
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
 
-    const firstLink = panelRef.current?.querySelector('a, button')
-    firstLink?.focus()
+    panelRef.current?.querySelector('a, button')?.focus()
 
+    // Con el menú abierto, el tabulador da la vuelta dentro de él.
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
         setOpen(false)
@@ -176,14 +175,15 @@ export default function Navbar() {
           {/* Con tres banderas, en pantallas de 320 px solo cabe el nombre. */}
           <LogoMark className="h-11 shrink-0 max-[359px]:hidden sm:h-12" alt="" />
           <span className="leading-none">
-            <Wordmark className="block text-[26px] sm:text-[29px]">Ambar</Wordmark>
-            <span className="mt-1 hidden text-[13px] font-medium text-ink-mute sm:block">
-              {copy.nav.subtitle}
-            </span>
+            <Wordmark className="block text-[26px] sm:text-[29px]" />
+            <span className="mt-1 hidden text-[13px] font-medium text-ink-mute sm:block">{copy.nav.subtitle}</span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label={t('Navegación principal', 'Navegació principal')}>
+        <nav
+          className="hidden items-center gap-7 lg:flex"
+          aria-label={t('Navegación principal', 'Navegació principal')}
+        >
           {NAV.map((item) => (
             <NavLink
               key={item.to}
@@ -245,7 +245,10 @@ export default function Navbar() {
           ref={panelRef}
           className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-cream-50 lg:hidden"
         >
-          <nav aria-label={t('Navegación móvil', 'Navegació mòbil')} className="mx-auto max-w-[86rem] px-5 py-8 sm:px-8">
+          <nav
+            aria-label={t('Navegación móvil', 'Navegació mòbil')}
+            className="mx-auto max-w-[86rem] px-5 py-8 sm:px-8"
+          >
             <ul className="space-y-1">
               {NAV.map((item) => (
                 <li key={item.to}>

@@ -1,63 +1,79 @@
 /**
- * Genera la imagen social (Open Graph) de 1200 × 630 a partir de un SVG.
+ * Hace la imagen que sale al compartir un enlace de la web (1200 × 630).
  *
  *   npm run og
  *
- * Dibuja la trama de estrella octogonal y el logotipo con los colores de la
- * marca. No usa fotografías de archivo.
+ * Es una página pequeña con las letras, los colores y las fotos de la web:
+ * Playwright la pinta y se guarda en `public/og.jpg`.
  */
 
-import { writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import path from 'node:path'
-import sharp from 'sharp'
+import { chromium } from 'playwright'
 
-const OUT = path.join(process.cwd(), 'public', 'og.png')
+const PUBLIC = path.join(process.cwd(), 'public')
 
-function star(cx, cy, outer, inner) {
-  const points = []
-  for (let i = 0; i < 16; i += 1) {
-    const radius = i % 2 === 0 ? outer : inner
-    const angle = (-90 + i * 22.5) * (Math.PI / 180)
-    points.push(`${(cx + radius * Math.cos(angle)).toFixed(1)},${(cy + radius * Math.sin(angle)).toFixed(1)}`)
+/** Un archivo de `public/` metido dentro de la propia página. */
+const dentro = async (archivo, tipo) =>
+  `data:${tipo};base64,${(await readFile(path.join(PUBLIC, archivo))).toString('base64')}`
+
+const [gloock, inter, comedor, tajine, cuscus] = await Promise.all([
+  dentro('fonts/gloock-latin.woff2', 'font/woff2'),
+  dentro('fonts/inter-normal.woff2', 'font/woff2'),
+  dentro('photos/hero-interior.jpg', 'image/jpeg'),
+  dentro('photos/tajine.jpg', 'image/jpeg'),
+  dentro('photos/cuscus.jpg', 'image/jpeg'),
+])
+
+const html = `<!doctype html>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: Gloock; src: url(${gloock}) format('woff2'); }
+  @font-face { font-family: Inter; font-weight: 400 600; src: url(${inter}) format('woff2'); }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    padding-inline-start: 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #f4e6cc;
+    font: 34px/1.35 Inter;
+    background: linear-gradient(to right, rgb(92 38 20 / 0.95), rgb(92 38 20 / 0.82) 55%, rgb(92 38 20 / 0.45)),
+      url(${comedor}) center / cover;
   }
-  return points.join(' ')
-}
+  h1 { font: 204px/0.86 Gloock; letter-spacing: -0.025em; margin-inline-start: -7px; }
+  p { margin-top: 44px; }
+  img { position: absolute; object-fit: cover; }
+  .tajine {
+    top: 48px;
+    right: 76px;
+    width: 392px;
+    height: 534px;
+    border-radius: 999px 999px 6px 6px;
+    box-shadow: 0 0 0 8px #e8a93f;
+  }
+  .cuscus {
+    right: 384px;
+    bottom: 66px;
+    width: 184px;
+    height: 184px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 7px #74301a, 0 18px 40px -12px rgb(0 0 0 / 0.5);
+  }
+</style>
+<h1>Ambar</h1>
+<p>Cocina marroquí halal<br />en El Vendrell</p>
+<img class="tajine" src="${tajine}" alt="" />
+<img class="cuscus" src="${cuscus}" alt="" />`
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <pattern id="z" width="130" height="130" patternUnits="userSpaceOnUse">
-      <g fill="none" stroke="#f4c816" stroke-width="1" opacity="0.11">
-        <polygon points="${star(65, 65, 46, 19)}" />
-        <polygon points="${star(0, 0, 9, 4)}" />
-        <polygon points="${star(130, 0, 9, 4)}" />
-        <polygon points="${star(0, 130, 9, 4)}" />
-        <polygon points="${star(130, 130, 9, 4)}" />
-      </g>
-    </pattern>
-  </defs>
-
-  <rect width="1200" height="630" fill="#070706" />
-  <rect width="1200" height="630" fill="url(#z)" />
-
-  <g transform="translate(104 108)">
-    <polygon points="${star(0, 0, 44, 18)}" fill="#f4c816" />
-    <circle r="16" fill="#070706" />
-    <circle r="7" fill="#f4c816" />
-  </g>
-
-  <text x="72" y="330" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-weight="900" font-size="190" fill="#fbf6e7" letter-spacing="-4">AMBAR</text>
-
-  <rect x="74" y="368" width="140" height="6" fill="#f4c816" />
-
-  <text x="74" y="428" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#fbf6e7">Cocina marroquí halal · El Vendrell</text>
-  <text x="74" y="474" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#ded2b6" opacity="0.8">Tajín · Cuscús los viernes · Marisco fresco · Parrilla</text>
-
-  <text x="74" y="566" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#f4c816">4,9 sobre 5 · 154 reseñas en Google</text>
-  <text x="1126" y="566" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#ded2b6" opacity="0.65">Ctra. de Valls, 70</text>
-</svg>`
-
-const png = await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer()
-await writeFile(OUT, png)
-console.log(`✓ public/og.png (${Math.round(png.length / 1024)} KB)`)
-
-/* Los iconos de iOS y PWA se generan con `npm run brand` desde el logo real. */
+const navegador = await chromium.launch()
+const pagina = await navegador.newPage({ viewport: { width: 1200, height: 630 } })
+await pagina.setContent(html, { waitUntil: 'load' })
+await pagina.evaluate(() => document.fonts.ready)
+await pagina.screenshot({ path: path.join(PUBLIC, 'og.jpg'), type: 'jpeg', quality: 84 })
+await navegador.close()
+console.log('✓ public/og.jpg')

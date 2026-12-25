@@ -24,10 +24,13 @@ export function puentePrueba(): Puente {
     clave: 'prueba',
     web: SITE_URL,
     // Las fotos subidas aquí no llegan a ningún sitio: al recargar la página ya no están.
-    urlFoto: (foto, ancho) => (/^image-[a-f0-9]{40}-/.test(foto.asset?._ref ?? '') ? direccionFoto(projectId, dataset, foto, ancho) : null),
+    urlFoto: (foto, ancho) =>
+      /^image-[a-f0-9]{40}-/.test(foto.asset?._ref ?? '') ? direccionFoto(projectId, dataset, foto, ancho) : null,
     async leer() {
       if (!datos) {
-        const respuesta = await fetch(`/sanity/v2025-02-19/data/query/${dataset}?perspective=published&query=${encodeURIComponent(CONSULTA)}`)
+        const respuesta = await fetch(
+          `/sanity/v2025-02-19/data/query/${dataset}?perspective=published&query=${encodeURIComponent(CONSULTA)}`,
+        )
         const { result } = (await respuesta.json()) as { result: Contenido }
         datos = { ...result, local: { redes: local.redes, ...result.local } }
       }

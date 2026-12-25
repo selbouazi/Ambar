@@ -1,16 +1,13 @@
-/**
- * Textos de la web en catalán. Misma forma que `copy.ts`.
- *
- * PENDIENTE: traducción hecha para la web; el titular (o alguien de la zona)
- * debe revisarla antes de darla por buena. No añade datos: dice lo mismo que
- * la versión en castellano.
- */
+/** Los textos de la web en catalán. */
 import { site, notaGoogle } from './site'
 import { resumenHorario } from '../lib/resumen-horario'
-import { menuItemCount } from './menu'
+import { preciosCuscus } from './menu'
+import { menuCa } from './menu.ca'
 import type { copy as CopyEs } from './copy'
 
-export const hoursSummaryCa = resumenHorario(site.hours, 'ca')
+const horario = resumenHorario(site.hours, 'ca')
+
+const cuscus = preciosCuscus(menuCa)
 
 export const copyCa: typeof CopyEs = {
   nav: {
@@ -18,18 +15,12 @@ export const copyCa: typeof CopyEs = {
   },
 
   hero: {
-    kicker: 'Cuina marroquina halal',
     lead: 'Restaurant halal al Vendrell: tagine, brasa, peix i cuscús els divendres.',
-    panelTitle: 'Halal, de la cuina a la taula',
-    panelText: 'Tagine a foc lent, cuscús els divendres, marisc fresc i brasa.',
   },
 
   historia: {
     title: 'Un racó marroquí, obert a tota la família',
-    description:
-      'Cuina de casa, racions generoses i un menjador tranquil i climatitzat a la carretera de Valls.',
     body: 'A Ambar es cuina com al Marroc: el tagine sense presses, el cuscús només els divendres i el peix fet al moment. Qui ve amb nens destaca l’ambient tranquil; qui ve amb amics, la música suau i les taules còmodes. I gairebé tothom hi torna.',
-    reserveNote: 'Si veniu en grup, truqueu abans i us guardem la taula.',
   },
 
   cartaDestacada: {
@@ -37,34 +28,10 @@ export const copyCa: typeof CopyEs = {
     description: 'Tres maneres de començar, amb els preus de la carta. La carta completa en té molts més.',
   },
 
-  couscous: {
-    title: 'Cuscús, els divendres',
-  },
-
   resenas: {
     title: 'Qui hi ve, hi torna',
     description: (nota: string = notaGoogle(), total: number = site.rating.count) =>
       `Opinions reals de la fitxa de Google. ${nota} sobre 5 amb ${total} ressenyes.`,
-  },
-
-  familias: {
-    title: 'Per venir en família, sense presses',
-    description:
-      'Un local tranquil i climatitzat, amb terrassa, menú infantil i racions abundants. El que més repeteixen els qui vénen amb nens.',
-    services: [
-      { icon: 'moon', label: 'Cuina halal' },
-      { icon: 'family', label: 'Menú infantil' },
-      { icon: 'delivery', label: 'Per emportar i a domicili' },
-      { icon: 'check', label: 'Servei a taula' },
-      { icon: 'wheelchair', label: 'Accés adaptat' },
-      { icon: 'car', label: 'Aparcament al carrer' },
-    ],
-  },
-
-  llegar: {
-    title: 'Com arribar-hi',
-    description:
-      'Som a la carretera de Valls, 70, al Vendrell. Hi ha places gratuïtes al carrer, tot i que a l’hora punta costa trobar lloc.',
   },
 
   cierre: {
@@ -78,8 +45,7 @@ export const copyCa: typeof CopyEs = {
   },
 
   footer: {
-    description:
-      'Cuina marroquina halal al Vendrell. Tagine, cuscús dels divendres, brasa, peix i marisc.',
+    description: 'Cuina marroquina halal al Vendrell. Tagine, cuscús dels divendres, brasa, peix i marisc.',
   },
 
   carta: {
@@ -88,19 +54,19 @@ export const copyCa: typeof CopyEs = {
     searchPlaceholder: 'Cerca a la carta: tagine, tacos, pizza…',
     empty: 'No trobem aquest plat. Truca’ns i et diem si el tenim avui.',
     footnotePrefix: 'Per als al·lèrgens, pregunta al personal. Comandes i reserves: ',
-    hoursNote: hoursSummaryCa,
+    hoursNote: horario,
     closingTitle: 'T’ho emportes o seus a menjar?',
     closingText: 'Hi ha servei al local, per emportar i a domicili.',
   },
 
   info: {
     lead: 'Tot el que és pràctic per a la teva visita: horari, com arribar-hi, on aparcar i què pots demanar. Si tens cap dubte, truca’ns.',
-    horarioDesc: hoursSummaryCa,
+    horarioDesc: horario,
     horarioNote: 'L’horari pot canviar els festius. Truca’ns si vens de lluny.',
     couscousTitle: 'Cuscús, només els divendres',
     couscousText: 'Es prepara aquell dia i se serveix mentre en quedi.',
-    llegarDesc:
-      'A la carretera de Valls, 70, amb places gratuïtes al carrer. A l’hora punta costa trobar lloc.',
+    llegarDesc: 'A la carretera de Valls, 70, amb places gratuïtes al carrer. A l’hora punta costa trobar lloc.',
+    parkingNote: 'Aparcament gratuït al carrer. A l’hora punta pot costar trobar plaça.',
     serviciosTitle: 'Què hi trobaràs',
     serviciosDesc: 'Serveis confirmats a la fitxa de Google del restaurant.',
     servicios: [
@@ -147,7 +113,8 @@ export const copyCa: typeof CopyEs = {
       },
       {
         question: 'I si tinc al·lèrgies o intoleràncies?',
-        answer: 'Digues-ho al personal abans de demanar, o truca al 666 05 55 26, i t’indicaran quins plats pots prendre.',
+        answer:
+          'Digues-ho al personal abans de demanar, o truca al 666 05 55 26, i t’indicaran quins plats pots prendre.',
       },
       {
         question: 'Cal reservar?',
@@ -167,7 +134,7 @@ export const copyCa: typeof CopyEs = {
       },
       {
         question: 'Quin dia hi ha cuscús?',
-        answer: 'Els divendres: de pollastre, 7 €; de vedella, 8 €.',
+        answer: cuscus ? `Els divendres: ${cuscus}.` : 'Els divendres.',
       },
       {
         question: 'On es pot aparcar?',
@@ -183,8 +150,7 @@ export const copyCa: typeof CopyEs = {
       },
       {
         question: 'Quin és l’horari?',
-        answer:
-          `${hoursSummaryCa} Els festius pot canviar; truca’ns al 666 05 55 26.`,
+        answer: `${horario} Els festius pot canviar; truca’ns al 666 05 55 26.`,
       },
     ],
   },
@@ -200,17 +166,6 @@ export const copyCa: typeof CopyEs = {
     closingText: 'Truca per reservar o demana per emportar.',
   },
 
-  // Les pàgines legals només són en castellà: aquests textos no s’usen en català.
-  legal: {
-    prices:
-      'Els preus de la carta són en euros i inclouen l’IVA. Poden variar segons la temporada o la disponibilitat de producte fresc; per als al·lèrgens, pregunta al personal.',
-    jurisdictionCity: site.address.city,
-    cookiesDescription:
-      'Aquest lloc no fa servir galetes publicitàries ni d’analítica. Només Google pot fer servir galetes si decideixes carregar el mapa.',
-    cookiesMap:
-      'el mapa no es carrega en obrir la pàgina. Només s’incrusta si prems «Carregar el mapa». En aquell moment Google pot instal·lar les seves galetes. Si no vols, fes servir el botó «Obrir a Google Maps», que obre una pestanya nova.',
-  },
-
   noMatch: {
     lead: `Potser l’enllaç ha canviat. Torna a l’inici, mira la carta o truca’ns: continuem a la carretera de Valls, 70, ${site.address.city}.`,
   },
@@ -218,8 +173,7 @@ export const copyCa: typeof CopyEs = {
   seo: {
     home: {
       title: 'Restaurant Halal Ambar · Cuina marroquina halal al Vendrell',
-      description:
-        `Restaurant halal al Vendrell: tagine, brasa, peix, cuscús els divendres i plats combinats. ${notaGoogle()} sobre 5 amb ${site.rating.count} ressenyes a Google.`,
+      description: `Restaurant halal al Vendrell: tagine, brasa, peix, cuscús els divendres i plats combinats. ${notaGoogle()} sobre 5 amb ${site.rating.count} ressenyes a Google.`,
     },
     carta: {
       title: 'La carta · Restaurant Halal Ambar, el Vendrell',
@@ -233,8 +187,7 @@ export const copyCa: typeof CopyEs = {
     },
     resenas: {
       title: 'Ressenyes · Restaurant Halal Ambar, el Vendrell',
-      description:
-        `Opinions de clients d’Ambar al Vendrell: ${notaGoogle()} sobre 5 amb ${site.rating.count} ressenyes a Google. Cuina marroquina halal, tagine i cuscús dels divendres.`,
+      description: `Opinions de clients d’Ambar al Vendrell: ${notaGoogle()} sobre 5 amb ${site.rating.count} ressenyes a Google. Cuina marroquina halal, tagine i cuscús dels divendres.`,
     },
     notFound: {
       title: 'Pàgina no trobada · Restaurant Halal Ambar',
@@ -242,6 +195,4 @@ export const copyCa: typeof CopyEs = {
         'La pàgina que busques no existeix. Torna a l’inici o consulta la carta del Restaurant Halal Ambar al Vendrell.',
     },
   },
-
-  menuCount: menuItemCount,
 }

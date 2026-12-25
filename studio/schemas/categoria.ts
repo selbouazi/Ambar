@@ -74,8 +74,20 @@ export const categoria = defineType({
       type: 'string',
       fieldset: 'traducciones',
     }),
-    defineField({ name: 'introCa', title: 'Texto de entrada en catalán', type: 'text', rows: 2, fieldset: 'traducciones' }),
-    defineField({ name: 'introAr', title: 'Texto de entrada en árabe', type: 'text', rows: 2, fieldset: 'traducciones' }),
+    defineField({
+      name: 'introCa',
+      title: 'Texto de entrada en catalán',
+      type: 'text',
+      rows: 2,
+      fieldset: 'traducciones',
+    }),
+    defineField({
+      name: 'introAr',
+      title: 'Texto de entrada en árabe',
+      type: 'text',
+      rows: 2,
+      fieldset: 'traducciones',
+    }),
   ],
   preview: {
     select: { title: 'nombre', platos: 'platos', orden: 'orden' },

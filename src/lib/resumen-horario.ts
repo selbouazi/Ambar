@@ -1,12 +1,16 @@
 /**
- * Textos del horario a partir de los datos (src/data/local.json), en los tres
- * idiomas. Cuando el dueño cambia el horario en el panel, todos los textos de
- * la web («Martes a domingo, de 12:30 a 24:00. Lunes cerrado.») cambian solos.
+ * Textos del horario, sacados de los datos y en los tres idiomas. Cuando el
+ * dueño cambia el horario en el panel, todas las frases de la web («Martes a
+ * domingo, de 12:30 a 24:00. Lunes cerrado.») cambian solas.
  */
-import type { DayKey } from '../data/site'
-
 export type Lang = 'es' | 'ca' | 'ar'
 
+export type DayKey = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday'
+
+/** La semana, empezando por el lunes. */
+export const WEEK: DayKey[] = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
+
+/** Horario de un día de la semana. Horas en HH:MM; «24:00» es medianoche. */
 export interface DaySchedule {
   key: DayKey
   closed: boolean
@@ -32,29 +36,32 @@ const NOMBRES: Record<Lang, string[]> = {
   ar: ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'],
 }
 
+export const nombreDia = (key: DayKey, lang: Lang = 'es') => NOMBRES[lang][WEEK.indexOf(key)]
+
 /** «ar-MA»: meses como se dicen en Marruecos y cifras 1, 2, 3. */
 export const LOCALE_FECHAS: Record<Lang, string> = { es: 'es-ES', ca: 'ca-ES', ar: 'ar-MA' }
 
-const mayus = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+export const mayus = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 /** «09:00» → «9:00» (en catalán, «9.00»). */
-export function hora(time: string | undefined, lang: Lang = 'es'): string {
+function hora(time: string | undefined, lang: Lang): string {
   if (!time) return ''
   const [h, m] = time.split(':')
   return `${Number(h)}${lang === 'ca' ? '.' : ':'}${m}`
 }
 
 /** «de 12:30 a 24:00» en cada idioma. */
-export function franja(opens: string | undefined, closes: string | undefined, lang: Lang = 'es'): string {
-  if (lang === 'ar') return `من ${hora(opens, lang)} إلى ${hora(closes, lang)}`
-  if (lang === 'ca') return `de ${hora(opens, lang)} a ${hora(closes, lang)} h`
-  return `de ${hora(opens, lang)} a ${hora(closes, lang)}`
+function franja(opens: string | undefined, closes: string | undefined, lang: Lang): string {
+  const de = hora(opens, lang)
+  const a = hora(closes, lang)
+  return { es: `de ${de} a ${a}`, ca: `de ${de} a ${a} h`, ar: `من ${de} إلى ${a}` }[lang]
 }
 
+/** «lunes, martes y jueves». */
 function lista(items: string[], lang: Lang): string {
   if (items.length < 2) return items.join('')
-  const y = lang === 'ar' ? ' و' : lang === 'ca' ? ' i ' : ' y '
-  return `${items.slice(0, -1).join(lang === 'ar' ? '، ' : ', ')}${y}${items[items.length - 1]}`
+  const [coma, y] = { es: [', ', ' y '], ca: [', ', ' i '], ar: ['، ', ' و'] }[lang]
+  return `${items.slice(0, -1).join(coma)}${y}${items[items.length - 1]}`
 }
 
 const igual = (a: DaySchedule, b: DaySchedule) =>
@@ -71,15 +78,17 @@ function tramos(dias: DaySchedule[]) {
   return out
 }
 
+/** «martes a domingo», «sábado y domingo» o «viernes». */
 function rango(desde: number, hasta: number, lang: Lang): string {
-  const n = NOMBRES[lang]
-  if (desde === hasta) return lang === 'ar' ? `يوم ${n[desde]}` : n[desde]
-  if (hasta === desde + 1) {
-    return lang === 'ar' ? `يومي ${n[desde]} و${n[hasta]}` : lista([n[desde], n[hasta]], lang)
-  }
-  if (lang === 'ar') return `من ${n[desde]} إلى ${n[hasta]}`
-  if (lang === 'ca') return `de ${n[desde]} a ${n[hasta]}`
-  return `${n[desde]} a ${n[hasta]}`
+  const primero = NOMBRES[lang][desde]
+  const ultimo = NOMBRES[lang][hasta]
+  if (desde === hasta) return lang === 'ar' ? `يوم ${primero}` : primero
+  if (hasta === desde + 1) return lang === 'ar' ? `يومي ${primero} و${ultimo}` : lista([primero, ultimo], lang)
+  return {
+    es: `${primero} a ${ultimo}`,
+    ca: `de ${primero} a ${ultimo}`,
+    ar: `من ${primero} إلى ${ultimo}`,
+  }[lang]
 }
 
 /**
@@ -88,23 +97,23 @@ function rango(desde: number, hasta: number, lang: Lang): string {
  */
 export function resumenHorario(dias: DaySchedule[], lang: Lang = 'es'): string {
   const abiertos = tramos(dias).filter((t) => !t.dia.closed)
-  const cerrados = dias.flatMap((d, i) => (d.closed ? [NOMBRES[lang][i]] : []))
   if (!abiertos.length) return { es: 'Cerrado de momento.', ca: 'Tancat de moment.', ar: 'مغلق حاليًا.' }[lang]
 
   const frases = abiertos.map((t) => {
-    const r = rango(t.desde, t.hasta, lang)
-    const f = franja(t.dia.opens, t.dia.closes, lang)
-    return lang === 'ar' ? `${r}، ${f}.` : `${mayus(r)}, ${f}.`
+    const cuando = rango(t.desde, t.hasta, lang)
+    return `${mayus(cuando)}${lang === 'ar' ? '،' : ','} ${franja(t.dia.opens, t.dia.closes, lang)}.`
   })
-  if (cerrados.length === 1) {
+
+  const cerrados = dias.flatMap((d, i) => (d.closed ? [NOMBRES[lang][i]] : []))
+  if (cerrados.length) {
+    const cuales = lista(cerrados, lang)
+    const uno = cerrados.length === 1
     frases.push(
-      lang === 'ar' ? `مغلق يوم ${cerrados[0]}.` : `${mayus(cerrados[0])} ${lang === 'ca' ? 'tancat' : 'cerrado'}.`,
-    )
-  } else if (cerrados.length > 1) {
-    frases.push(
-      lang === 'ar'
-        ? `مغلق أيام ${lista(cerrados, lang)}.`
-        : `${lang === 'ca' ? 'Tancat' : 'Cerrado'} ${lista(cerrados, lang)}.`,
+      {
+        es: uno ? `${mayus(cuales)} cerrado.` : `Cerrado ${cuales}.`,
+        ca: uno ? `${mayus(cuales)} tancat.` : `Tancat ${cuales}.`,
+        ar: uno ? `مغلق يوم ${cuales}.` : `مغلق أيام ${cuales}.`,
+      }[lang],
     )
   }
   return frases.join(' ')
@@ -112,20 +121,26 @@ export function resumenHorario(dias: DaySchedule[], lang: Lang = 'es'): string {
 
 const fecha = (ymd: string) => new Date(`${ymd}T12:00:00Z`)
 
+const formatoFecha = (lang: Lang) =>
+  new Intl.DateTimeFormat(LOCALE_FECHAS[lang], { day: 'numeric', month: 'long', timeZone: 'UTC' })
+
+/** «7 de enero», «7 de gener», «7 يناير». */
+export const fechaCorta = (ymd: string, lang: Lang = 'es') => formatoFecha(lang).format(fecha(ymd))
+
 /** «25 de diciembre: cerrado (Navidad).» o «31 de diciembre: de 12:30 a 18:00.» */
-export function textoDiaEspecial(d: SpecialDay, lang: Lang = 'es'): string {
-  const fmt = new Intl.DateTimeFormat(LOCALE_FECHAS[lang], { day: 'numeric', month: 'long', timeZone: 'UTC' })
-  const cuando = d.from === d.to ? fmt.format(fecha(d.from)) : fmt.formatRange(fecha(d.from), fecha(d.to))
-  const que = d.closed ? { es: 'cerrado', ca: 'tancat', ar: 'مغلق' }[lang] : franja(d.opens, d.closes, lang)
-  const motivo = d.reason?.[lang] || d.reason?.es
-  return `${lang === 'ar' ? cuando : mayus(cuando)}: ${que}${motivo ? ` (${motivo})` : ''}.`
+export function textoDiaEspecial(dia: SpecialDay, lang: Lang = 'es'): string {
+  const cuando =
+    dia.from === dia.to ? fechaCorta(dia.from, lang) : formatoFecha(lang).formatRange(fecha(dia.from), fecha(dia.to))
+  const que = dia.closed ? { es: 'cerrado', ca: 'tancat', ar: 'مغلق' }[lang] : franja(dia.opens, dia.closes, lang)
+  const motivo = dia.reason?.[lang] || dia.reason?.es
+  return `${mayus(cuando)}: ${que}${motivo ? ` (${motivo})` : ''}.`
 }
 
 /** «noviembre de 2026» en cada idioma. */
 export function mesYAno(ymd: string, lang: Lang = 'es'): string {
-  // En árabe, el mes como lo ha dicho siempre la web («نوفمبر 2026»), con cifras 1, 2, 3.
+  // En árabe, el mes como se escribe en árabe estándar («نوفمبر 2026»), con cifras 1, 2, 3.
   const locale = lang === 'ar' ? 'ar-u-nu-latn' : LOCALE_FECHAS[lang]
   const texto = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(fecha(ymd))
-  // En catalán Intl pone «novembre del 2026»; la web siempre ha dicho «novembre de 2026».
+  // Intl pone «novembre del 2026»; en la web se escribe «novembre de 2026».
   return lang === 'ca' ? texto.replace(' del ', ' de ') : texto
 }

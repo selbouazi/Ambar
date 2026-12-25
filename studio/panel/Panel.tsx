@@ -23,7 +23,13 @@ const PANTALLAS: { id: Pantalla; nombre: Frase; icono: NombreIcono; enLaWeb: str
 export const esPantalla = (v: unknown): v is Pantalla => PANTALLAS.some((p) => p.id === v)
 
 /** Lo que hay abierto encima de la pantalla. */
-type Abierto = { que: 'plato'; clave: string } | { que: 'dia'; dia: DiaId } | { que: 'fecha'; fecha: string } | { que: 'red'; id: string } | { que: 'cambios' } | null
+type Abierto =
+  | { que: 'plato'; clave: string }
+  | { que: 'dia'; dia: DiaId }
+  | { que: 'fecha'; fecha: string }
+  | { que: 'red'; id: string }
+  | { que: 'cambios' }
+  | null
 
 interface PanelProps {
   tienda: Tienda
@@ -56,7 +62,12 @@ export function Panel({ tienda, ...resto }: PanelProps) {
   )
 }
 
-function Dentro({ pantalla, onPantalla, onIdioma, extras = [] }: Omit<PanelProps, 'tienda'> & { onIdioma: (i: Idioma) => void }) {
+function Dentro({
+  pantalla,
+  onPantalla,
+  onIdioma,
+  extras = [],
+}: Omit<PanelProps, 'tienda'> & { onIdioma: (i: Idioma) => void }) {
   const tienda = useTienda()
   const { t, idioma, lang, dir } = useHabla()
   const { fase, cambios } = useEstado()
@@ -87,7 +98,12 @@ function Dentro({ pantalla, onPantalla, onIdioma, extras = [] }: Omit<PanelProps
         <header className="cabecera">
           <img src={logo} alt="" width="160" height="118" />
           <h1>{t(actual.nombre)}</h1>
-          <a href={`${tienda.puente.web}${actual.enLaWeb}`} target="_blank" rel="noopener noreferrer" aria-label={t('Ver la web')}>
+          <a
+            href={`${tienda.puente.web}${actual.enLaWeb}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t('Ver la web')}
+          >
             <span className="largo">{t('Ver la web')}</span>
             <span className="corto">{t('Web')}</span>
             <Icono de="fuera" lado={18} />
@@ -118,8 +134,16 @@ function Dentro({ pantalla, onPantalla, onIdioma, extras = [] }: Omit<PanelProps
           )}
           {fase === 'listo' && (
             <>
-              {pantalla === 'carta' && <Carta activa={seccion} onActiva={setSeccion} onPlato={(clave) => setAbierto({ que: 'plato', clave })} />}
-              {pantalla === 'horario' && <Horario onDia={(dia) => setAbierto({ que: 'dia', dia })} onDias={() => onPantalla('dias')} />}
+              {pantalla === 'carta' && (
+                <Carta
+                  activa={seccion}
+                  onActiva={setSeccion}
+                  onPlato={(clave) => setAbierto({ que: 'plato', clave })}
+                />
+              )}
+              {pantalla === 'horario' && (
+                <Horario onDia={(dia) => setAbierto({ que: 'dia', dia })} onDias={() => onPantalla('dias')} />
+              )}
               {pantalla === 'dias' && <Dias onFecha={(fecha) => setAbierto({ que: 'fecha', fecha })} />}
               {pantalla === 'redes' && <Redes onRed={(id) => setAbierto({ que: 'red', id })} />}
             </>
@@ -136,10 +160,18 @@ function Dentro({ pantalla, onPantalla, onIdioma, extras = [] }: Omit<PanelProps
         )}
       </div>
 
-      <FranjaPublicar onVer={() => setAbierto({ que: 'cambios' })} onPlato={(clave) => setAbierto({ que: 'plato', clave })} />
+      <FranjaPublicar
+        onVer={() => setAbierto({ que: 'cambios' })}
+        onPlato={(clave) => setAbierto({ que: 'plato', clave })}
+      />
       <nav className="pestanas" aria-label={t('Partes del panel')}>
         {PANTALLAS.map((p) => (
-          <button key={p.id} type="button" aria-current={p.id === pantalla ? 'page' : undefined} onClick={() => onPantalla(p.id)}>
+          <button
+            key={p.id}
+            type="button"
+            aria-current={p.id === pantalla ? 'page' : undefined}
+            onClick={() => onPantalla(p.id)}
+          >
             <span>
               <Icono de={p.icono} lado={26} />
             </span>

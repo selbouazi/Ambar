@@ -5,7 +5,7 @@ import { site } from '../data/site'
 /**
  * Nota, número de reseñas y tres reseñas de Google.
  *
- * En el navegador se piden en directo a /api/resenas, una función de Vercel
+ * En el navegador se piden en directo a /api/resenas (worker/index.js),
  * que guarda la clave de Google. Mientras llegan, y si no llegan, se ve la
  * copia escrita a mano (src/data/google.json y las reseñas de site.ts): es lo
  * que trae el HTML generado al compilar, así que nada salta al cargar.

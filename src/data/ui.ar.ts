@@ -1,7 +1,7 @@
 /**
  * Textos sueltos de la interfaz en árabe, por su original en castellano:
  * `t('Llamar', 'Trucar')` busca aquí 'Llamar'. Si falta uno, sale en
- * castellano. PENDIENTE: revisión del árabe por el titular.
+ * castellano.
  */
 export const uiAr: Record<string, string> = {
   // Navegación
@@ -61,16 +61,11 @@ export const uiAr: Record<string, string> = {
   // Horario
   Horario: 'أوقات العمل',
   'Abierto ahora, cierra a las 24:00': 'مفتوح الآن، نغلق في 24:00',
-  'En festivos el horario puede cambiar. Llámanos si vienes desde lejos.':
-    'قد تتغيّر الأوقات في أيام العطل. اتصل بنا إن كنت قادمًا من بعيد.',
   'Horario semanal de': 'أوقات العمل الأسبوعية لـ',
   hoy: 'اليوم',
   Cerrado: 'مغلق',
   De: 'من',
   a: 'إلى',
-  'Desde las': 'ابتداءً من',
-  'cierre por confirmar': 'وقت الإغلاق غير مؤكد',
-  'Por confirmar': 'غير مؤكد',
   'Solo los viernes.': 'يوم الجمعة فقط.',
   'Se prepara ese día y se sirve mientras dure la olla.': 'نحضّره في ذلك اليوم ونقدّمه حتى نفاد الكمية.',
 
@@ -81,10 +76,8 @@ export const uiAr: Record<string, string> = {
   Limpiar: 'مسح',
   'No hay platos que coincidan. Prueba con otra palabra.': 'لا توجد أطباق مطابقة. جرّب كلمة أخرى.',
   'Solo viernes': 'الجمعة فقط',
-  'Foto por confirmar': 'صورة في انتظار التأكيد',
   'Menú +2 €': 'وجبة بزيادة 2 €',
   'Por persona': 'للشخص الواحد',
-  'A consultar': 'اسأل عن السعر',
 
   // El local
   'Todo lo práctico': 'كل ما يهمّك لزيارتك',
@@ -102,15 +95,13 @@ export const uiAr: Record<string, string> = {
   'Reseña de Google': 'تقييم من Google',
   'Resumen de Google': 'ملخّص Google',
 
-  // Galería y vídeos
+  // Galería
   'Ampliar foto': 'تكبير الصورة',
   'Galería de fotos del restaurante': 'معرض صور المطعم',
   de: 'من',
   'Cerrar galería': 'أغلق المعرض',
   'Foto anterior': 'الصورة السابقة',
   'Foto siguiente': 'الصورة التالية',
-  'Cargando el vídeo de': 'جارٍ تحميل فيديو',
-  'Vídeo de Instagram': 'فيديو من Instagram',
 
   // Reserva
   'Prepara tu reserva': 'حضّر حجزك',
@@ -140,7 +131,7 @@ export const uiAr: Record<string, string> = {
   'La casa': 'مطعمنا',
   'Enlaces del pie': 'روابط أسفل الصفحة',
   'El local y cómo llegar': 'المطعم وكيف تصل إليه',
-  'Aviso legal': 'إشعار قانوني (بالإسبانية)',
+  'Aviso legal y privacidad': 'الإشعار القانوني والخصوصية (بالإسبانية)',
   'Política de cookies': 'سياسة ملفات الارتباط (بالإسبانية)',
 
   // Página no encontrada

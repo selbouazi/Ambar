@@ -20,7 +20,8 @@
           "tags": [
             "a-consultar"
           ],
-          "photo": "croquetas"
+          "photo": "croquetas",
+          "hidden": true
         },
         {
           "name": "Alitas de pollo",
@@ -107,7 +108,7 @@
           "variants": [
             {
               "label": "Pollo",
-              "price": 7
+              "price": 8
             },
             {
               "label": "Ternera",
@@ -171,14 +172,12 @@
         {
           "name": "Ternera",
           "price": 7,
-          "photo": "tacoTernera",
-          "photoPending": true
+          "photo": "tacoTernera"
         },
         {
           "name": "Mixto",
           "price": 5.5,
-          "photo": "tacoMixto",
-          "photoPending": true
+          "photo": "tacoMixto"
         },
         {
           "name": "Marisco (gamba y calamar)",
@@ -222,8 +221,7 @@
         {
           "name": "Mixto",
           "price": 5,
-          "photo": "bocadilloMixto",
-          "photoPending": true
+          "photo": "bocadilloMixto"
         },
         {
           "name": "Vegetal",
@@ -377,8 +375,7 @@
         {
           "name": "Agua grande",
           "price": 1.5,
-          "photo": "aguaGrande",
-          "photoPending": true
+          "photo": "aguaGrande"
         }
       ]
     }

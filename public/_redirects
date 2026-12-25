@@ -1,0 +1,7 @@
+# Direcciones de la web anterior, con y sin barra al final.
+/informacion /el-local 301
+/informacion/ /el-local 301
+/contacto /el-local#llegar 301
+/contacto/ /el-local#llegar 301
+/cookies /politica-de-cookies 301
+/cookies/ /politica-de-cookies 301

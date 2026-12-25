@@ -46,13 +46,24 @@ export function direccionFoto(proyecto: string, datos: string, foto: Foto, ancho
 export function centroDe(foto: Foto | undefined): { x: number; y: number } {
   if (!foto?.hotspot) return { x: 50, y: 50 }
   const c = recorte(foto)
-  const por = (v: number, antes: number, despues: number) => Math.min(100, Math.max(0, ((v - antes) / (1 - antes - despues || 1)) * 100))
+  const por = (v: number, antes: number, despues: number) =>
+    Math.min(100, Math.max(0, ((v - antes) / (1 - antes - despues || 1)) * 100))
   return { x: por(foto.hotspot.x, c.left, c.right), y: por(foto.hotspot.y, c.top, c.bottom) }
 }
 
 /** Guarda un centro nuevo (en %) como el punto de interés de Sanity. */
 export function conCentro(foto: Foto, x: number, y: number): Foto {
   const c = recorte(foto)
-  const a = (v: number, antes: number, despues: number) => Math.round((antes + (v / 100) * (1 - antes - despues)) * 1000) / 1000
-  return { ...foto, hotspot: { _type: 'sanity.imageHotspot', x: a(x, c.left, c.right), y: a(y, c.top, c.bottom), width: 0.3, height: 0.3 } }
+  const a = (v: number, antes: number, despues: number) =>
+    Math.round((antes + (v / 100) * (1 - antes - despues)) * 1000) / 1000
+  return {
+    ...foto,
+    hotspot: {
+      _type: 'sanity.imageHotspot',
+      x: a(x, c.left, c.right),
+      y: a(y, c.top, c.bottom),
+      width: 0.3,
+      height: 0.3,
+    },
+  }
 }

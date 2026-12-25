@@ -17,7 +17,12 @@ export function Redes({ onRed }: { onRed: (id: string) => void }) {
           const usuario = borrador.local.redes?.[id]
           return (
             <li key={id}>
-              <button type="button" data-puesta={Boolean(usuario) || undefined} data-cambiado={tocado(`red:${id}`) || undefined} onClick={() => onRed(id)}>
+              <button
+                type="button"
+                data-puesta={Boolean(usuario) || undefined}
+                data-cambiado={tocado(`red:${id}`) || undefined}
+                onClick={() => onRed(id)}
+              >
                 <IconoRed de={id} />
                 <span>
                   <b>{nombre}</b>
@@ -34,7 +39,8 @@ export function Redes({ onRed }: { onRed: (id: string) => void }) {
 }
 
 const AYUDA: Partial<Record<string, Frase>> = {
-  facebook: 'Lo más fácil es pegar el enlace de tu página. En la aplicación de Facebook, entra en ella, toca Compartir y luego Copiar enlace.',
+  facebook:
+    'Lo más fácil es pegar el enlace de tu página. En la aplicación de Facebook, entra en ella, toca Compartir y luego Copiar enlace.',
 }
 
 export function HojaRed({ id, onCerrar }: { id: string; onCerrar: () => void }) {
@@ -47,7 +53,10 @@ export function HojaRed({ id, onCerrar }: { id: string; onCerrar: () => void }) 
   const [escrito, setEscrito] = useState(puesto)
   const [avisar, setAvisar] = useState(false)
   const leido = leerUsuario(id, escrito)
-  const porque = idioma === 'ar' && leido.fallo ? rellenar(FALLOS_RED_AR[leido.fallo as keyof typeof FALLOS_RED_AR], [nombre, leido.dato ?? ''], idioma) : leido.error
+  const porque =
+    idioma === 'ar' && leido.fallo
+      ? rellenar(FALLOS_RED_AR[leido.fallo as keyof typeof FALLOS_RED_AR], [nombre, leido.dato ?? ''], idioma)
+      : leido.error
 
   const guardar = (usuario: string) =>
     tienda.cambiar((c) => {

@@ -1,35 +1,30 @@
 node_modules
 dist
 dist-ssr
-*.local
+*.log
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
 .idea
-*.log
+
+# Claves y archivos de trabajo de este ordenador.
 .env
+.dev.vars
+.wrangler/
+studio/.sanity/
+studio/carga/
 
-# Herramientas locales y auditorias (no forman parte del sitio)
-.agents/
-skills-lock.json
-.audit/
-.playwright-cli/
+# Lo escribe scripts/cms.mjs en cada compilación.
+public/publicado.json
 
-
-# Capturas y resultados de QA (generados en local)
+# Capturas de scripts/qa.mjs.
 docs/qa/
 
-
-# Habilidades locales de diseño
-.taste-skill/
-
-
-# Configuracion local de Claude (skills de diseño)
+# Herramientas locales de diseño y revisión.
+.agents/
+.audit/
 .claude/
 .hallmark/
-
-# Panel (Sanity): carga inicial con rutas de este ordenador y archivos de trabajo.
-# publicado.json lo escribe scripts/cms.mjs en cada compilación.
-public/publicado.json
-studio/carga/
-studio/.sanity/
+.playwright-cli/
+.taste-skill/
+skills-lock.json

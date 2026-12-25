@@ -25,7 +25,8 @@ export const sumarDias = (ymd: string, n: number) => {
   return d.toISOString().slice(0, 10)
 }
 
-export const diasEntre = (desde: string, hasta: string) => Math.round((fecha(hasta).getTime() - fecha(desde).getTime()) / 86_400_000)
+export const diasEntre = (desde: string, hasta: string) =>
+  Math.round((fecha(hasta).getTime() - fecha(desde).getTime()) / 86_400_000)
 
 /** Hoy en El Vendrell, aunque el móvil esté en otra zona horaria. */
 export const hoy = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date())
@@ -36,14 +37,16 @@ const dia = (ymd: string) => DIAS[(fecha(ymd).getUTCDay() + 6) % 7]
 export const diaDeLaSemana = (ymd: string): DiaId => dia(ymd).id
 
 /** Un día sin horas puestas cuenta como cerrado, igual que en la web. */
-export const estaCerrado = (h: Horas | undefined, cerradoSiFalta = false) => (h?.cerrado ?? cerradoSiFalta) || !h?.abre || !h.cierra
+export const estaCerrado = (h: Horas | undefined, cerradoSiFalta = false) =>
+  (h?.cerrado ?? cerradoSiFalta) || !h?.abre || !h.cierra
 
 // ── Lo que se dice, en cada idioma ─────────────────────────────────────────
 
 export type Idioma = 'es' | 'ar'
 export type Frase = keyof typeof AR
 
-const formato = (opciones: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('es-ES', { timeZone: 'UTC', ...opciones })
+const formato = (opciones: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat('es-ES', { timeZone: 'UTC', ...opciones })
 const CORTA = formato({ day: 'numeric', month: 'long' })
 const MES = formato({ month: 'long', year: 'numeric' })
 const mayuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
@@ -59,10 +62,12 @@ function hablar(idioma: Idioma) {
   const t = (frase: Frase, ...huecos: (string | number)[]) => rellenar(ar ? AR[frase] : frase, huecos, idioma)
 
   /** «25 de diciembre». */
-  const fechaCorta = (ymd: string) => (ar ? `${Number(ymd.slice(8))} ${MESES_AR[Number(ymd.slice(5, 7)) - 1]}` : CORTA.format(fecha(ymd)))
+  const fechaCorta = (ymd: string) =>
+    ar ? `${Number(ymd.slice(8))} ${MESES_AR[Number(ymd.slice(5, 7)) - 1]}` : CORTA.format(fecha(ymd))
   /** «Viernes 25 de diciembre». */
   const fechaLarga = (ymd: string) => `${t(dia(ymd).nombre)} ${fechaCorta(ymd)}`
-  const horasDe = (h: Horas | undefined, cerradoSiFalta = false) => (estaCerrado(h, cerradoSiFalta) ? t('Cerrado') : t('{0} a {1}', h!.abre!, h!.cierra!))
+  const horasDe = (h: Horas | undefined, cerradoSiFalta = false) =>
+    estaCerrado(h, cerradoSiFalta) ? t('Cerrado') : t('{0} a {1}', h!.abre!, h!.cierra!)
 
   return {
     idioma,
@@ -75,13 +80,18 @@ function hablar(idioma: Idioma) {
     horasDe,
 
     /** «Diciembre de 2026». */
-    nombreMes: (ymd: string) => (ar ? `${MESES_AR[Number(ymd.slice(5, 7)) - 1]} ${ymd.slice(0, 4)}` : mayuscula(MES.format(fecha(ymd)))),
+    nombreMes: (ymd: string) =>
+      ar ? `${MESES_AR[Number(ymd.slice(5, 7)) - 1]} ${ymd.slice(0, 4)}` : mayuscula(MES.format(fecha(ymd))),
 
     /** «Viernes 25 de diciembre», «Del 25 al 28 de diciembre», «Del 30 de diciembre al 2 de enero». */
     fechasDe: ({ desde, hasta }: DiaEspecial) => {
       if (!desde) return t('Sin fecha')
       if (!hasta || hasta <= desde) return fechaLarga(desde)
-      return t('Del {0} al {1}', desde.slice(0, 7) === hasta.slice(0, 7) ? Number(desde.slice(8)) : fechaCorta(desde), fechaCorta(hasta))
+      return t(
+        'Del {0} al {1}',
+        desde.slice(0, 7) === hasta.slice(0, 7) ? Number(desde.slice(8)) : fechaCorta(desde),
+        fechaCorta(hasta),
+      )
     },
 
     /** El motivo de un día cerrado. Los de siempre, traducidos; los que se escriben a mano, tal cual. */
@@ -89,7 +99,10 @@ function hablar(idioma: Idioma) {
 
     precioDe: (p: Plato): string => {
       if (p.consultar) return t('Consultar')
-      if (p.variantes?.length) return p.variantes.map((v) => `${v.etiqueta ?? ''} ${typeof v.precio === 'number' ? euros(v.precio) : '?'}`.trim()).join(', ')
+      if (p.variantes?.length)
+        return p.variantes
+          .map((v) => `${v.etiqueta ?? ''} ${typeof v.precio === 'number' ? euros(v.precio) : '?'}`.trim())
+          .join(', ')
       return typeof p.precio === 'number' ? euros(p.precio) : t('Sin precio')
     },
 

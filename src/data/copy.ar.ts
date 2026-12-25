@@ -1,20 +1,18 @@
 /**
- * Textos de la web en árabe estándar. Misma forma que `copy.ts`.
- *
- * PENDIENTE: traducción hecha para la web; el titular debe revisarla antes de
- * darla por buena. No añade datos: dice lo mismo que la versión en castellano.
- *
- * El nombre «Ambar» y la dirección se dejan en letra latina: es como están en
- * el rótulo y en Google Maps.
+ * Los textos de la web en árabe estándar. El nombre «Ambar» y la dirección van
+ * en letra latina: es como están en el rótulo y en Google Maps.
  */
 import { site, notaGoogle } from './site'
 import { resumenHorario } from '../lib/resumen-horario'
-import { menuItemCount } from './menu'
+import { preciosCuscus } from './menu'
+import { menuAr } from './menu.ar'
 import type { copy as CopyEs } from './copy'
 
 const TEL = site.phone.display
 
-export const hoursSummaryAr = resumenHorario(site.hours, 'ar')
+const horario = resumenHorario(site.hours, 'ar')
+
+const cuscus = preciosCuscus(menuAr, ' ', '، ')
 
 export const copyAr: typeof CopyEs = {
   nav: {
@@ -22,17 +20,12 @@ export const copyAr: typeof CopyEs = {
   },
 
   hero: {
-    kicker: 'مطبخ مغربي حلال',
     lead: 'مطعم حلال في El Vendrell: طاجين ومشاوي وأسماك، والكسكس كل يوم جمعة.',
-    panelTitle: 'حلال، من المطبخ إلى المائدة',
-    panelText: 'طاجين على نار هادئة، وكسكس يوم الجمعة، ومأكولات بحرية طازجة ومشاوي.',
   },
 
   historia: {
     title: 'ركن مغربي مفتوح لكل العائلة',
-    description: 'طبخ بيتي وحصص وافرة وقاعة هادئة ومكيّفة في Ctra. de Valls.',
     body: 'في Ambar نطبخ كما في المغرب: الطاجين على مهل، والكسكس يوم الجمعة فقط، والسمك يُحضَّر عند الطلب. من يأتي مع أطفاله يعجبه الجو الهادئ، ومن يأتي مع أصدقائه تعجبه الموسيقى الخافتة والطاولات المريحة. والجميع تقريبًا يعودون.',
-    reserveNote: 'إذا كنتم مجموعة، اتصلوا مسبقًا ونحجز لكم الطاولة.',
   },
 
   cartaDestacada: {
@@ -40,34 +33,10 @@ export const copyAr: typeof CopyEs = {
     description: 'ثلاث طرق للبداية، بأسعار قائمة الطعام. وفي القائمة الكاملة المزيد.',
   },
 
-  couscous: {
-    title: 'الكسكس، يوم الجمعة',
-  },
-
   resenas: {
     title: 'من يزورنا يعود',
     description: (nota: string = notaGoogle(), total: number = site.rating.count) =>
       `آراء حقيقية من صفحتنا على Google. المعدل ${nota} من 5 بناءً على ${total} تقييمًا.`,
-  },
-
-  familias: {
-    title: 'لزيارة عائلية على مهل',
-    description:
-      'مكان هادئ ومكيّف، مع تراس وقائمة للأطفال وحصص وافرة. هذا أكثر ما يذكره من يأتون مع أطفالهم.',
-    services: [
-      { icon: 'moon', label: 'مطبخ حلال' },
-      { icon: 'family', label: 'قائمة للأطفال' },
-      { icon: 'delivery', label: 'طلبات خارجية وتوصيل' },
-      { icon: 'check', label: 'خدمة على الطاولة' },
-      { icon: 'wheelchair', label: 'مدخل مهيّأ للكراسي المتحركة' },
-      { icon: 'car', label: 'موقف سيارات في الشارع' },
-    ],
-  },
-
-  llegar: {
-    title: 'كيف تصل إلينا',
-    description:
-      'نحن في Ctra. de Valls, 70 في El Vendrell. توجد مواقف مجانية في الشارع، لكن يصعب إيجاد مكان في ساعات الذروة.',
   },
 
   cierre: {
@@ -90,19 +59,19 @@ export const copyAr: typeof CopyEs = {
     searchPlaceholder: 'ابحث في القائمة: طاجين، تاكوس، بيتزا…',
     empty: 'لم نجد هذا الطبق. اتصل بنا لنخبرك إن كان متوفرًا اليوم.',
     footnotePrefix: 'لمعرفة مسببات الحساسية، اسأل العاملين. للطلبات والحجز: ',
-    hoursNote: hoursSummaryAr,
+    hoursNote: horario,
     closingTitle: 'تأخذه معك أم تأكل عندنا؟',
     closingText: 'نقدّم الطعام في المطعم، وللطلبات الخارجية، ومع التوصيل إلى المنزل.',
   },
 
   info: {
     lead: 'كل ما تحتاجه لزيارتك: أوقات العمل، وكيف تصل، وأين توقف سيارتك، وما يمكنك طلبه. وإن بقي لديك سؤال، اتصل بنا.',
-    horarioDesc: hoursSummaryAr,
+    horarioDesc: horario,
     horarioNote: 'قد تتغيّر الأوقات في أيام العطل. اتصل بنا إن كنت قادمًا من بعيد.',
     couscousTitle: 'الكسكس، يوم الجمعة فقط',
     couscousText: 'نحضّره في ذلك اليوم ونقدّمه حتى نفاد الكمية.',
-    llegarDesc:
-      'في Ctra. de Valls, 70، مع مواقف مجانية في الشارع. يصعب إيجاد مكان في ساعات الذروة.',
+    llegarDesc: 'في Ctra. de Valls, 70، مع مواقف مجانية في الشارع. يصعب إيجاد مكان في ساعات الذروة.',
+    parkingNote: 'موقف مجاني في الشارع. قد يصعب إيجاد مكان في ساعات الذروة.',
     serviciosTitle: 'ماذا ستجد عندنا',
     serviciosDesc: 'خدمات مؤكدة في صفحة المطعم على Google.',
     servicios: [
@@ -168,7 +137,7 @@ export const copyAr: typeof CopyEs = {
       },
       {
         question: 'في أي يوم يوجد الكسكس؟',
-        answer: 'يوم الجمعة: بالدجاج 7 €، وبلحم العجل 8 €.',
+        answer: cuscus ? `يوم الجمعة: ${cuscus}.` : 'يوم الجمعة.',
       },
       {
         question: 'أين يمكن إيقاف السيارة؟',
@@ -184,31 +153,19 @@ export const copyAr: typeof CopyEs = {
       },
       {
         question: 'ما هي أوقات العمل؟',
-        answer: `${hoursSummaryAr} قد تتغيّر الأوقات في أيام العطل؛ اتصل بنا على ${TEL}.`,
+        answer: `${horario} قد تتغيّر الأوقات في أيام العطل؛ اتصل بنا على ${TEL}.`,
       },
     ],
   },
 
   resenasPage: {
     lead: 'تقييمات منشورة في صفحة المطعم على Google. نعرضها كما هي، بالإسبانية، مع مقتطفات عندما يكون النص طويلًا.',
-    footnote:
-      'مقتطفات من تقييمات Google. لا يتحقق هذا الموقع من التقييمات. يمكنك قراءتها كلها في صفحة المطعم.',
+    footnote: 'مقتطفات من تقييمات Google. لا يتحقق هذا الموقع من التقييمات. يمكنك قراءتها كلها في صفحة المطعم.',
     footnoteLive:
       'تقييمات من Google Maps كما كتبها أصحابها. لا يتحقق هذا الموقع من التقييمات. يمكنك قراءتها كلها في صفحة المطعم.',
     highlightsTitle: 'أكثر ما يتكرر',
     closingTitle: 'تعال وجرّب بنفسك',
     closingText: 'اتصل للحجز أو اطلب طعامك لتأخذه معك.',
-  },
-
-  // Las páginas legales solo están en castellano: estos textos no se usan en árabe.
-  legal: {
-    prices:
-      'أسعار القائمة باليورو وتشمل ضريبة القيمة المضافة. قد تتغيّر حسب الموسم أو توفّر المنتجات الطازجة؛ لمعرفة مسببات الحساسية، اسأل العاملين.',
-    jurisdictionCity: site.address.city,
-    cookiesDescription:
-      'لا يستخدم هذا الموقع ملفات تعريف ارتباط للإعلانات أو التحليلات. قد تستخدمها Google فقط إذا قررت تحميل الخريطة.',
-    cookiesMap:
-      'لا تُحمَّل الخريطة عند فتح الصفحة، بل فقط إذا ضغطت «تحميل الخريطة». عندها قد تثبّت Google ملفاتها. إن لم ترغب في ذلك، استخدم زر «افتح في Google Maps» الذي يفتح صفحة جديدة.',
   },
 
   noMatch: {
@@ -218,8 +175,7 @@ export const copyAr: typeof CopyEs = {
   seo: {
     home: {
       title: 'مطعم Ambar الحلال · مطبخ مغربي في El Vendrell',
-      description:
-        `مطعم حلال في El Vendrell: طاجين ومشاوي وأسماك وكسكس يوم الجمعة وأطباق مشكّلة. ${notaGoogle()} من 5 بناءً على ${site.rating.count} تقييمًا على Google.`,
+      description: `مطعم حلال في El Vendrell: طاجين ومشاوي وأسماك وكسكس يوم الجمعة وأطباق مشكّلة. ${notaGoogle()} من 5 بناءً على ${site.rating.count} تقييمًا على Google.`,
     },
     carta: {
       title: 'قائمة الطعام · مطعم Ambar الحلال، El Vendrell',
@@ -233,8 +189,7 @@ export const copyAr: typeof CopyEs = {
     },
     resenas: {
       title: 'التقييمات · مطعم Ambar الحلال، El Vendrell',
-      description:
-        `آراء زبائن Ambar في El Vendrell: ${notaGoogle()} من 5 بناءً على ${site.rating.count} تقييمًا على Google. مطبخ مغربي حلال وطاجين وكسكس يوم الجمعة.`,
+      description: `آراء زبائن Ambar في El Vendrell: ${notaGoogle()} من 5 بناءً على ${site.rating.count} تقييمًا على Google. مطبخ مغربي حلال وطاجين وكسكس يوم الجمعة.`,
     },
     notFound: {
       title: 'الصفحة غير موجودة · مطعم Ambar الحلال',
@@ -242,6 +197,4 @@ export const copyAr: typeof CopyEs = {
         'الصفحة التي تبحث عنها غير موجودة. عد إلى الصفحة الرئيسية أو اطّلع على قائمة مطعم Ambar الحلال في El Vendrell.',
     },
   },
-
-  menuCount: menuItemCount,
 }

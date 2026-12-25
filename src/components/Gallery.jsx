@@ -1,29 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from './Icons'
 import Photo from './Photo'
-import { galleryPhotos, photoSpecs } from '../data/photos'
+import { photoSpecs } from '../data/photos'
 import { altFor, useLang, useT } from '../i18n'
 
-const ORDER = ['galeria04', 'galeria03', 'galeria05', 'galeria06', 'galeria01', 'galeria02']
+/** Fotos del local, en el orden en que salen. */
+const FOTOS = ['galeria04', 'galeria03', 'galeria05', 'galeria06', 'galeria01', 'galeria02']
 
 /**
- * Galería de fotos reales del restaurante. La primera ocupa el doble para dar
- * un punto de entrada. Al pulsar una foto se abre en un <dialog> nativo: el
- * navegador se encarga del foco, de Esc, del gesto de atrás y de devolver el
- * foco a la foto pulsada.
+ * Galería del restaurante. La primera foto ocupa el doble para dar un punto de
+ * entrada. Al pulsar una se abre en un <dialog> nativo: el navegador se encarga
+ * del foco, de Esc, del gesto de atrás y de devolver el foco a la foto pulsada.
  */
-export default function Gallery({ className = '' }) {
+export default function Gallery() {
   const t = useT()
   const lang = useLang()
   const altDe = (key) => altFor(photoSpecs[key], lang)
   // En árabe se avanza hacia la izquierda: flechas y gesto van al revés.
   const avance = lang === 'ar' ? -1 : 1
-  const found = galleryPhotos()
-  const photos = [...found].sort((a, b) => {
-    const ai = ORDER.indexOf(a)
-    const bi = ORDER.indexOf(b)
-    return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi)
-  })
   const [index, setIndex] = useState(0)
   // La foto grande solo se pinta con la ventana abierta: así no se descarga
   // al entrar en la página y, al abrir, se pide al momento.
@@ -36,7 +30,7 @@ export default function Gallery({ className = '' }) {
     setAbierta(true)
     dialogRef.current?.showModal()
   }
-  const step = (delta) => setIndex((i) => (i + delta + photos.length) % photos.length)
+  const step = (delta) => setIndex((i) => (i + delta + FOTOS.length) % FOTOS.length)
 
   // Cierre con clic fuera donde el navegador no tiene `closedby`.
   useEffect(() => {
@@ -57,22 +51,16 @@ export default function Gallery({ className = '' }) {
     }
   }, [])
 
-  if (photos.length < 4) return null
-
-  const current = photos[index]
+  const current = FOTOS[index]
 
   return (
-    <div className={className}>
+    <div>
       <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
-        {photos.map((key, i) => (
+        {FOTOS.map((key, i) => (
           <li
             key={key}
             className={
-              i === 0
-                ? 'col-span-2 md:row-span-2'
-                : i === photos.length - 1 && photos.length % 2 === 0
-                  ? 'col-span-2 md:col-span-1'
-                  : ''
+              i === 0 ? 'col-span-2 md:row-span-2' : i === FOTOS.length - 1 ? 'col-span-2 md:col-span-1' : undefined
             }
           >
             <button
@@ -119,7 +107,7 @@ export default function Gallery({ className = '' }) {
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between px-5 py-4 text-cream-100 sm:px-8">
             <p className="tnum text-sm text-cream-200">
-              {index + 1} {t('de', 'de')} {photos.length}
+              {index + 1} {t('de', 'de')} {FOTOS.length}
             </p>
             <form method="dialog">
               <button

@@ -1,37 +1,18 @@
-import Reveal from './Reveal'
+const TONOS = {
+  light: { titulo: 'text-ink', texto: 'text-ink-soft' },
+  dark: { titulo: 'text-cream-50', texto: 'text-cream-200' },
+  amber: { titulo: 'text-terra-900', texto: 'text-terra-900' },
+}
 
-/**
- * Titular de sección en Gloock. Sin mayúsculas forzadas, sin etiqueta encima:
- * el peso lo lleva el titular y el texto describe sin competir.
- */
-export default function SectionHeading({
-  title,
-  description,
-  align = 'left',
-  tone = 'light',
-  as: Tag = 'h2',
-  className = '',
-  id,
-}) {
-  const centered = align === 'center'
-  const titleColor = tone === 'amber' ? 'text-terra-900' : tone === 'light' ? 'text-ink' : 'text-cream-50'
-  const descColor = tone === 'amber' ? 'text-terra-900' : tone === 'light' ? 'text-ink-soft' : 'text-cream-200'
-
+/** Título de sección y su frase. `tone` dice sobre qué fondo va: claro, terracota o ámbar. */
+export default function SectionHeading({ title, description, tone = 'light', className = '' }) {
+  const { titulo, texto } = TONOS[tone]
   return (
-    <div className={`${centered ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'} ${className}`}>
-      <Reveal>
-        <Tag
-          id={id}
-          className={`font-display text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.08] tracking-[-0.01em] ${titleColor}`}
-        >
-          {title}
-        </Tag>
-      </Reveal>
-      {description && (
-        <Reveal delay={60}>
-          <p className={`mt-5 text-[17px] leading-relaxed sm:text-[18px] ${descColor}`}>{description}</p>
-        </Reveal>
-      )}
+    <div className={`max-w-2xl ${className}`}>
+      <h2 className={`font-display text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.08] tracking-[-0.01em] ${titulo}`}>
+        {title}
+      </h2>
+      {description && <p className={`mt-5 text-[17px] leading-relaxed sm:text-[18px] ${texto}`}>{description}</p>}
     </div>
   )
 }
