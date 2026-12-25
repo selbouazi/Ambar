@@ -76,13 +76,13 @@ Cómo se monta desde cero está en [`studio/README.md`](studio/README.md).
 ## Cómo está hecha
 
 ```mermaid
+%%{init: {"flowchart": {"rankSpacing": 18, "nodeSpacing": 50, "padding": 8, "wrappingWidth": 320}}}%%
 flowchart TB
-    dueno(["El dueño, desde el móvil"]) -->|publica| panel[("Panel<br>Sanity")]
-    panel -->|avisa| build["npm run build"]
-    build -->|"HTML, fotos y datos"| web["Cloudflare"]
-    cliente(["Quien visita la web"]) -->|páginas| web
-    cliente -->|"/api/resenas"| worker["Worker"]
-    worker --> google["Google Places"]
+    panel["El dueño publica en su panel, en Sanity"] --> build["npm run build trae la carta y el horario"]
+    build --> web["Cloudflare sirve el HTML y las fotos"]
+    google["Reseñas de Google"] --> worker["Un Worker las trae a /api/resenas"]
+    web --> cliente(["Quien visita la web"])
+    worker --> cliente
 ```
 
 | Decisión | Por qué |
