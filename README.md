@@ -36,7 +36,7 @@ y el panel con el que el dueño la cambia desde el móvil.
 
 **Rápida y para todo el mundo.** Cada página llega ya escrita en HTML, se maneja entera con el teclado y respeta a quien pide menos movimiento.
 
-<br clear="right">
+<br clear="right"><br>
 
 | Lighthouse, en el móvil | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
 | --- | :-: | :-: | :-: | :-: |
@@ -76,12 +76,11 @@ Cómo se monta desde cero está en [`studio/README.md`](studio/README.md).
 ## Cómo está hecha
 
 ```mermaid
-flowchart LR
-    dueno(["El dueño, desde el móvil"]) --> panel["Panel<br>Sanity Studio"]
-    panel -->|publica| sanity[("Sanity")]
-    sanity -->|avisa| build["npm run build"]
+flowchart TB
+    dueno(["El dueño, desde el móvil"]) -->|publica| panel[("Panel<br>Sanity")]
+    panel -->|avisa| build["npm run build"]
     build -->|"HTML, fotos y datos"| web["Cloudflare"]
-    web --> cliente(["Quien visita la web"])
+    cliente(["Quien visita la web"]) -->|páginas| web
     cliente -->|"/api/resenas"| worker["Worker"]
     worker --> google["Google Places"]
 ```

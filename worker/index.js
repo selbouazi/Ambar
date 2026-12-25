@@ -29,8 +29,7 @@ async function resenas(request, env) {
 
   // Sin clave o si Google falla, la web enseña la nota guardada. Se responde 200
   // con «disponible: false» para que el navegador no apunte un error en la consola.
-  if (!env.GOOGLE_PLACES_API_KEY)
-    return json({ disponible: false, motivo: 'Falta GOOGLE_PLACES_API_KEY en Cloudflare' })
+  if (!env.GOOGLE_PLACES_API_KEY) return json({ disponible: false, motivo: 'Falta GOOGLE_PLACES_API_KEY' })
   try {
     return json({ disponible: true, ...(await traerGoogle(env.GOOGLE_PLACES_API_KEY)) })
   } catch (error) {
